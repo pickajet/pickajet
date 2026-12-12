@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case study: assessing an aviation concept — Pickajet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Gilroy';src:url(/_blob/5c9c03c7a9fcb0695e79e326607beeab) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Gilroy';src:url(/_blob/bbb999b82841fa1006c1ab79ecfd9c44) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Gilroy';src:url(/_blob/53815ce25ecfa4edf124399e489f315d) format('woff2');font-weight:800;font-display:swap}
+.grain{background-image:url(/_blob/4c9576ef5b89d62a956048e6a1391fa2);background-size:256px 256px}
+body{margin:0;background:#EEF0F1}
+*{box-sizing:border-box}
+a{color:#021932}a:hover{color:#6E5A54}
+@keyframes pj-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pj-progress{position:fixed;top:0;left:0;right:0;height:3px;background:#D4B668;transform-origin:left;transform:scaleX(0);z-index:60}
+@supports (animation-timeline: scroll()){.pj-progress{animation:pj-progress linear both;animation-timeline:scroll(root)}}
+@keyframes pj-reveal{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){.reveal{animation:pj-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 18%}}
+@media (prefers-reduced-motion: reduce){.reveal{animation:none!important}}
+.pj-nav a:hover{color:#FFFFFF!important}
+@keyframes pj-scroll{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.pj-scroll-line{animation:pj-scroll 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.pj-scroll-line{animation:none}}
+.img-hero-photo{position:absolute;top:0;right:0;bottom:0;width:60%;height:100%;object-fit:cover}
+.img-hero-fade{position:absolute;top:0;right:0;bottom:0;width:60%;pointer-events:none;background:linear-gradient(90deg,#021932 0%,rgba(2,25,50,0.82) 16%,rgba(2,25,50,0.35) 42%,rgba(2,25,50,0.08) 75%,rgba(2,25,50,0.15) 100%),linear-gradient(0deg,rgba(2,25,50,0.55) 0%,rgba(2,25,50,0) 30%)}
+@media (max-width: 900px){.img-hero-photo,.img-hero-fade{width:100%}.img-hero-fade{background:rgba(2,25,50,0.72)}}
+</style>
+</helmet>
+<div style="font-family: 'Gilroy', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; color: #021932; background: #EEF0F1; width: 100%">
+<div class="pj-progress" aria-hidden="true"></div>
+
+<header class="grain" style="background-color: #021932; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<a href="Main.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 32px; font-weight: 400; letter-spacing: 0.02em">Pickajet</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; font-size: 15px">
+<a href="Advisory.dc.html" style="color: #FFFFFF; text-decoration: none">Advisory</a>
+<a href="Oversight.dc.html" style="color: #FFFFFF; text-decoration: none">Owner Oversight</a>
+<a href="Charter.dc.html" style="color: #FFFFFF; text-decoration: none">Charter</a>
+<a href="Insights.dc.html" aria-current="page" style="color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #D4B668; padding-bottom: 3px">Insights</a>
+<a href="About.dc.html" style="color: #FFFFFF; text-decoration: none">About</a>
+<a href="Enquiry.dc.html" style="background: #F7F8F9; color: #021932; border: 1px solid #D4B668; text-decoration: none; padding: 13px 22px; font-size: 15px; font-weight: 400">Speak to an adviser</a>
+</nav>
+</div>
+</header>
+
+<section class="grain" style="background-color: #021932; color: #FFFFFF">
+<div style="max-width: 880px; margin: 0 auto; padding: 72px 40px 80px">
+<p style="margin: 0 0 18px; font-size: 14px; color: rgba(255,255,255,0.75)"><a href="Main.dc.html" style="color: rgba(255,255,255,0.75)">Home</a> / <a href="Insights.dc.html" style="color: rgba(255,255,255,0.75)">Insights</a> / Case study</p>
+<p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.72); font-weight: 400">Case study · Advisory</p>
+<h1 style="margin: 0; font-size: 48px; line-height: 1.12; font-weight: 400">Assessing an aviation concept before capital commitment</h1>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.6; color: rgba(255,255,255,0.88)">An independent review of a proposed regional seat-sharing service identified fundamental questions about the operating model before aircraft selection or acquisition.</p>
+</div>
+</section>
+
+<section class="reveal" style="max-width: 880px; margin: 0 auto; padding: 72px 40px 0">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid #021932; border-bottom: 1px solid #D9DDE0">
+<div style="padding: 20px 20px 20px 0"><dt style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5A54">Client question</dt><dd style="margin: 8px 0 0; font-size: 16px; line-height: 1.5">Could a recurring seat-sale route between two Gulf business centres work as proposed?</dd></div>
+<div style="padding: 20px 20px 20px 0"><dt style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5A54">What we found</dt><dd style="margin: 8px 0 0; font-size: 16px; line-height: 1.5">Classification, authorisation and route-permission issues that buying an aircraft would not resolve.</dd></div>
+<div style="padding: 20px 0"><dt style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5A54">Recommendation</dt><dd style="margin: 8px 0 0; font-size: 16px; line-height: 1.5">Avoid capital expenditure until a workable structure has been assessed.</dd></div>
+</dl>
+<h2 style="margin: 56px 0 0; font-size: 28px; line-height: 1.25; font-weight: 400">Client brief</h2><p style="margin: 18px 0 0; font-size: 18px; line-height: 1.75; color: #3E4C5C">A client was exploring an aviation solution for regular travel between two Gulf business centres. The initial concept involved selling individual seats to unrelated passengers on a recurring route. Pickajet reviewed whether the proposed model could be delivered within the operating framework the client envisaged.</p>
+<h2 style="margin: 56px 0 0; font-size: 28px; line-height: 1.25; font-weight: 400">Operational challenges</h2><p style="margin: 18px 0 0; font-size: 18px; line-height: 1.75; color: #3E4C5C">Our assessment identified three areas requiring a materially different approach from conventional business aviation charter: the likely classification of a recurring seat-sale service, the operator authorisations required to deliver it, and the international route permissions applicable to the operation.</p><p style="margin: 18px 0 0; font-size: 18px; line-height: 1.75; color: #3E4C5C">Acquiring an aircraft, changing operators or revising contracts would not, by themselves, resolve these underlying issues.</p>
+<h2 style="margin: 56px 0 0; font-size: 28px; line-height: 1.25; font-weight: 400">Our approach</h2><p style="margin: 18px 0 0; font-size: 18px; line-height: 1.75; color: #3E4C5C">We started with the proposed service itself: who would travel, how seats would be sold and how often the route would operate. We recommended that the concept should not proceed in its original form, and that significant capital expenditure be avoided until an appropriate alternative structure had been assessed.</p><p style="margin: 18px 0 0; font-size: 18px; line-height: 1.75; color: #3E4C5C">The underlying travel requirement remained relevant. A separate assessment was proposed to compare ownership, leasing, managed aircraft and other arrangements against the client’s objectives, expected utilisation and operational needs. These were options for further evaluation, not confirmed solutions.</p>
+<h2 style="margin: 56px 0 0; font-size: 28px; line-height: 1.25; font-weight: 400">The outcome</h2><p style="margin: 18px 0 0; font-size: 18px; line-height: 1.75; color: #3E4C5C">The client received a documented assessment of the original concept’s limitations and a clear recommendation on the next decision: establish a workable aviation structure before selecting an aircraft or committing capital.</p>
+<p style="margin: 56px 0 0; padding: 32px 0 110px; border-top: 1px solid #D9DDE0"><a href="Insights.dc.html" style="font-size: 15px">← Back to Insights</a></p>
+</section>
+
+<section id="contact" class="reveal grain" style="background-color: #021932; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
+<div style="max-width: 640px"><h2 style="margin: 0; font-size: 34px; line-height: 1.2; font-weight: 400">Testing an idea before you commit capital?</h2><p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.85)">A short, independent review now can save a costly structure later. We reply within 24 hours.</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><a href="Enquiry.dc.html" style="background: #F7F8F9; color: #021932; border: 1px solid #D4B668; text-decoration: none; padding: 17px 28px; font-size: 15px; font-weight: 400">Speak to an adviser</a></div>
+</div>
+</section>
+
+<footer style="background: #F7F8F9; color: #021932; border-top: 1px solid #D9DDE0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 40px 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px">
+<div><a href="Main.dc.html" style="color: #021932; text-decoration: none; font-size: 34px; font-weight: 400; letter-spacing: 0.02em">Pickajet</a><p style="margin: 14px 0 0; max-width: 260px; font-size: 15px; line-height: 1.6; color: #4E5E70">Independent, buy-side aviation advisory. Owner oversight and private charter.</p></div>
+<div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E5A54; font-weight: 400">Head office</p><p style="margin: 0; font-size: 15px; line-height: 1.6">Zone 1, Central Business District, Legacy Business Centre, Office 2B, Level 2, Triq l-Intornjatur, Birkirkara CBD 1050</p><p style="margin: 16px 0 0; font-size: 15px; line-height: 1.7"><a href="tel:+35679001629" style="color: #021932; text-decoration: none">+356 7900 1629</a><br><a href="mailto:advisory@pickajet.com" style="color: #021932; text-decoration: none">advisory@pickajet.com</a><br><a href="mailto:sales@pickajet.com" style="color: #021932; text-decoration: none">sales@pickajet.com</a></p></div>
+<div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E5A54; font-weight: 400">Navigation</p><div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><a href="Advisory.dc.html" style="color: #021932; text-decoration: none">Advisory</a><a href="Oversight.dc.html" style="color: #021932; text-decoration: none">Owner Oversight</a><a href="Charter.dc.html" style="color: #021932; text-decoration: none">Charter</a><a href="Insights.dc.html" style="color: #021932; text-decoration: none">Insights</a><a href="About.dc.html" style="color: #021932; text-decoration: none">About</a></div></div>
+<div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E5A54; font-weight: 400">Follow us</p><div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><a href="#" style="color: #021932; text-decoration: none">Instagram</a><a href="#" style="color: #021932; text-decoration: none">LinkedIn</a></div></div>
+</div>
+<p style="margin: 56px 0 0; font-size: 13px; line-height: 1.7; color: #4E5E70">© 2026 Pickajet Ltd. All rights reserved. Pickajet® is a registered trademark of Pickajet Ltd. Pickajet Ltd coordinates charter and advises on the acquisition and ownership of corporate aircraft. In respect of charter, Pickajet acts solely as an intermediary. Pickajet is not an air carrier, does not own or operate aircraft, and is not a bank, lender, investment manager, law firm or tax adviser. Pickajet Ltd is incorporated in Malta under company number C 111172.</p>
+<div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid #D4B668; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px"><a href="#" style="color: #021932; text-decoration: none">Terms &amp; Conditions</a><a href="#" style="color: #021932; text-decoration: none">Privacy Policy</a><a href="#" style="color: #021932; text-decoration: none">Regulatory Disclosures</a></div>
+<img src="/_blob/8ac002adc5d203a8252c113f7b4e5a80" alt="The Air Charter Association, Accredited Member" style="width: 152px; height: 56px; display: block">
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

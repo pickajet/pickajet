@@ -1,0 +1,134 @@
+// Converts the canvas design files (design/*.dc.html) into data the Next.js site renders.
+// Each design becomes: a JSON element tree, its page CSS, its logic class, and its page title.
+// Run: npm run convert
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseDocument } from 'htmlparser2';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const DESIGN = path.join(ROOT, 'design');
+const OUT = path.join(ROOT, 'generated');
+const assets = JSON.parse(fs.readFileSync(path.join(DESIGN, 'assets.json'), 'utf8'));
+
+// design file -> route
+const ROUTES = {
+  'Main.dc.html': '/',
+  'Advisory.dc.html': '/advisory',
+  'Oversight.dc.html': '/owner-oversight',
+  'Charter.dc.html': '/charter',
+  'Insights.dc.html': '/insights',
+  'CaseStudy.dc.html': '/insights/assessing-an-aviation-concept',
+  'About.dc.html': '/about',
+  'Enquiry.dc.html': '/contact',
+};
+for (const f of fs.readdirSync(DESIGN)) {
+  const m = f.match(/^Dest-(.+)\.dc\.html$/);
+  if (m) ROUTES[f] = `/charter/destinations/${m[1]}`;
+}
+
+const ATTR = {
+  class: 'className', for: 'htmlFor', tabindex: 'tabIndex', autocomplete: 'autoComplete',
+  novalidate: 'noValidate', readonly: 'readOnly', maxlength: 'maxLength', colspan: 'colSpan',
+  rowspan: 'rowSpan', srcset: 'srcSet', crossorigin: 'crossOrigin', viewbox: 'viewBox',
+  'xlink:href': 'xlinkHref', 'xml:space': 'xmlSpace', allowfullscreen: 'allowFullScreen',
+};
+const BOOL = new Set(['required', 'disabled', 'checked', 'selected', 'noValidate', 'readOnly', 'multiple', 'autoFocus', 'hidden', 'allowFullScreen']);
+const camel = (s) => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+
+function rewriteRefs(s) {
+  s = s.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => {
+    if (!assets[id]) throw new Error('missing asset ' + id);
+    return assets[id];
+  });
+  // links between design pages -> site routes
+  s = s.replace(/(href=")([A-Za-z-]+\.dc\.html)(#[^"]*)?"/g, (m, a, file, hash) => {
+    const r = ROUTES[file];
+    if (!r) return m;
+    return `${a}${r}${hash || ''}"`;
+  });
+  return s;
+}
+
+function attrName(n) {
+  if (n.startsWith('aria-') || n.startsWith('data-')) return n;
+  if (ATTR[n]) return ATTR[n];
+  if (n.startsWith('on')) return n; // onClick etc. already camelCase in the designs
+  if (n.includes('-') || n.includes(':')) return camel(n.replace(':', '-'));
+  return n;
+}
+
+function convertNode(node) {
+  if (node.type === 'text') {
+    if (!node.data) return null;
+    return node.data;
+  }
+  if (node.type === 'comment' || node.type === 'directive') return null;
+  if (node.type !== 'tag' && node.type !== 'script' && node.type !== 'style') return null;
+  const tag = node.name;
+  const attrs = {};
+  for (const [k, v] of Object.entries(node.attribs || {})) {
+    if (k.startsWith('hint-')) continue;
+    const name = attrName(k);
+    attrs[name] = (v === '' && BOOL.has(name)) ? true : v;
+  }
+  const children = (node.children || []).map(convertNode).filter((c) => c !== null);
+  return [tag, attrs, children];
+}
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(path.join(OUT, 'pages'), { recursive: true });
+const manifest = [];
+
+for (const [file, route] of Object.entries(ROUTES)) {
+  let html = rewriteRefs(fs.readFileSync(path.join(DESIGN, file), 'utf8'));
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [, 'Pickajet'])[1];
+  const css = [...html.matchAll(/<helmet>\s*<style>([\s\S]*?)<\/style>\s*<\/helmet>/g)].map((m) => m[1]).join('\n');
+  const scriptM = html.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/);
+  const logicSrc = scriptM ? scriptM[1].trim() : 'class Component extends DCLogic { renderVals() { return {}; } }';
+  const body = html.match(/<x-dc>([\s\S]*)<\/x-dc>/)[1].replace(/<helmet>[\s\S]*?<\/helmet>/g, '');
+  const doc = parseDocument(body, { lowerCaseAttributeNames: false, lowerCaseTags: false, recognizeSelfClosing: true, decodeEntities: true });
+  const tree = doc.children.map(convertNode).filter((c) => c !== null && !(typeof c === 'string' && !c.trim()));
+  const slug = route === '/' ? 'home' : route.slice(1).replace(/\//g, '__');
+  fs.writeFileSync(path.join(OUT, 'pages', `${slug}.json`), JSON.stringify(tree));
+  fs.writeFileSync(path.join(OUT, 'pages', `${slug}.css.js`), `export default ${JSON.stringify(css)};\n`);
+  fs.writeFileSync(path.join(OUT, 'pages', `${slug}.logic.js`),
+    `import DCLogic from '../../runtime/DCLogic';\n${logicSrc.replace(/^class Component/, 'export default class Component')}\n`);
+  manifest.push({ file, route, slug, title });
+}
+fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 1));
+console.log(`converted ${manifest.length} pages`);
+
+// ---- generate one Next.js route per design page
+const APP = path.join(ROOT, 'app');
+for (const p of manifest) {
+  const dir = p.route === '/' ? APP : path.join(APP, p.route.slice(1));
+  fs.mkdirSync(dir, { recursive: true });
+  const rel = path.relative(dir, ROOT).split(path.sep).join('/') || '.';
+  fs.writeFileSync(path.join(dir, 'Client.js'),
+`'use client';
+// Generated by scripts/convert.mjs from design/${p.file}. Edit the design, then run npm run convert.
+import Logic from '${rel}/generated/pages/${p.slug}.logic.js';
+import tree from '${rel}/generated/pages/${p.slug}.json';
+
+export default function Client() {
+  return <Logic tree={tree} />;
+}
+`);
+  fs.writeFileSync(path.join(dir, 'page.js'),
+`// Generated by scripts/convert.mjs from design/${p.file}. Edit the design, then run npm run convert.
+import Client from './Client';
+import css from '${rel}/generated/pages/${p.slug}.css.js';
+
+export const metadata = { title: ${JSON.stringify(p.title)} };
+
+export default function Page() {
+  return (
+    <>
+      <style dangerouslySetInnerHTML={{ __html: css }} />
+      <Client />
+    </>
+  );
+}
+`);
+}
+console.log('routes written');

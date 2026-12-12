@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Speak to an adviser — Pickajet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Gilroy';src:url(/_blob/5c9c03c7a9fcb0695e79e326607beeab) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Gilroy';src:url(/_blob/bbb999b82841fa1006c1ab79ecfd9c44) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Gilroy';src:url(/_blob/53815ce25ecfa4edf124399e489f315d) format('woff2');font-weight:800;font-display:swap}
+.grain{background-image:url(/_blob/4c9576ef5b89d62a956048e6a1391fa2);background-size:256px 256px}
+body{margin:0;background:#EEF0F1}
+*{box-sizing:border-box}
+a{color:#021932}a:hover{color:#6E5A54}
+@keyframes pj-reveal{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){.reveal{animation:pj-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 18%}}
+@media (prefers-reduced-motion: reduce){.reveal{animation:none!important}}
+.pj-nav a:hover{color:#FFFFFF!important}
+input,select,textarea,button{font:inherit;color:#021932}
+</style>
+</helmet>
+<div style="font-family: 'Gilroy', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; color: #021932; background: #EEF0F1; width: 100%">
+
+<header class="grain" style="background-color: #021932; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<a href="Main.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 32px; font-weight: 400; letter-spacing: 0.02em">Pickajet</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; font-size: 15px">
+<a href="Advisory.dc.html" style="color: #FFFFFF; text-decoration: none">Advisory</a>
+<a href="Oversight.dc.html" style="color: #FFFFFF; text-decoration: none">Owner Oversight</a>
+<a href="Charter.dc.html" style="color: #FFFFFF; text-decoration: none">Charter</a>
+<a href="Insights.dc.html" style="color: #FFFFFF; text-decoration: none">Insights</a>
+<a href="About.dc.html" style="color: #FFFFFF; text-decoration: none">About</a>
+<a href="Enquiry.dc.html" aria-current="page" style="background: #F7F8F9; color: #021932; border: 1px solid #D4B668; text-decoration: none; padding: 13px 22px; font-size: 15px; font-weight: 400">Speak to an adviser</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 110px; display: flex; flex-wrap: wrap; gap: 64px">
+
+<!-- FORM COLUMN -->
+<div style="flex: 3 1 560px; min-width: 0">
+<h1 style="margin: 0; font-size: 52px; line-height: 1.1; font-weight: 400">Speak to an adviser</h1>
+<p style="margin: 18px 0 0; max-width: 580px; font-size: 18px; line-height: 1.6; color: #4E5E70">A few lines is enough. Tell us the decision you are facing and we will come back to you to arrange a conversation.</p>
+
+<div style="margin-top: 32px; background: #FFFFFF; border: 1px solid #D9DDE0; border-left: 3px solid #D4B668; padding: 24px 28px">
+<sc-if value="{{quizClosed}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px"><p style="margin: 0; font-size: 16px">Not sure which service you need? Answer three quick questions.</p><button type="button" onClick="{{startQuiz}}" style="padding: 12px 20px; font: inherit; font-size: 15px; cursor: pointer; border: 1px solid #021932; background: #021932; color: #F7F8F9">Find my service</button></div></sc-if>
+<sc-if value="{{quizAsking}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5A54">Question {{qNum}} of 3</p>
+<p style="margin: 10px 0 0; font-size: 22px; line-height: 1.35">{{qText}}</p>
+<div role="group" style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{qOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="padding: 12px 18px; font: inherit; font-size: 15px; cursor: pointer; border: 1px solid #AEB6BD; background: #FFFFFF; color: #021932">{{o.label}}</button></sc-for></div>
+</sc-if>
+<sc-if value="{{quizDone}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5A54">Our suggestion</p>
+<p style="margin: 10px 0 0; font-size: 24px">{{resTitle}}</p>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #3E4C5C">{{resBody}}</p>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px"><button type="button" onClick="{{applyResult}}" style="padding: 13px 22px; font: inherit; font-size: 15px; cursor: pointer; border: 1px solid #021932; background: #021932; color: #F7F8F9">Continue with this enquiry</button><a href="{{resHref}}" style="font-size: 15px">Read about {{resPage}} →</a><button type="button" onClick="{{startQuiz}}" style="padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: #3E4C5C; text-decoration: underline; cursor: pointer">Start again</button></div>
+</sc-if>
+</div>
+<div role="tablist" aria-label="Type of enquiry" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid #C5CBD0">
+<sc-if value="{{advTab}}" hint-placeholder-val="{{ true }}">
+<button type="button" role="tab" aria-selected="true" onClick="{{showAdvisory}}" style="background: transparent; border: 0; border-bottom: 3px solid #021932; margin-bottom: -1px; padding: 16px 4px; margin-right: 32px; font-size: 17px; font-weight: 400; color: #021932; cursor: pointer; min-height: 44px">Advice on an aircraft decision</button>
+<button type="button" role="tab" aria-selected="false" onClick="{{showCharter}}" style="background: transparent; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 16px 4px; font-size: 17px; font-weight: 400; color: #4E5E70; cursor: pointer; min-height: 44px">I need a flight</button>
+</sc-if>
+<sc-if value="{{chTab}}" hint-placeholder-val="{{ false }}">
+<button type="button" role="tab" aria-selected="false" onClick="{{showAdvisory}}" style="background: transparent; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 16px 4px; margin-right: 32px; font-size: 17px; font-weight: 400; color: #4E5E70; cursor: pointer; min-height: 44px">Advice on an aircraft decision</button>
+<button type="button" role="tab" aria-selected="true" onClick="{{showCharter}}" style="background: transparent; border: 0; border-bottom: 3px solid #021932; margin-bottom: -1px; padding: 16px 4px; font-size: 17px; font-weight: 400; color: #021932; cursor: pointer; min-height: 44px">I need a flight</button>
+</sc-if>
+</div>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="margin-top: 32px; background: #F7F8F9; border: 1px solid #D9DDE0; border-top: 3px solid #021932; padding: 36px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 400">Thank you. Your enquiry is with us.</h2>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #4E5E70">You will hear from us within 24 hours.</p>
+<button type="button" onClick="{{reset}}" style="margin-top: 20px; background: transparent; border: 1px solid #021932; padding: 12px 20px; cursor: pointer; font-size: 15px; font-weight: 400">Send another enquiry</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showAdvisoryForm}}" hint-placeholder-val="{{ true }}">
+<form style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Name<input type="text" autocomplete="name" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Email<input type="email" autocomplete="email" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">I am<select style="height: 52px; border: 1px solid #AEB6BD; padding: 0 12px; background: #F7F8F9"><option>A private client</option><option>An aircraft owner</option><option>A family office</option><option>An adviser to a client</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">The decision<select value="{{decision}}" onChange="{{setDecision}}" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 12px; background: #F7F8F9"><option>Should we own an aircraft?</option><option>How to buy and own an aircraft</option><option>Reviewing current arrangements</option><option>AOC certification in Malta</option><option>Not sure yet</option></select></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">A little context <span style="font-weight: 400; color: #4E5E70">Optional. For example, how often you fly, or the aircraft you have now.</span><textarea rows="4" style="border: 1px solid #AEB6BD; padding: 12px 14px; background: #F7F8F9; resize: vertical"></textarea></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Phone <span style="font-weight: 400; color: #4E5E70">Optional, if you would rather we call.</span><input type="tel" autocomplete="tel" style="height: 52px; max-width: 360px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
+<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<button type="button" onClick="{{send}}" style="background: #021932; color: #F7F8F9; border: 1px solid #021932;  padding: 17px 30px; cursor: pointer; font-size: 15px; font-weight: 400">Speak to an adviser</button>
+<p style="margin: 0; font-size: 14px; color: #4E5E70">Your details are used only to reply to this enquiry.</p>
+</div>
+</form>
+</sc-if>
+
+<sc-if value="{{showCharterForm}}" hint-placeholder-val="{{ false }}">
+<form style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">From<input type="text" placeholder="City or airport" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">To<input type="text" placeholder="City or airport" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Passengers<input type="number" min="1" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Departure date<input type="date" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Return date <span style="font-weight: 400; color: #4E5E70">If any</span><input type="date" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Luggage or pets <span style="font-weight: 400; color: #4E5E70">Optional</span><input type="text" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Name<input type="text" autocomplete="name" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Email or phone<input type="text" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
+<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<button type="button" onClick="{{send}}" style="background: #021932; color: #F7F8F9; border: 1px solid #021932;  padding: 17px 30px; cursor: pointer; font-size: 15px; font-weight: 400">Request a charter quote</button>
+<p style="margin: 0; font-size: 14px; color: #4E5E70">Flights are operated by licensed operators. Urgent? WhatsApp +356 7900 1629.</p>
+</div>
+</form>
+</sc-if>
+</div>
+
+<!-- NEXT STEPS COLUMN -->
+\1
+<img src="/_blob/e3f50890cd2ed59dcbfe387c0581e65c" alt="Private jet cabin with a work table" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 45%; display: block">
+<div style="background: #021932; color: #FFFFFF; padding: 36px">
+<h2 style="margin: 0; font-size: 24px; font-weight: 400">{{nextTitle}}</h2>
+<ol style="margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
+<sc-for list="{{steps}}" as="step" hint-placeholder-count="3">
+<li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px">
+<span style="font-size: 14px; color: rgba(255,255,255,0.72); font-weight: 400; padding-top: 2px">{{step.n}}</span>
+<div><h3 style="margin: 0; font-size: 17px; font-weight: 400">{{step.title}}</h3><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.84)">{{step.body}}</p></div>
+</li>
+</sc-for>
+</ol>
+</div>
+<div style="background: #F7F8F9; border: 1px solid #D9DDE0; padding: 32px; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 20px; align-items: start">
+<img src="/_blob/33f50133f7100d5d6e4c5ba13385f9a7" alt="Andrea Cini" style="width: 88px; height: 110px; object-fit: cover; display: block">
+<div>
+<h2 style="margin: 0; font-size: 18px; font-weight: 400">Prefer to write directly?</h2>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #4E5E70">Write to the advisory team, led by founder Andrea Cini.</p>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.9"><a href="mailto:advisory@pickajet.com" style="font-weight: 400">advisory@pickajet.com</a><br>Charter: <a href="mailto:sales@pickajet.com">sales@pickajet.com</a><br>WhatsApp: <a href="tel:+35679001629">+356 7900 1629</a></p>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4E5E70">Accredited member, The Air Charter Association · Birkirkara, Malta</p>
+</aside>
+</main>
+
+<footer style="background: #F7F8F9; color: #021932; border-top: 1px solid #D9DDE0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 40px 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px">
+<div><a href="Main.dc.html" style="color: #021932; text-decoration: none; font-size: 34px; font-weight: 400; letter-spacing: 0.02em">Pickajet</a><p style="margin: 14px 0 0; max-width: 260px; font-size: 15px; line-height: 1.6; color: #4E5E70">Independent, buy-side aviation advisory. Owner oversight and private charter.</p></div>
+<div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E5A54; font-weight: 400">Head office</p><p style="margin: 0; font-size: 15px; line-height: 1.6">Zone 1, Central Business District, Legacy Business Centre, Office 2B, Level 2, Triq l-Intornjatur, Birkirkara CBD 1050</p><p style="margin: 16px 0 0; font-size: 15px; line-height: 1.7"><a href="tel:+35679001629" style="color: #021932; text-decoration: none">+356 7900 1629</a><br><a href="mailto:advisory@pickajet.com" style="color: #021932; text-decoration: none">advisory@pickajet.com</a><br><a href="mailto:sales@pickajet.com" style="color: #021932; text-decoration: none">sales@pickajet.com</a></p></div>
+<div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E5A54; font-weight: 400">Navigation</p><div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><a href="Advisory.dc.html" style="color: #021932; text-decoration: none">Advisory</a><a href="Oversight.dc.html" style="color: #021932; text-decoration: none">Owner Oversight</a><a href="Charter.dc.html" style="color: #021932; text-decoration: none">Charter</a><a href="Insights.dc.html" style="color: #021932; text-decoration: none">Insights</a><a href="About.dc.html" style="color: #021932; text-decoration: none">About</a></div></div>
+<div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E5A54; font-weight: 400">Follow us</p><div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><a href="#" style="color: #021932; text-decoration: none">Instagram</a><a href="#" style="color: #021932; text-decoration: none">LinkedIn</a></div></div>
+</div>
+<p style="margin: 56px 0 0; font-size: 13px; line-height: 1.7; color: #4E5E70">© 2026 Pickajet Ltd. All rights reserved. Pickajet® is a registered trademark of Pickajet Ltd. Pickajet Ltd coordinates charter and advises on the acquisition and ownership of corporate aircraft. In respect of charter, Pickajet acts solely as an intermediary. Pickajet is not an air carrier, does not own or operate aircraft, and is not a bank, lender, investment manager, law firm or tax adviser. Pickajet Ltd is incorporated in Malta under company number C 111172.</p>
+<div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid #D4B668; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px"><a href="#" style="color: #021932; text-decoration: none">Terms &amp; Conditions</a><a href="#" style="color: #021932; text-decoration: none">Privacy Policy</a><a href="#" style="color: #021932; text-decoration: none">Regulatory Disclosures</a></div>
+<img src="/_blob/8ac002adc5d203a8252c113f7b4e5a80" alt="The Air Charter Association, Accredited Member" style="width: 152px; height: 56px; display: block">
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { mode: 'advisory', sent: false, decision: 'Should we own an aircraft?', quiz: 'closed', q: 0, a: [] }; }
+renderVals() {
+
+const st = this.state;
+const QS = [ { t: 'Do you own an aircraft today?', o: ['Yes', 'No'] }, { t: 'Are you considering buying an aircraft?', o: ['Yes', 'Possibly', 'No'] }, { t: 'Do you need a flight in the next few weeks?', o: ['Yes', 'No'] } ];
+const answer = (val) => { const a = st.a.concat([val]); if (a.length >= 3) this.setState({ a, quiz: 'done' }); else this.setState({ a, q: a.length }); };
+let res = { title: 'Advisory: ownership assessment', body: 'A short assessment of your flying against the cost and commitment of ownership.', mode: 'advisory', decision: 'Should we own an aircraft?', href: 'Advisory.dc.html', page: 'Advisory' };
+if (st.quiz === 'done') { const [own, buy, flight] = st.a;
+  if (own === 'Yes') res = { title: 'Owner Oversight', body: 'An independent review of costs, operator performance and aircraft care for the aircraft you already own.', mode: 'advisory', decision: 'Reviewing current arrangements', href: 'Oversight.dc.html', page: 'Owner Oversight' };
+  else if (buy === 'Yes') res = { title: 'Advisory: acquisition and ownership', body: 'An acquisition and ownership strategy, with independent buyer representation if you want it.', mode: 'advisory', decision: 'How to buy and own an aircraft', href: 'Advisory.dc.html', page: 'Advisory' };
+  else if (buy === 'Possibly') res = { title: 'Advisory: ownership assessment', body: 'We compare your expected flying with the full cost of ownership, so you know whether buying makes sense yet.', mode: 'advisory', decision: 'Should we own an aircraft?', href: 'Advisory.dc.html', page: 'Advisory' };
+  else if (flight === 'Yes') res = { title: 'Private charter', body: 'Tell us the route, dates and passengers and we will source suitable aircraft from licensed operators.', mode: 'charter', decision: 'Not sure yet', href: 'Charter.dc.html', page: 'Charter' };
+  else res = { title: 'A conversation with an adviser', body: 'Tell us a little about your situation and we will suggest where to start.', mode: 'advisory', decision: 'Not sure yet', href: 'Advisory.dc.html', page: 'Advisory' }; }
+const quizVals = { quizClosed: st.quiz === 'closed', quizAsking: st.quiz === 'asking', quizDone: st.quiz === 'done', qNum: st.q + 1, qText: QS[Math.min(st.q, 2)].t,
+  qOpts: QS[Math.min(st.q, 2)].o.map((label) => ({ label, pick: () => answer(label) })),
+  startQuiz: () => this.setState({ quiz: 'asking', q: 0, a: [] }), resTitle: res.title, resBody: res.body, resHref: res.href, resPage: res.page,
+  applyResult: () => this.setState({ mode: res.mode, decision: res.decision, sent: false, quiz: 'closed' }),
+  decision: st.decision, setDecision: (e) => this.setState({ decision: e.target.value }) };
+const adv = this.state.mode === 'advisory';
+const sent = !!this.state.sent;
+const advSteps = [
+{ n: '01', title: 'We reply', body: 'Andrea reads your note and replies within 24 hours.' },
+{ n: '02', title: 'A short call', body: 'We talk through the decision, what you have in place and who else is advising you.' },
+{ n: '03', title: 'Written scope and fee', body: 'You receive a proposal setting out the work, who we act for and the fee. Nothing starts until you agree it.' }
+];
+const chSteps = [
+{ n: '01', title: 'We check availability', body: 'We source suitable aircraft from licensed operators for your route and dates.' },
+{ n: '02', title: 'You receive options', body: 'Aircraft, timings and price for each option, so you can compare them.' },
+{ n: '03', title: 'We coordinate the trip', body: 'Once you confirm, we manage the details through to your journey.' }
+];
+return Object.assign(quizVals, {
+advTab: adv, chTab: !adv,
+sent: sent, showAdvisoryForm: adv && !sent, showCharterForm: !adv && !sent,
+nextTitle: adv ? 'What happens next' : 'What happens with a charter request',
+steps: adv ? advSteps : chSteps,
+showAdvisory: () => this.setState({ mode: 'advisory', sent: false }),
+showCharter: () => this.setState({ mode: 'charter', sent: false }),
+send: () => this.setState({ sent: true }),
+reset: () => this.setState({ sent: false })
+});
+}
+}
+</script>
+</body>
+</html>

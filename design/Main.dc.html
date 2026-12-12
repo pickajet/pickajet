@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pickajet homepage — desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Gilroy';src:url(/_blob/5c9c03c7a9fcb0695e79e326607beeab) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Gilroy';src:url(/_blob/bbb999b82841fa1006c1ab79ecfd9c44) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Gilroy';src:url(/_blob/53815ce25ecfa4edf124399e489f315d) format('woff2');font-weight:800;font-display:swap}
+.grain{background-image:url(/_blob/4c9576ef5b89d62a956048e6a1391fa2);background-size:256px 256px}
+body{margin:0;background:#EEF0F1}
+*{box-sizing:border-box}
+a{color:#021932}a:hover{color:#6E5A54}
+@keyframes pj-reveal{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){.reveal{animation:pj-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 18%}}
+@media (prefers-reduced-motion: reduce){.reveal{animation:none!important}}
+.pj-nav a:hover{color:#FFFFFF!important}
+.hero-jet *{vector-effect:non-scaling-stroke}
+input,select,textarea{font:inherit}
+@media (max-width: 1279px){.hero-jet{display:none}}
+.pj-ins:hover span:nth-child(2){text-decoration:underline;text-underline-offset:4px}
+.pj-img img{transition:transform 0.8s ease}.pj-img:hover img{transform:scale(1.03)}
+@media (prefers-reduced-motion: reduce){.pj-img img{transition:none}}
+.pj-scard img{transition:transform 1s ease}.pj-scard:hover img{transform:scale(1.04)}.pj-scard .pj-tint{transition:background 0.5s ease}.pj-scard:hover .pj-tint{background:rgba(2,25,50,0.64)!important}
+.pj-circ{transition:background 0.3s ease,color 0.3s ease}.pj-scard:hover .pj-circ,.pj-pcard:hover .pj-circ,a:hover>.pj-circ{background:#FFFFFF;color:#021932;border-color:#D4B668!important}
+.pj-pcard img,.pj-icard .grain{transition:transform 0.8s ease}.pj-pcard:hover img{transform:scale(1.03)}
+.pj-icard:hover .pj-ih{text-decoration:underline;text-underline-offset:4px}
+.pj-rb:hover{background:#FFFFFF!important;color:#021932!important}
+@media (prefers-reduced-motion: reduce){.pj-scard img,.pj-pcard img{transition:none}}
+</style>
+</helmet>
+<div style="font-family: 'Gilroy', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; color: #021932; background: #EEF0F1; width: 100%">
+
+<!-- NAV -->
+<header class="grain" style="background-color: #021932; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<a href="Main.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 32px; font-weight: 400; letter-spacing: 0.02em">Pickajet</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; font-size: 15px">
+<a href="Advisory.dc.html" style="color: #FFFFFF; text-decoration: none">Advisory</a>
+<a href="Oversight.dc.html" style="color: #FFFFFF; text-decoration: none">Owner Oversight</a>
+<a href="Charter.dc.html" style="color: #FFFFFF; text-decoration: none">Charter</a>
+<a href="Insights.dc.html" style="color: #FFFFFF; text-decoration: none">Insights</a>
+<a href="About.dc.html" style="color: #FFFFFF; text-decoration: none">About</a>
+<a href="Enquiry.dc.html" style="background: #F7F8F9; color: #021932; border: 1px solid #D4B668; text-decoration: none; padding: 13px 22px; font-size: 15px; font-weight: 400">Speak to an adviser</a>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section style="position: relative; background: linear-gradient(180deg, #021932 0%, #011326 100%); color: #FFFFFF; overflow: hidden">
+<div aria-hidden="true" class="grain" style="position: absolute; inset: 0; pointer-events: none"></div>
+<svg class="hero-jet" aria-hidden="true" viewBox="0 0 640 160" fill="none" style="position: absolute; top: -20px; right: -288px; width: 2600px; height: auto; opacity: 0.85; pointer-events: none; mask-image: linear-gradient(90deg, transparent 0%, transparent 62%, rgba(0,0,0,0.08) 66%, rgba(0,0,0,0.22) 70%, rgba(0,0,0,0.45) 74%, rgba(0,0,0,0.75) 78%, #000 83%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 62%, rgba(0,0,0,0.08) 66%, rgba(0,0,0,0.22) 70%, rgba(0,0,0,0.45) 74%, rgba(0,0,0,0.75) 78%, #000 83%)"><g transform="translate(7 -108)" stroke="#A3AEB8" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="1.45" d="M33 223 C37 218 51 214 63 206 L76 197 C85 191 101 189 121 189 L342 188 C353 184 374 184 398 184 L422 184 C431 182 438 176 443 169 L461 146 L464 137 C467 130 482 130 500 132 C513 133 524 136 531 139 L594 140 L564 142 L523 144 L508 148 L489 200 C492 203 485 206 473 209 C453 216 411 224 378 230 C354 236 319 243 285 244 L245 244 C225 244 211 242 198 239 C184 235 167 233 150 233 L81 234 C56 234 41 228 33 223 Z"/>
+    <path stroke-width="1.3" d="M214 232 C226 230 251 230 274 230 C310 230 345 233 380 234 L492 233 C498 232 505 226 513 220 L549 194 L560 192 L538 214 C530 221 525 226 520 230 C515 233 507 234 495 234 L384 237 C332 237 293 241 250 240 C234 239 221 237 214 234"/>
+    <path stroke-width="1.15" d="M375 188 C390 184 414 184 434 187 C450 189 460 194 463 200 C464 205 459 211 449 213 C430 217 399 217 377 213 M374 188 C369 192 369 208 374 213 C380 216 383 207 382 199 C381 192 378 188 374 188 Z"/>
+    <path stroke-width=".75" opacity=".65" d="M375 192 C373 197 373 205 376 210 M444 189 C448 195 449 203 446 212 M465 142 C484 144 505 143 531 139 M462 148 C474 149 492 149 508 148"/>
+    <path stroke-width="1.05" d="M68 205 L77 198 L85 197 L80 205 Z M83 205 L88 197 L101 197 L97 204 Z M120 230 L119 196 Q119 192 124 192 L130 192 Q135 192 135 197 L136 230 Z"/>
+    <g stroke-width=".95">
+      <ellipse cx="158" cy="208" rx="6.3" ry="4.3"/>
+      <ellipse cx="183" cy="208" rx="6.3" ry="4.3"/>
+      <ellipse cx="207" cy="207.5" rx="6.3" ry="4.3"/>
+      <ellipse cx="231" cy="207.5" rx="6.3" ry="4.3"/>
+      <rect x="246.5" y="201" width="16" height="13" rx="4.5"/>
+      <ellipse cx="254.5" cy="207.5" rx="5.1" ry="3.3"/>
+      <rect x="269.5" y="201" width="16" height="13" rx="4.5"/>
+      <ellipse cx="277.5" cy="207.5" rx="5.1" ry="3.3"/>
+      <ellipse cx="300.5" cy="207" rx="6.3" ry="4.3"/>
+      <ellipse cx="324" cy="207" rx="6.3" ry="4.3"/>
+    </g>
+    <path stroke-width=".8" opacity=".7" d="M45 221 C81 219 123 217 175 217 L378 217 C411 217 440 216 463 212 M67 225 C98 224 135 222 173 222 L371 222 M550 200 L541 202 M196 188 L203 183 M145 233 L150 239"/>
+  </g></svg>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 150px 40px 64px">
+<h1 style="margin: 0; max-width: 760px; font-size: 60px; line-height: 1.08; font-weight: 400; letter-spacing: -0.01em">Buy-side aviation advice, grounded in how aircraft really operate.</h1>
+<p style="margin: 28px 0 0; max-width: 560px; font-size: 19px; line-height: 1.6; color: rgba(255,255,255,0.88)">We act only for the buyer. Our operational and commercial experience answers the question contracts and spreadsheets cannot: will this decision work in practice?</p>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px">
+<a href="Enquiry.dc.html" style="background: #F7F8F9; color: #021932; border: 1px solid #D4B668; text-decoration: none; padding: 17px 28px; font-size: 15px; font-weight: 400">Speak to an adviser</a>
+<a href="Advisory.dc.html" style="border: 1px solid rgba(255,255,255,0.7); color: #FFFFFF; text-decoration: none; padding: 16px 28px; font-size: 15px; font-weight: 400">Explore our advisory services</a>
+</div>
+<div style="margin-top: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid rgba(255,255,255,0.22)">
+<a href="#help" style="color: #FFFFFF; text-decoration: none; padding: 22px 24px 0 0"><span style="display: block; font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.1em">01</span><span style="display: block; margin-top: 6px; font-size: 19px">Should you own an aircraft?</span></a>
+<a href="#help" style="color: #FFFFFF; text-decoration: none; padding: 22px 24px 0 0"><span style="display: block; font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.1em">02</span><span style="display: block; margin-top: 6px; font-size: 19px">How should we buy and own the aircraft?</span></a>
+<a href="#help" style="color: #FFFFFF; text-decoration: none; padding: 22px 24px 0 0"><span style="display: block; font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.1em">03</span><span style="display: block; margin-top: 6px; font-size: 19px">Are our current arrangements working?</span></a>
+<a href="Enquiry.dc.html" style="color: #FFFFFF; text-decoration: none; padding: 22px 0 0 24px; border-left: 1px solid rgba(255,255,255,0.22)"><span style="display: block; font-size: 13px; color: rgba(255,255,255,0.75); letter-spacing: 0.1em">NOT SURE WHERE TO START?</span><span style="display: block; margin-top: 6px; font-size: 19px">Speak to an adviser →</span></a>
+</div>
+</div>
+</section>
+
+<!-- WHY PICKAJET -->
+<section class="reveal" id="why" style="max-width: 1240px; margin: 0 auto; padding: 136px 40px 128px">
+<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 72px; align-items: end">
+<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Why Pickajet</p><h2 style="margin: 0; font-size: 54px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">Your lawyer checks the contract.<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">We check whether it will work.</span></h2></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">Some aviation decisions look sound on paper and fail in operation. We work alongside your legal and tax advisers, bringing the operational and commercial judgement that a document review cannot provide.</p>
+</div>
+<p style="margin: 28px 0 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-size: 15px; color: #3E4C5C"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4B668" stroke-width="1.4" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9M12 3C9.4 5.6 8.1 8.6 8.1 12s1.3 6.4 3.9 9"></path></svg>Based in Malta, advising clients internationally.</p>
+<div style="margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #021932">
+<div style="padding: 28px 32px 0 0"><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">01</p><h3 style="margin: 14px 0 0; font-size: 26px; font-weight: 400">We advise the buyer, not the seller</h3><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #3E4C5C">We are engaged by you under a written mandate. We do not sell aircraft, so we can recommend against a purchase when that is the right answer.</p></div><div style="padding: 28px 32px 0 0"><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">02</p><h3 style="margin: 14px 0 0; font-size: 26px; font-weight: 400">Operational understanding</h3><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #3E4C5C">More than a decade across aviation operations, with training as an EASA-framework internal auditor and as a flight dispatcher.</p></div><div style="padding: 28px 32px 0 0"><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">03</p><h3 style="margin: 14px 0 0; font-size: 26px; font-weight: 400">Commercial understanding</h3><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #3E4C5C">What an aircraft really costs to own and run, how operators and management deals work, and what the market will pay.</p></div>
+</div>
+<div style="margin-top: 80px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; padding: 48px 0; border-top: 1px solid #C9CFD4; border-bottom: 1px solid #C9CFD4">
+<p style="margin: 0; font-size: 38px; line-height: 1.18; letter-spacing: -0.01em">The broker facilitates the transaction.<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">We advise the buyer.</span></p>
+<div>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3E4C5C">Buying a property that needs significant work, you would have an agent, a lawyer and a bank, and you would still appoint an independent architect to judge the building. We play that role for an aircraft.</p>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #3E4C5C">We work with your broker, not against them. Their role is to complete the transaction; ours is to tell you whether the aircraft, and the ownership it brings, are right for you.</p>
+</div>
+</div>
+<div style="margin-top: 64px; border: 1px solid #C9CFD4; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #F7F8F9">
+<div style="padding: 32px 36px 36px; border-right: 1px solid #C9CFD4; border-bottom: 1px solid #C9CFD4;">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">01 — Operator</p>
+<p style="margin: 28px 0 0; font-size: 15px; line-height: 1.6; color: #6B7684"><span style="display: inline-block; min-width: 92px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase">On paper</span>The management agreement sets out what the operator must deliver.</p>
+<p style="margin: 14px 0 0; font-size: 22px; line-height: 1.4; color: #021932"><span style="display: block; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(2,25,50,0.42); margin-bottom: 8px">In practice</span>Whether that operator has the crews, maintenance capacity and reporting to deliver it.</p>
+</div>
+<div style="padding: 32px 36px 36px;  border-bottom: 1px solid #C9CFD4;">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">02 — Mission</p>
+<p style="margin: 28px 0 0; font-size: 15px; line-height: 1.6; color: #6B7684"><span style="display: inline-block; min-width: 92px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase">On paper</span>The aircraft meets the range in the brochure.</p>
+<p style="margin: 14px 0 0; font-size: 22px; line-height: 1.4; color: #021932"><span style="display: block; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(2,25,50,0.42); margin-bottom: 8px">In practice</span>Whether it works at your airports, in winter, with your passengers and luggage.</p>
+</div>
+<div style="padding: 32px 36px 36px; border-right: 1px solid #C9CFD4; ">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">03 — Cost</p>
+<p style="margin: 28px 0 0; font-size: 15px; line-height: 1.6; color: #6B7684"><span style="display: inline-block; min-width: 92px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase">On paper</span>A purchase price and a specification.</p>
+<p style="margin: 14px 0 0; font-size: 22px; line-height: 1.4; color: #021932"><span style="display: block; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(2,25,50,0.42); margin-bottom: 8px">In practice</span>What it will cost to run at your hours, and how the market is likely to value it when you sell.</p>
+</div>
+<div style="padding: 32px 36px 36px;  ">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">04 — Charter income</p>
+<p style="margin: 28px 0 0; font-size: 15px; line-height: 1.6; color: #6B7684"><span style="display: inline-block; min-width: 92px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase">On paper</span>A projection of what the aircraft could earn.</p>
+<p style="margin: 14px 0 0; font-size: 22px; line-height: 1.4; color: #021932"><span style="display: block; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(2,25,50,0.42); margin-bottom: 8px">In practice</span>What charter use realistically brings in, and what it means for your availability and the aircraft’s wear.</p>
+</div>
+</div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="reveal" aria-label="Credentials" style="background: #F7F8F9; border-top: 1px solid #D9DDE0; border-bottom: 1px solid #D9DDE0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 128px 40px">
+<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 72px; align-items: end">
+<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Credentials</p><h2 style="margin: 0; font-size: 54px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">Real experience,<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">on your side of the table.</span></h2></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">Operations, auditing and dispatch: the disciplines that decide whether an aircraft works in practice, applied for the buyer.</p>
+</div>
+<div style="margin-top: 64px; border: 1px solid #C9CFD4; border-top: 2px solid #D4B668; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #FFFFFF">
+<div style="grid-column: span 2; padding: 32px 36px 36px;  border-bottom: 1px solid #C9CFD4;">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">01 — Operations</p>
+<p style="margin: 40px 0 0; font-size: 128px; line-height: 1; font-weight: 300; letter-spacing: -0.03em; color: #021932">10<span style="color: rgba(2,25,50,0.42)">+</span></p>
+<p style="margin: 18px 0 0; max-width: 520px; font-size: 15px; line-height: 1.6; color: #3E4C5C">Years in corporate aviation, across flight operations, sales and key account management at aircraft operators.</p>
+</div>
+<div style="grid-column: span 1; padding: 32px 36px 36px; border-right: 1px solid #C9CFD4; border-bottom: 1px solid #C9CFD4;">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">02 — Internal auditor</p>
+<p style="margin: 40px 0 0; font-size: 92px; line-height: 1; font-weight: 300; letter-spacing: -0.03em; color: #021932">EASA<span style="color: rgba(2,25,50,0.42)"></span></p>
+<p style="margin: 18px 0 0; max-width: 520px; font-size: 15px; line-height: 1.6; color: #3E4C5C">Trained as an aviation internal auditor under the EASA framework: ORO.GEN.200, CAMO.A.200 and 145.A.65.</p>
+</div>
+<div style="grid-column: span 1; padding: 32px 36px 36px;  border-bottom: 1px solid #C9CFD4;">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">03 — Flight dispatcher</p>
+<p style="margin: 40px 0 0; font-size: 92px; line-height: 1; font-weight: 300; letter-spacing: -0.03em; color: #021932">Dispatch<span style="color: rgba(2,25,50,0.42)"></span></p>
+<p style="margin: 18px 0 0; max-width: 520px; font-size: 15px; line-height: 1.6; color: #3E4C5C">Trained in the flight planning and operational control behind every safe departure.</p>
+</div>
+<div style="grid-column: span 1; padding: 32px 36px 36px; border-right: 1px solid #C9CFD4; ">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">04 — Mandate</p>
+<p style="margin: 40px 0 0; font-size: 92px; line-height: 1; font-weight: 300; letter-spacing: -0.03em; color: #021932">Buy<span style="color: rgba(2,25,50,0.42)">-side</span></p>
+<p style="margin: 18px 0 0; max-width: 520px; font-size: 15px; line-height: 1.6; color: #3E4C5C">On acquisition mandates we are engaged by the buyer, with the fee agreed upfront.</p>
+</div>
+<div style="padding: 32px 36px 36px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">05 — Accreditation</p><div style="margin-top: 36px; height: 92px; display: flex; align-items: center"><img src="/_blob/8ac002adc5d203a8252c113f7b4e5a80" alt="The Air Charter Association, Accredited Member" style="width: 190px; height: 70px; display: block"></div><p style="margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: #3E4C5C">Accredited member of The Air Charter Association.</p></div>
+</div>
+</div>
+</section>
+
+<!-- HOW WE HELP -->
+<section class="reveal" id="help" style="max-width: 1240px; margin: 0 auto; padding: 136px 40px 128px">
+<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 72px; align-items: end">
+<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Advisory services</p><h2 style="margin: 0; font-size: 54px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">Independent advice,<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">at every stage of ownership.</span></h2></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">Most clients come to us with one of these questions. We help you answer it on the evidence, then coordinate the next step.</p>
+</div>
+<div style="margin-top: 64px; display: flex; flex-direction: column; gap: 14px">
+<a href="Advisory.dc.html#charter-or-acquire" class="pj-scard" style="position: relative; display: block; min-height: 340px; overflow: hidden; background: #021932; color: #FFFFFF; text-decoration: none">
+<img src="/_blob/4a514fe7723c7cbb6b49b01c6dcdd61b" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block">
+<span aria-hidden="true" class="pj-tint" style="position: absolute; inset: 0; background: rgba(2,25,50,0.74)"></span>
+<span style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; min-height: 340px; padding: 36px 40px">
+<span style="display: flex; flex-direction: column">
+<span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.7)">01 — Ownership assessment</span>
+<span style="margin-top: 14px; font-size: 15px; letter-spacing: 0.02em">Mission. Cost. Recommendation.</span>
+<span style="margin-top: auto; padding-top: 40px; font-size: 40px; line-height: 1.12; letter-spacing: -0.01em">Should you own an aircraft?</span>
+<span style="margin-top: 14px; max-width: 620px; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.82)">An independent view, before you commit. We set the way you actually fly against the full cost and obligations of owning, so you decide on evidence rather than a sales pitch.</span>
+<span style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); font-size: 13px">Hours and routes</span><span style="padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); font-size: 13px">Full cost of owning</span><span style="padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); font-size: 13px">Written recommendation</span></span>
+</span>
+<span style="align-self: end"><span aria-hidden="true" class="pj-circ" style="flex: none; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></span>
+</span>
+</a>
+<a href="Advisory.dc.html#buy-and-own" class="pj-scard" style="position: relative; display: block; min-height: 340px; overflow: hidden; background: #021932; color: #FFFFFF; text-decoration: none">
+<img src="/_blob/9433be41524954bff2d352bea3589afa" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block">
+<span aria-hidden="true" class="pj-tint" style="position: absolute; inset: 0; background: rgba(2,25,50,0.74)"></span>
+<span style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; min-height: 340px; padding: 36px 40px">
+<span style="display: flex; flex-direction: column">
+<span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.7)">02 — Acquisition advisory</span>
+<span style="margin-top: 14px; font-size: 15px; letter-spacing: 0.02em">Specification. Structure. Transaction.</span>
+<span style="margin-top: auto; padding-top: 40px; font-size: 40px; line-height: 1.12; letter-spacing: -0.01em">How should we buy and own the aircraft?</span>
+<span style="margin-top: 14px; max-width: 620px; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.82)">We define the acquisition and ownership strategy and, where you want it, represent you as an independent buyer’s adviser through to delivery.</span>
+<span style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); font-size: 13px">Mission fit</span><span style="padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); font-size: 13px">Ownership structure</span><span style="padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); font-size: 13px">Search to delivery</span></span>
+</span>
+<span style="align-self: end"><span aria-hidden="true" class="pj-circ" style="flex: none; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></span>
+</span>
+</a>
+<a href="Oversight.dc.html" class="pj-scard" style="position: relative; display: block; min-height: 340px; overflow: hidden; background: #021932; color: #FFFFFF; text-decoration: none">
+<img src="/_blob/1bc919b8169318cb70b536bf566b10c1" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block">
+<span aria-hidden="true" class="pj-tint" style="position: absolute; inset: 0; background: rgba(2,25,50,0.74)"></span>
+<span style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; min-height: 340px; padding: 36px 40px">
+<span style="display: flex; flex-direction: column">
+<span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.7)">03 — Owner Oversight</span>
+<span style="margin-top: 14px; font-size: 15px; letter-spacing: 0.02em">Costs. Operator. Aircraft care.</span>
+<span style="margin-top: auto; padding-top: 40px; font-size: 40px; line-height: 1.12; letter-spacing: -0.01em">Are our current arrangements working?</span>
+<span style="margin-top: 14px; max-width: 620px; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.82)">For aircraft already flying: an independent view of costs, operator performance and how the aircraft is cared for and used.</span>
+<span style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); font-size: 13px">Costs against budget</span><span style="padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); font-size: 13px">Operator performance</span><span style="padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); font-size: 13px">Aircraft care</span></span>
+</span>
+<span style="align-self: end"><span aria-hidden="true" class="pj-circ" style="flex: none; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></span>
+</span>
+</a>
+<a href="Advisory.dc.html#aoc" class="pj-scard grain" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; padding: 28px 40px; background-color: #021932; color: #FFFFFF; text-decoration: none">
+<span style="display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: center">
+<span><span style="display: block; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.7)">04 — AOC certification</span><span style="display: block; margin-top: 8px; font-size: 14px; color: rgba(255,255,255,0.85)">Plan. Organisation. Certification.</span></span>
+<span><span style="display: block; font-size: 28px; line-height: 1.2">Setting up an AOC in Malta?</span><span style="display: block; margin-top: 8px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.78)">We project-manage AOC certification within the Maltese jurisdiction, from first plan to certificate.</span></span>
+</span>
+<span aria-hidden="true" class="pj-circ" style="flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span>
+</a>
+</div>
+</section>
+
+<!-- HOW PICKAJET WORKS -->
+<section class="reveal grain" id="works" style="background-color: #021932; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 128px 40px">
+<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 72px; align-items: end">
+<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.7)"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>How Pickajet works</p><h2 style="margin: 0; font-size: 54px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">A defined brief.<br><span style="font-weight: 300; color: rgba(255,255,255,0.55)">An honest comparison.</span></h2></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.8)">And your advisers kept in the loop at every step.</p>
+</div>
+<div style="margin-top: 56px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.2); border-bottom: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 15px; color: rgba(255,255,255,0.8)">Our process</span>
+<span style="display: flex; align-items: center; gap: 14px"><span aria-live="polite" style="font-size: 15px"><span>{{stepNo}}</span><span style="color: rgba(255,255,255,0.55)"> / 03</span></span>
+<button type="button" class="pj-rb" aria-label="Previous step" onClick="{{prevStep}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); background: transparent; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<button type="button" class="pj-rb" aria-label="Next step" onClick="{{nextStep}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); background: transparent; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></span>
+</div>
+<div style="margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: stretch">
+<div style="position: relative; min-height: 480px; overflow: hidden">
+<img src="/_blob/3a19efc0fbf0eeaccf588a8eabc81e4c" alt="Business jet with airstairs down on a snowy ramp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block">
+<div style="position: absolute; left: 28px; bottom: 28px; max-width: 420px; background: #FFFFFF; color: #021932; padding: 22px 24px">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">Step {{stepNo}} · For example</p>
+<p aria-live="polite" style="margin: 10px 0 0; font-size: 17px; line-height: 1.5">{{stepExample}}</p>
+</div>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="3"><li style="border-top: 1px solid rgba(255,255,255,0.2)">
+<span aria-hidden="true" style="display: block; height: 2px; margin-top: -1px; width: {{st.bar}}; background: #D4B668; transition: width 0.5s ease"></span>
+<button type="button" aria-expanded="{{st.expanded}}" onClick="{{st.pick}}" style="width: 100%; text-align: left; padding: 24px 0; border: 0; background: transparent; color: {{st.color}}; font: inherit; cursor: pointer; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px">
+<span style="font-size: 14px; padding-top: 5px">{{st.n}}</span>
+<span><span style="display: block; font-size: 24px; line-height: 1.3">{{st.title}}</span>
+<sc-if value="{{st.open}}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 12px; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.8)">{{st.text}}</span></sc-if></span>
+</button></li></sc-for>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ADVISORY IN PRACTICE -->
+<section class="reveal" style="max-width: 1240px; margin: 0 auto; padding: 136px 40px 128px">
+<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 72px; align-items: end">
+<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Advisory in practice</p><h2 style="margin: 0; font-size: 50px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">Before committing capital,<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">test the model.</span></h2></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">A client planned to buy an aircraft to launch a regional seat-sharing service. Our review came before the purchase.</p>
+</div>
+<div style="margin-top: 64px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); border: 1px solid #C9CFD4; border-top: 2px solid #021932; background: #F7F8F9">
+<img src="/_blob/a52a1539c2ed11edd0570e9411bb154e" alt="Passenger boarding a private jet" style="width: 100%; height: 100%; min-height: 360px; object-fit: cover; display: block">
+<div style="display: grid; grid-template-rows: 1fr auto">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+<div style="padding: 32px 32px 40px; border-right: 1px solid #C9CFD4;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">01 — The question</p><p style="margin: 32px 0 0; font-size: 18px; line-height: 1.5; font-weight: 300; color: #021932">Would the seat-sharing model work as proposed, once an aircraft was bought?</p></div>
+<div style="padding: 32px 32px 40px; border-right: 1px solid #C9CFD4;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">02 — What we found</p><p style="margin: 32px 0 0; font-size: 18px; line-height: 1.5; font-weight: 300; color: #021932">It depended on operating and approval requirements that buying an aircraft would not resolve on its own.</p></div>
+<div style="padding: 32px 32px 40px; "><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">03 — Our advice</p><p style="margin: 32px 0 0; font-size: 18px; line-height: 1.5; font-weight: 300; color: #021932">Reassess the structure first, so capital is committed only once the model can operate.</p></div>
+</div>
+<a href="CaseStudy.dc.html" style="display: flex; align-items: center; justify-content: space-between; padding: 22px 32px; border-top: 1px solid #C9CFD4; color: #021932; text-decoration: none; font-size: 15px">Read the full case study<span aria-hidden="true" class="pj-circ" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #021932; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="reveal" aria-label="Client testimonial" style="max-width: 1240px; margin: 0 auto; padding: 136px 40px 128px">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 72px; align-items: start">
+<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Client stories</p><h2 style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 400; letter-spacing: -0.01em">What clients<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">say about us.</span></h2></div>
+<figure style="margin: 0; padding-top: 8px; border-top: 1px solid #D4B668">
+<blockquote style="margin: 28px 0 0; font-size: 32px; line-height: 1.45; font-weight: 300; color: #021932">“Prompt, professional service throughout. Andrea helped arrange a private jet charter for our client and took the time to share his knowledge and guide us through the process. We look forward to working with Pickajet again.”</blockquote>
+<figcaption style="margin-top: 32px; display: flex; align-items: center; gap: 16px"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 50%; background: #021932; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px">CI</span><span><span style="display: block; font-size: 16px">Charter intermediary</span><span style="display: block; font-size: 14px; color: #6B7684">A flight organised from Switzerland to Malta</span></span></figcaption>
+</figure>
+</div>
+</section>
+
+<!-- PROFESSIONAL ADVISERS -->
+<section class="reveal grain" id="advisers" style="background-color: #021932; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 128px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: start">
+<div>
+<p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.7)"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>For professional advisers</p>
+<h2 style="margin: 0; font-size: 50px; line-height: 1.08; font-weight: 400; letter-spacing: -0.02em">Advising a client on an aircraft decision?<br><span style="font-weight: 300; color: rgba(255,255,255,0.55)">The relationship stays yours.</span></h2>
+<p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.82)">When an aviation matter arises within an existing client relationship, we provide the specialist operational and commercial perspective needed to support the decision, alongside you.</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 8px 14px; border: 1px solid rgba(255,255,255,0.3); font-size: 14px">Family offices</span><span style="padding: 8px 14px; border: 1px solid rgba(255,255,255,0.3); font-size: 14px">Private banks</span><span style="padding: 8px 14px; border: 1px solid rgba(255,255,255,0.3); font-size: 14px">Wealth planners</span><span style="padding: 8px 14px; border: 1px solid rgba(255,255,255,0.3); font-size: 14px">Lawyers</span><span style="padding: 8px 14px; border: 1px solid rgba(255,255,255,0.3); font-size: 14px">Fiduciaries</span><span style="padding: 8px 14px; border: 1px solid rgba(255,255,255,0.3); font-size: 14px">Corporate-service providers</span><span style="padding: 8px 14px; border: 1px solid rgba(255,255,255,0.3); font-size: 14px">Tax advisers</span></div>
+<a href="Enquiry.dc.html" style="display: inline-block; margin-top: 40px; background: #F7F8F9; color: #021932; border: 1px solid #D4B668; text-decoration: none; padding: 17px 28px; font-size: 15px">Discuss a client requirement</a>
+</div>
+<div style="border-bottom: 1px solid rgba(255,255,255,0.2)">
+<div style="padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.2); display: grid; grid-template-columns: 44px minmax(0, 1fr)"><span style="font-size: 13px; color: rgba(255,255,255,0.6); padding-top: 4px">01</span><div><p style="margin: 0; font-size: 20px">Where we can help</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.78)">Whether to buy, which aircraft, what ownership will cost, and whether an owner’s current operator arrangements serve their interests.</p></div></div>
+<div style="padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.2); display: grid; grid-template-columns: 44px minmax(0, 1fr)"><span style="font-size: 13px; color: rgba(255,255,255,0.6); padding-top: 4px">02</span><div><p style="margin: 0; font-size: 20px">Where our role ends</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.78)">We do not sell or operate aircraft. Legal, tax and financing advice remain with you and the client’s specialists.</p></div></div>
+<div style="padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.2); display: grid; grid-template-columns: 44px minmax(0, 1fr)"><span style="font-size: 13px; color: rgba(255,255,255,0.6); padding-top: 4px">03</span><div><p style="margin: 0; font-size: 20px">How we work alongside you</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.78)">We agree the scope with you and the client before any work begins, and keep you involved throughout.</p></div></div>
+<div style="padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.2); display: grid; grid-template-columns: 44px minmax(0, 1fr)"><span style="font-size: 13px; color: rgba(255,255,255,0.6); padding-top: 4px">04</span><div><p style="margin: 0; font-size: 20px">How to start</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.78)">If an aircraft-related matter arises, we welcome an initial discussion to establish whether independent aviation support would be appropriate.</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- PEOPLE -->
+<section class="reveal" style="max-width: 1240px; margin: 0 auto; padding: 0 40px 128px">
+<div style="padding-top: 96px; border-top: 1px solid #D9DDE0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start">
+<div>
+<p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Who you will work with</p>
+<h2 style="margin: 0; font-size: 46px; line-height: 1.12; font-weight: 400; letter-spacing: -0.01em; font-size: 42px">Advice from people who have run aircraft.</h2>
+<p style="margin: 24px 0 0; font-size: 17px; line-height: 1.7; color: #3E4C5C">A small team, so you deal with the person doing the work, from the first call to the final recommendation.</p>
+<a href="About.dc.html" style="display: inline-block; margin-top: 24px; font-size: 15px">About Pickajet →</a>
+</div>
+<article>
+<img src="/_blob/33f50133f7100d5d6e4c5ba13385f9a7" alt="Andrea Cini" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block">
+<h3 style="margin: 24px 0 0; font-size: 26px; font-weight: 400">Andrea Cini</h3>
+<p style="margin: 6px 0 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E5A54">Founder &amp; Managing Director</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3E4C5C">Founded Pickajet in 2022 after more than a decade in corporate aviation, across flight operations, sales and key account management at aircraft operators. Trained as an aviation internal auditor under the EASA framework (ORO.GEN.200, CAMO.A.200, 145.A.65), and as a flight dispatcher.</p>
+</article>
+<article>
+<img src="/_blob/df82c553d6f31d1f1fcb181c87435a66" alt="Kotryna Pisani" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block">
+<h3 style="margin: 24px 0 0; font-size: 26px; font-weight: 400">Kotryna Pisani</h3>
+<p style="margin: 6px 0 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E5A54">Executive Assistant &amp; Business Administration</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3E4C5C">Coordinates day-to-day client work, administration and scheduling for the team.</p>
+</article>
+</div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="reveal" style="max-width: 1240px; margin: 0 auto; padding: 136px 40px 128px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Insights</p><h2 style="margin: 0; font-size: 50px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">Resources<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">from operational experience.</span></h2></div>
+<a href="Insights.dc.html" style="display: inline-flex; align-items: center; gap: 14px; font-size: 15px; color: #021932; text-decoration: none">All insights<span aria-hidden="true" class="pj-circ" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #021932; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+</div>
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+<a href="Insights.dc.html" class="pj-icard" style="display: block; color: #021932; text-decoration: none">
+<span class="grain" style="position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 4 / 3; padding: 24px 26px 28px; background-color: #021932; color: #FFFFFF; overflow: hidden">
+<span style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.7); padding-top: 14px; border-top: 1px solid #D4B668; align-self: flex-start">Guide · Ownership</span>
+<span style="font-size: 30px; line-height: 1.15; letter-spacing: -0.01em">Ownership costs<br><span style="font-weight: 300; color: rgba(255,255,255,0.6)">When does buying make sense?</span></span>
+</span>
+<span style="display: block; margin-top: 18px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B7684">Pickajet Insights</span>
+<span class="pj-ih" style="display: block; margin-top: 8px; font-size: 22px; line-height: 1.35">Aircraft ownership costs: when does buying a jet make financial sense?</span>
+</a>
+<a href="CaseStudy.dc.html" class="pj-icard" style="display: block; color: #021932; text-decoration: none">
+<span class="grain" style="position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 4 / 3; padding: 24px 26px 28px; background-color: #021932; color: #FFFFFF; overflow: hidden">
+<span style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.7); padding-top: 14px; border-top: 1px solid #D4B668; align-self: flex-start">Case study · Advisory</span>
+<span style="font-size: 30px; line-height: 1.15; letter-spacing: -0.01em">Before capital<br><span style="font-weight: 300; color: rgba(255,255,255,0.6)">Assessing an aviation concept</span></span>
+</span>
+<span style="display: block; margin-top: 18px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B7684">Pickajet Insights</span>
+<span class="pj-ih" style="display: block; margin-top: 8px; font-size: 22px; line-height: 1.35">Assessing an aviation concept before capital commitment.</span>
+</a>
+<a href="Insights.dc.html" class="pj-icard" style="display: block; color: #021932; text-decoration: none">
+<span class="grain" style="position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 4 / 3; padding: 24px 26px 28px; background-color: #021932; color: #FFFFFF; overflow: hidden">
+<span style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.7); padding-top: 14px; border-top: 1px solid #D4B668; align-self: flex-start">Case study · Charter</span>
+<span style="font-size: 30px; line-height: 1.15; letter-spacing: -0.01em">Zurich to New York<br><span style="font-weight: 300; color: rgba(255,255,255,0.6)">With two dogs on board</span></span>
+</span>
+<span style="display: block; margin-top: 18px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B7684">Pickajet Insights</span>
+<span class="pj-ih" style="display: block; margin-top: 8px; font-size: 22px; line-height: 1.35">Zurich to New York with two dogs.</span>
+</a>
+</div>
+</section>
+
+<!-- CLOSING -->
+<section class="reveal grain" id="enquire" style="background-color: #021932; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 120px 40px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 80px; align-items: start">
+<div>
+<p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.7)"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Speak to an adviser</p>
+<h2 style="margin: 0; font-size: 46px; line-height: 1.12; font-weight: 400; letter-spacing: -0.01em">Tell us the decision in front of you.</h2>
+<p style="margin: 24px 0 0; max-width: 520px; font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.82)">Start with a short call with Andrea. We reply to every enquiry within 24 hours, and you will see a written scope and fee before any work begins.</p>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px"><a href="Enquiry.dc.html" style="background: #F7F8F9; color: #021932; border: 1px solid #D4B668; text-decoration: none; padding: 17px 28px; font-size: 15px">Speak to an adviser</a><a href="Advisory.dc.html" style="border: 1px solid rgba(255,255,255,0.6); color: #FFFFFF; text-decoration: none; padding: 17px 28px; font-size: 15px">Explore advisory</a></div>
+<p style="margin: 24px 0 0; font-size: 15px; color: rgba(255,255,255,0.75)">Or email <a href="mailto:advisory@pickajet.com" style="color: #FFFFFF">advisory@pickajet.com</a></p>
+<p style="margin: 40px 0 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.18); font-size: 14px; color: rgba(255,255,255,0.65)">Need a flight in the meantime? <a href="Charter.dc.html" style="color: #FFFFFF">Arrange a charter →</a></p>
+</div>
+<div>
+<p style="margin: 0 0 18px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.7)">What happens next</p>
+<ol style="margin: 0; padding: 0; list-style: none">
+<li style="padding: 22px 0; border-top: 1px solid rgba(255,255,255,0.22); display: grid; grid-template-columns: 48px minmax(0, 1fr); font-size: 17px; line-height: 1.55"><span style="color: rgba(255,255,255,0.6)">01</span>Andrea reads your note and replies within 24 hours.</li>
+<li style="padding: 22px 0; border-top: 1px solid rgba(255,255,255,0.22); display: grid; grid-template-columns: 48px minmax(0, 1fr); font-size: 17px; line-height: 1.55"><span style="color: rgba(255,255,255,0.6)">02</span>A short call to understand the decision and what you already have in place.</li>
+<li style="padding: 22px 0; border-top: 1px solid rgba(255,255,255,0.22); border-bottom: 1px solid rgba(255,255,255,0.22); display: grid; grid-template-columns: 48px minmax(0, 1fr); font-size: 17px; line-height: 1.55"><span style="color: rgba(255,255,255,0.6)">03</span>A written scope and fee proposal before any work begins.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #F7F8F9; color: #021932; border-top: 1px solid #D9DDE0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 40px 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px">
+<div><a href="Main.dc.html" style="color: #021932; text-decoration: none; font-size: 34px; font-weight: 400; letter-spacing: 0.02em">Pickajet</a><p style="margin: 14px 0 0; max-width: 260px; font-size: 15px; line-height: 1.6; color: #3E4C5C">Independent, buy-side aviation advisory. Owner oversight and private charter.</p></div>
+<div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E5A54; font-weight: 400">Head office</p><p style="margin: 0; font-size: 15px; line-height: 1.6">Zone 1, Central Business District, Legacy Business Centre, Office 2B, Level 2, Triq l-Intornjatur, Birkirkara CBD 1050</p><p style="margin: 16px 0 0; font-size: 15px; line-height: 1.7"><a href="tel:+35679001629" style="color: #021932; text-decoration: none">+356 7900 1629</a><br><a href="mailto:advisory@pickajet.com" style="color: #021932; text-decoration: none">advisory@pickajet.com</a><br><a href="mailto:sales@pickajet.com" style="color: #021932; text-decoration: none">sales@pickajet.com</a></p></div>
+<div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E5A54; font-weight: 400">Navigation</p><div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><a href="Advisory.dc.html" style="color: #021932; text-decoration: none">Advisory</a><a href="Oversight.dc.html" style="color: #021932; text-decoration: none">Owner Oversight</a><a href="Charter.dc.html" style="color: #021932; text-decoration: none">Charter</a><a href="Insights.dc.html" style="color: #021932; text-decoration: none">Insights</a><a href="About.dc.html" style="color: #021932; text-decoration: none">About</a></div></div>
+<div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E5A54; font-weight: 400">Follow us</p><div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><a href="#" style="color: #021932; text-decoration: none">Instagram</a><a href="#" style="color: #021932; text-decoration: none">LinkedIn</a></div></div>
+</div>
+<p style="margin: 56px 0 0; font-size: 13px; line-height: 1.7; color: #3E4C5C">© 2026 Pickajet Ltd. All rights reserved. Pickajet® is a registered trademark of Pickajet Ltd. Pickajet Ltd coordinates charter and advises on the acquisition and ownership of corporate aircraft. In respect of charter, Pickajet acts solely as an intermediary. Pickajet is not an air carrier, does not own or operate aircraft, and is not a bank, lender, investment manager, law firm or tax adviser. Pickajet Ltd is incorporated in Malta under company number C 111172.</p>
+<div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid #D4B668; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px"><a href="#" style="color: #021932; text-decoration: none">Terms &amp; Conditions</a><a href="#" style="color: #021932; text-decoration: none">Privacy Policy</a><a href="#" style="color: #021932; text-decoration: none">Regulatory Disclosures</a></div>
+<img src="/_blob/8ac002adc5d203a8252c113f7b4e5a80" alt="The Air Charter Association, Accredited Member" style="width: 152px; height: 56px; display: block">
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":12440}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { step: 0 }; }
+renderVals() {
+const S = [
+ { title: 'Define the brief', text: 'We set out what the aircraft has to do and what you need to decide.', ex: 'The routes you fly most, typical passenger numbers, and the airports and runways you need to reach.' },
+ { title: 'Evaluate the options', text: 'We test each option against the brief and show the trade-offs plainly.', ex: 'Fixed and variable ownership costs at your expected hours, against chartering the same flying.' },
+ { title: 'Work with your advisers and operators', text: 'We bring the aviation view to your legal, tax and technical advisers and your operator. Each specialist stays responsible for their own advice.', ex: 'Reviewing an operator’s performance and reporting before a contract renewal.' } ];
+const i = this.state.step;
+return {
+ stepNo: '0' + (i + 1), stepExample: S[i].ex,
+ prevStep: () => this.setState({ step: (this.state.step + 2) % 3 }), nextStep: () => this.setState({ step: (this.state.step + 1) % 3 }),
+ steps: S.map((s, k) => ({ n: '0' + (k + 1), title: s.title, text: s.text, open: k === i, expanded: k === i ? 'true' : 'false', color: k === i ? '#FFFFFF' : 'rgba(255,255,255,0.55)', bar: k === i ? '100%' : '0%', pick: () => this.setState({ step: k }) }))
+};
+}
+}
+</script>
+</body>
+</html>
