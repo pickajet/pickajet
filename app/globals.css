@@ -62,7 +62,16 @@ html, body { overflow-x: clip; }
 /* Advisory page: large statement type and hero question tiles on phones */
 @media (max-width: 900px) {
   p[style*="font-size:68px"] { font-size: 38px !important; }
-  a[style*="min-height:150px"] { min-height: 0 !important; gap: 10px !important; padding: 18px 20px !important; }
+  a[style*="min-height:112px"] { min-height: 0 !important; gap: 8px !important; padding: 16px 20px !important; }
+  section.pj-hero { min-height: 0 !important; }
+  section.pj-hero div.pj-qgrid:not(#_) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; border-right: 0 !important; }
+  section.pj-hero .pj-qgrid a.pj-q { border-left: 0 !important; padding: 14px 14px 16px 0 !important; }
+  section.pj-hero .pj-qgrid a.pj-q:nth-child(even) { border-left: 1px solid rgba(255,255,255,0.18) !important; padding-left: 14px !important; }
+  section.pj-hero .pj-qgrid a.pj-q:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,0.18); }
+  section.pj-hero .pj-qgrid a.pj-q span:last-child { font-size: 16px !important; }
+  section.pj-hero .pj-rise > div[style*="margin-top:32px"] { flex-wrap: nowrap !important; gap: 10px !important; }
+  section.pj-hero .pj-rise > div[style*="margin-top:32px"] a { flex: 1 1 0 !important; padding: 15px 8px !important; font-size: 15px !important; text-align: center; }
+  section.pj-hero > div[style*="padding:56px 40px 40px"] { padding-top: 40px !important; padding-bottom: 24px !important; }
   .pj-zoom[style*="min-height:560px"] { min-height: 320px !important; }
 }
 
