@@ -1,5 +1,6 @@
 import './globals.css';
 import { SITE_URL, SITE_NAME, DEFAULT_IMAGE } from '../lib/pageMeta';
+import MobileMenu from '../components/MobileMenu';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -10,7 +11,7 @@ export const metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#021932' };
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#021932', viewportFit: 'cover' };
 
 // Who Pickajet is, for search engines (shown in Google's business panel and results).
 const organisation = {
@@ -42,7 +43,7 @@ export default function RootLayout({ children }) {
         <link rel="preload" href="/assets/5c9c03c7a9fcb0695e79e326607beeab.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
       </head>
-      <body>{children}</body>
+      <body>{children}<MobileMenu /></body>
     </html>
   );
 }

@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "convert": "node scripts/convert.mjs",
-    "prebuild": "node scripts/convert.mjs",
+    "convert": "node scripts/images.mjs && node scripts/convert.mjs",
+    "prebuild": "node scripts/images.mjs && node scripts/convert.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start"
@@ -15,7 +15,8 @@
     "@markdoc/markdoc": "^0.7.0",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "htmlparser2": "^10.0.0"

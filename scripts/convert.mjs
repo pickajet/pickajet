@@ -9,6 +9,9 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const DESIGN = path.join(ROOT, 'design');
 const OUT = path.join(ROOT, 'generated');
 const assets = JSON.parse(fs.readFileSync(path.join(DESIGN, 'assets.json'), 'utf8'));
+// Smaller copies of photos, made by scripts/images.mjs (run it first).
+const IMAGES = fs.existsSync(path.join(ROOT, 'generated', 'images.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'generated', 'images.json'), 'utf8')) : {};
+let imgCount = 0;
 
 // design file -> route
 const ROUTES = {
@@ -81,15 +84,28 @@ function convertNode(node) {
     const name = attrName(k);
     attrs[name] = (v === '' && BOOL.has(name)) ? true : v;
   }
+  if (tag === 'img') {
+    // the first photo on a page loads straight away; the rest load as they come into view
+    imgCount += 1;
+    if (imgCount === 1) attrs.fetchPriority = 'high'; else attrs.loading = 'lazy';
+    attrs.decoding = 'async';
+    const im = IMAGES[attrs.src];
+    if (im) {
+      attrs.srcSet = im.srcSet;
+      const cover = /position:\s*absolute/.test(attrs.style || '');
+      attrs.sizes = cover ? '100vw' : '(max-width: 900px) 100vw, 50vw';
+    }
+  }
   const children = (node.children || []).map(convertNode).filter((c) => c !== null);
   return [tag, attrs, children];
 }
 
-fs.rmSync(OUT, { recursive: true, force: true });
+fs.rmSync(path.join(OUT, 'pages'), { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'pages'), { recursive: true });
 const manifest = [];
 
 for (const [file, route] of Object.entries(ROUTES)) {
+  imgCount = 0;
   let html = rewriteRefs(fs.readFileSync(path.join(DESIGN, file), 'utf8'));
   for (const sl of SLOTS[file] || []) {
     const i = html.indexOf(sl.start); const j = html.indexOf(sl.end, i + 1);

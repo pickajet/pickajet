@@ -5,3 +5,7 @@ out/
 .env*
 *.log
 .DS_Store
+
+# smaller photo copies made by scripts/images.mjs at build time
+public/**/*-800.webp
+public/**/*-1600.webp

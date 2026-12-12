@@ -21,7 +21,7 @@ const fmtDate = (d) => {
 function Card({ p, large }) {
   return (
     <a href={p.href} className={'pj-pc' + (large ? ' pj-pc-lg' : '')}>
-      <span className="pj-pc-img"><img src={p.cover} alt={p.coverAlt} loading="lazy" /></span>
+      <span className="pj-pc-img"><img src={p.cover} srcSet={p.coverSet || undefined} sizes={large ? '(max-width: 900px) 100vw, 60vw' : '(max-width: 900px) 100vw, 400px'} alt={p.coverAlt} loading="lazy" decoding="async" /></span>
       <span className="pj-pc-txt">
         <span className="pj-pc-label">{p.label}{p.date && !p.caseStudy ? <> · {fmtDate(p.date)}</> : null}</span>
         <span className="pj-pc-title">{p.title}</span>
@@ -107,7 +107,7 @@ function Article({ post, content, related = [] }) {
         </div>
       </section>
       <div style={{ ...W, padding: '0 40px' }}>
-        <div className="pj-art-cover"><img src={post.cover} alt={post.coverAlt} /></div>
+        <div className="pj-art-cover"><img src={post.cover} srcSet={post.coverSet || undefined} sizes="(max-width: 1240px) 100vw, 1200px" alt={post.coverAlt} fetchPriority="high" /></div>
       </div>
       <article className="pj-prose">
         {Markdoc.renderers.react(content, React)}
