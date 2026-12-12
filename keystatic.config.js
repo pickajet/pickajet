@@ -17,9 +17,23 @@ export default config({
     : { kind: 'local' },
   ui: {
     brand: { name: 'Pickajet' },
-    navigation: { Insights: ['posts'] },
+    navigation: { Insights: ['posts'], Website: ['legal'] },
   },
   collections: {
+    legal: collection({
+      label: 'Legal pages',
+      slugField: 'title',
+      path: 'content/legal/*',
+      format: { contentField: 'body' },
+      entryLayout: 'content',
+      columns: ['title', 'updated'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title' }, slug: { label: 'Web address', description: 'pickajet.com/this-part. Changing it breaks existing links.' } }),
+        updated: fields.text({ label: 'Last updated', description: 'Shown under the title, e.g. 15 January 2026.' }),
+        summary: fields.text({ label: 'Summary for search results', multiline: true }),
+        body: fields.markdoc({ label: 'Text' }),
+      },
+    }),
     posts: collection({
       label: 'Articles and case studies',
       slugField: 'title',

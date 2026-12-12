@@ -176,3 +176,9 @@ html, body { overflow-x: clip; }
   /* buttons in a row become full width and easy to hit */
   section a[style*="padding:17px 28px"], section a[style*="padding:16px 28px"], section a[style*="padding:18px 30px"], section a[style*="padding:17px 30px"] { flex: 1 1 100%; text-align: center; justify-content: center; }
 }
+
+/* Legal pages: denser than articles */
+.pj-legal { font-size: 17px; line-height: 1.75; }
+.pj-legal h2 { font-size: 24px; margin: 44px 0 14px; }
+.pj-legal h3 { font-size: 19px; margin: 28px 0 10px; }
+.pj-legal ul li::marker { color: #6B7684; }

@@ -134,4 +134,25 @@ function Article({ post, content, related = [] }) {
   );
 }
 
-export const SLOT_COMPONENTS = { latest: Latest, insights: Insights, article: Article };
+// Privacy policy, terms and regulatory disclosures.
+function Legal({ title, updated, slug, content }) {
+  if (!title) return null;
+  const others = [['/terms-conditions', 'Terms & Conditions'], ['/privacy-policy', 'Privacy Policy'], ['/regulatory-disclosures', 'Regulatory Disclosures']].filter(([h]) => h !== '/' + slug);
+  return (
+    <>
+      <section className="grain" style={{ backgroundColor: NAVY, color: '#FFFFFF' }}>
+        <div style={{ ...W, padding: '64px 40px 72px' }}>
+          <p style={{ margin: 0, fontSize: 14, color: 'rgba(255,255,255,0.7)' }}><a href="/" style={{ color: 'inherit' }}>Home</a> / Legal</p>
+          <h1 style={{ margin: '40px 0 0', fontSize: 56, lineHeight: 1.08, fontWeight: 400, letterSpacing: '-0.02em' }}>{title}</h1>
+          {updated ? <p style={{ margin: '20px 0 0', fontSize: 15, color: 'rgba(255,255,255,0.7)' }}>Last updated: {updated}</p> : null}
+        </div>
+      </section>
+      <article className="pj-prose pj-legal">
+        {Markdoc.renderers.react(content, React)}
+        <p className="pj-back">Also see: {others.map(([h, l], i) => <React.Fragment key={h}>{i ? ' · ' : ''}<a href={h}>{l}</a></React.Fragment>)}</p>
+      </article>
+    </>
+  );
+}
+
+export const SLOT_COMPONENTS = { latest: Latest, insights: Insights, article: Article, legal: Legal };

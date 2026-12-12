@@ -6,28 +6,32 @@
   "title": "Pickajet homepage — desktop",
   "slots": [
    "latest"
-  ]
+  ],
+  "source": null
  },
  {
   "file": "Advisory.dc.html",
   "route": "/advisory",
   "slug": "advisory",
   "title": "Pickajet advisory services",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Oversight.dc.html",
   "route": "/owner-oversight",
   "slug": "owner-oversight",
   "title": "Owner Oversight — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Charter.dc.html",
   "route": "/charter",
   "slug": "charter",
   "title": "Private jet charter — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Insights.dc.html",
@@ -36,7 +40,8 @@
   "title": "Insights — Pickajet",
   "slots": [
    "insights"
-  ]
+  ],
+  "source": null
  },
  {
   "file": "CaseStudy.dc.html",
@@ -45,97 +50,121 @@
   "title": "Case study: assessing an aviation concept — Pickajet",
   "slots": [
    "article"
-  ]
+  ],
+  "source": "posts"
  },
  {
   "file": "About.dc.html",
   "route": "/about",
   "slug": "about",
   "title": "About — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Enquiry.dc.html",
   "route": "/contact",
   "slug": "contact",
   "title": "Speak to an adviser — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Dest-chambery.dc.html",
   "route": "/charter/destinations/chambery",
   "slug": "charter__destinations__chambery",
   "title": "Private jet to Chambéry — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Dest-courchevel.dc.html",
   "route": "/charter/destinations/courchevel",
   "slug": "charter__destinations__courchevel",
   "title": "Private jet to Courchevel — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Dest-geneva.dc.html",
   "route": "/charter/destinations/geneva",
   "slug": "charter__destinations__geneva",
   "title": "Private jet to Geneva — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Dest-gstaad.dc.html",
   "route": "/charter/destinations/gstaad",
   "slug": "charter__destinations__gstaad",
   "title": "Private jet to Gstaad — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Dest-innsbruck.dc.html",
   "route": "/charter/destinations/innsbruck",
   "slug": "charter__destinations__innsbruck",
   "title": "Private jet to Innsbruck — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Dest-london.dc.html",
   "route": "/charter/destinations/london",
   "slug": "charter__destinations__london",
   "title": "Private jet to London — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Dest-milan.dc.html",
   "route": "/charter/destinations/milan",
   "slug": "charter__destinations__milan",
   "title": "Private jet to Milan — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Dest-paris.dc.html",
   "route": "/charter/destinations/paris",
   "slug": "charter__destinations__paris",
   "title": "Private jet to Paris — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Dest-prague.dc.html",
   "route": "/charter/destinations/prague",
   "slug": "charter__destinations__prague",
   "title": "Private jet to Prague — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Dest-st-moritz.dc.html",
   "route": "/charter/destinations/st-moritz",
   "slug": "charter__destinations__st-moritz",
   "title": "Private jet to St Moritz — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
  },
  {
   "file": "Dest-zurich.dc.html",
   "route": "/charter/destinations/zurich",
   "slug": "charter__destinations__zurich",
   "title": "Private jet to Zurich — Pickajet",
-  "slots": []
+  "slots": [],
+  "source": null
+ },
+ {
+  "file": "CaseStudy.dc.html",
+  "route": "/[legal]",
+  "slug": "legal",
+  "title": "Case study: assessing an aviation concept — Pickajet",
+  "slots": [
+   "legal"
+  ],
+  "source": "legal"
  }
 ]

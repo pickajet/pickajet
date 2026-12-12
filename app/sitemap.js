@@ -2,6 +2,7 @@
 import manifest from '../generated/manifest.json';
 import { SITE_URL } from '../lib/pageMeta';
 import { getAllPostCards } from '../lib/posts';
+import { getLegalParams } from '../lib/legal';
 
 export default async function sitemap() {
   const pages = manifest
@@ -17,5 +18,6 @@ export default async function sitemap() {
     changeFrequency: 'yearly',
     priority: 0.6,
   }));
-  return [...pages, ...posts];
+  const legal = (await getLegalParams()).map((l) => ({ url: `${SITE_URL}/${l.legal}`, changeFrequency: 'yearly', priority: 0.2 }));
+  return [...pages, ...posts, ...legal];
 }
