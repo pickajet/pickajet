@@ -3,114 +3,139 @@
   "file": "Main.dc.html",
   "route": "/",
   "slug": "home",
-  "title": "Pickajet homepage — desktop"
+  "title": "Pickajet homepage — desktop",
+  "slots": [
+   "latest"
+  ]
  },
  {
   "file": "Advisory.dc.html",
   "route": "/advisory",
   "slug": "advisory",
-  "title": "Pickajet advisory services"
+  "title": "Pickajet advisory services",
+  "slots": []
  },
  {
   "file": "Oversight.dc.html",
   "route": "/owner-oversight",
   "slug": "owner-oversight",
-  "title": "Owner Oversight — Pickajet"
+  "title": "Owner Oversight — Pickajet",
+  "slots": []
  },
  {
   "file": "Charter.dc.html",
   "route": "/charter",
   "slug": "charter",
-  "title": "Private jet charter — Pickajet"
+  "title": "Private jet charter — Pickajet",
+  "slots": []
  },
  {
   "file": "Insights.dc.html",
   "route": "/insights",
   "slug": "insights",
-  "title": "Insights — Pickajet"
+  "title": "Insights — Pickajet",
+  "slots": [
+   "insights"
+  ]
  },
  {
   "file": "CaseStudy.dc.html",
-  "route": "/insights/assessing-an-aviation-concept",
-  "slug": "insights__assessing-an-aviation-concept",
-  "title": "Case study: assessing an aviation concept — Pickajet"
+  "route": "/insights/[slug]",
+  "slug": "insights__slug",
+  "title": "Case study: assessing an aviation concept — Pickajet",
+  "slots": [
+   "article"
+  ]
  },
  {
   "file": "About.dc.html",
   "route": "/about",
   "slug": "about",
-  "title": "About — Pickajet"
+  "title": "About — Pickajet",
+  "slots": []
  },
  {
   "file": "Enquiry.dc.html",
   "route": "/contact",
   "slug": "contact",
-  "title": "Speak to an adviser — Pickajet"
+  "title": "Speak to an adviser — Pickajet",
+  "slots": []
  },
  {
   "file": "Dest-chambery.dc.html",
   "route": "/charter/destinations/chambery",
   "slug": "charter__destinations__chambery",
-  "title": "Private jet to Chambéry — Pickajet"
+  "title": "Private jet to Chambéry — Pickajet",
+  "slots": []
  },
  {
   "file": "Dest-courchevel.dc.html",
   "route": "/charter/destinations/courchevel",
   "slug": "charter__destinations__courchevel",
-  "title": "Private jet to Courchevel — Pickajet"
+  "title": "Private jet to Courchevel — Pickajet",
+  "slots": []
  },
  {
   "file": "Dest-geneva.dc.html",
   "route": "/charter/destinations/geneva",
   "slug": "charter__destinations__geneva",
-  "title": "Private jet to Geneva — Pickajet"
+  "title": "Private jet to Geneva — Pickajet",
+  "slots": []
  },
  {
   "file": "Dest-gstaad.dc.html",
   "route": "/charter/destinations/gstaad",
   "slug": "charter__destinations__gstaad",
-  "title": "Private jet to Gstaad — Pickajet"
+  "title": "Private jet to Gstaad — Pickajet",
+  "slots": []
  },
  {
   "file": "Dest-innsbruck.dc.html",
   "route": "/charter/destinations/innsbruck",
   "slug": "charter__destinations__innsbruck",
-  "title": "Private jet to Innsbruck — Pickajet"
+  "title": "Private jet to Innsbruck — Pickajet",
+  "slots": []
  },
  {
   "file": "Dest-london.dc.html",
   "route": "/charter/destinations/london",
   "slug": "charter__destinations__london",
-  "title": "Private jet to London — Pickajet"
+  "title": "Private jet to London — Pickajet",
+  "slots": []
  },
  {
   "file": "Dest-milan.dc.html",
   "route": "/charter/destinations/milan",
   "slug": "charter__destinations__milan",
-  "title": "Private jet to Milan — Pickajet"
+  "title": "Private jet to Milan — Pickajet",
+  "slots": []
  },
  {
   "file": "Dest-paris.dc.html",
   "route": "/charter/destinations/paris",
   "slug": "charter__destinations__paris",
-  "title": "Private jet to Paris — Pickajet"
+  "title": "Private jet to Paris — Pickajet",
+  "slots": []
  },
  {
   "file": "Dest-prague.dc.html",
   "route": "/charter/destinations/prague",
   "slug": "charter__destinations__prague",
-  "title": "Private jet to Prague — Pickajet"
+  "title": "Private jet to Prague — Pickajet",
+  "slots": []
  },
  {
   "file": "Dest-st-moritz.dc.html",
   "route": "/charter/destinations/st-moritz",
   "slug": "charter__destinations__st-moritz",
-  "title": "Private jet to St Moritz — Pickajet"
+  "title": "Private jet to St Moritz — Pickajet",
+  "slots": []
  },
  {
   "file": "Dest-zurich.dc.html",
   "route": "/charter/destinations/zurich",
   "slug": "charter__destinations__zurich",
-  "title": "Private jet to Zurich — Pickajet"
+  "title": "Private jet to Zurich — Pickajet",
+  "slots": []
  }
 ]

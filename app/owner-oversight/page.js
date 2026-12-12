@@ -4,7 +4,7 @@ import css from '../../generated/pages/owner-oversight.css.js';
 
 export const metadata = { title: "Owner Oversight — Pickajet" };
 
-export default function Page() {
+export default async function Page() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: css }} />

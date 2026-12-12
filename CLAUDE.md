@@ -24,10 +24,19 @@ Routes:
 | Oversight | `/owner-oversight` |
 | Charter | `/charter` |
 | Insights | `/insights` |
-| CaseStudy | `/insights/assessing-an-aviation-concept` |
+| CaseStudy | `/insights/<post>`: the template for every article and case study page |
 | About | `/about` |
 | Enquiry | `/contact` |
 | Dest-<name> | `/charter/destinations/<name>`. These pages are hidden: not linked in the menu. |
+
+## Insights: articles and case studies
+
+- Posts live in `content/posts/*.mdoc` (front matter + Markdoc body) and are edited in the dashboard at `/keystatic` (Keystatic). Photos go in `public/images/insights/`.
+- Only posts with `status: published` appear. The homepage shows the three newest (featured first); `/insights` shows all with topic filters; `/insights/<slug>` is each post.
+- The converter swaps parts of three designs for live content (`SLOTS` in `scripts/convert.mjs`): Main's Insights section, Insights' listing, and CaseStudy's article area. They are drawn by `components/slots/index.js` from data in `lib/posts.js`. Change their look there, not in the designs.
+- Old Wix addresses redirect to the new pages (`content/redirects.json`, `next.config.mjs`).
+- The dashboard saves to GitHub only when `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` and the GitHub app keys are set in Vercel. Without them it edits local files (useful with `npm run dev`).
+- New posts must follow the content rules below. Never invent case studies, clients or outcomes.
 
 ## Workflow
 

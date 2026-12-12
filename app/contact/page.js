@@ -4,7 +4,7 @@ import css from '../../generated/pages/contact.css.js';
 
 export const metadata = { title: "Speak to an adviser — Pickajet" };
 
-export default function Page() {
+export default async function Page() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: css }} />

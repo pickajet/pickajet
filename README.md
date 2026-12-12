@@ -52,3 +52,10 @@ Photos, the Gilroy webfonts (licensed by Pickajet), the ACA seal, the world map 
 Forms (estimate email gate, charter request, enquiry) show their confirmation state but do not send anything.
 Phase 2 adds a server route for the estimate email and lead routing to folk and Linear; API keys go in the
 Vercel project's environment variables, never in the code.
+
+
+## Articles and case studies
+
+Posts are in `content/posts` and are edited at **/keystatic** (the editing dashboard). On the live site, pressing **Save** in the dashboard commits the post to GitHub and Vercel republishes the site in about a minute. Set **Status** to *Draft* to hide a post.
+
+Dashboard setup (once): create a GitHub App for the pickajet organisation, install it on this repo, and add these environment variables in Vercel: `NEXT_PUBLIC_KEYSTATIC_STORAGE=github`, `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.

@@ -4,7 +4,7 @@ import css from '../../../../generated/pages/charter__destinations__prague.css.j
 
 export const metadata = { title: "Private jet to Prague — Pickajet" };
 
-export default function Page() {
+export default async function Page() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: css }} />

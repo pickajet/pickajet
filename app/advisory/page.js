@@ -4,7 +4,7 @@ import css from '../../generated/pages/advisory.css.js';
 
 export const metadata = { title: "Pickajet advisory services" };
 
-export default function Page() {
+export default async function Page() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: css }} />

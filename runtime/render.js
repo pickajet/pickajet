@@ -2,6 +2,7 @@
 // Placeholders {{name}} are looked up in the values; <sc-if> shows its children when its value is truthy;
 // <sc-for list as> repeats its children for each item.
 import React from 'react';
+import { Slot } from './slots';
 
 const VOID = new Set(['input', 'img', 'br', 'hr', 'meta', 'link', 'source', 'area', 'col', 'embed', 'track', 'wbr']);
 const FORM = new Set(['input', 'textarea', 'select']);
@@ -73,6 +74,7 @@ export function renderNodes(nodes, scope, keyPrefix = '') {
       return;
     }
     const [tag, attrs, children] = n;
+    if (tag === 'pj-slot') { out.push(<Slot key={key} name={attrs.name} />); return; }
     if (tag === 'sc-if') {
       if (interpolate(attrs.value, scope)) out.push(<React.Fragment key={key}>{renderNodes(children, scope, key + '.')}</React.Fragment>);
       return;
