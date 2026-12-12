@@ -1,8 +1,8 @@
 import DCLogic from '../../runtime/DCLogic';
 export default class Component extends DCLogic {
-constructor(props) { super(props); this.state = Object.assign({ active: "charter-or-acquire" }, { hours: 150, calcCat: 'mid' }); }
+constructor(props) { super(props); this.state = Object.assign({ active: "role" }, { hours: 150, calcCat: 'mid' }); }
 componentDidMount() {
-const ids = ["charter-or-acquire", "calculator", "buy-and-own", "aoc", "mandate", "engagement"];
+const ids = ["role", "charter-or-acquire", "buy-and-own", "oversight", "aoc", "mandate", "engagement"];
 try {
 this._io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) this.setState({ active: e.target.id }); }); }, { rootMargin: '-35% 0px -60% 0px' });
 ids.forEach((id) => { const el = document.getElementById(id); if (el) this._io.observe(el); });
@@ -13,7 +13,7 @@ componentWillUnmount() { if (this._io) this._io.disconnect(); }
 
 renderVals() {
 const s = this.state;
-const ids = ["charter-or-acquire", "calculator", "buy-and-own", "aoc", "mandate", "engagement"]; const labels = ["Ownership assessment", "Calculator", "Acquisition", "AOC certification", "How we are paid", "Process"];
+const ids = ["role", "charter-or-acquire", "buy-and-own", "oversight", "aoc", "mandate", "engagement"]; const labels = ["Our role", "Ownership", "Acquisition", "Owner Oversight", "AOC in Malta", "How we are paid", "Process"];
 const jumps = ids.map((id, i) => ({ label: labels[i], href: '#' + id, current: s.active === id ? 'location' : 'false', color: s.active === id ? '#FFFFFF' : 'rgba(255,255,255,0.68)', line: s.active === id ? '#D4B668' : 'transparent' }));
 return Object.assign({ jumps }, (() => { 
 const C = { light: { label: 'light jet', rate: 4500, fixed: 650000, v: 1800 }, mid: { label: 'midsize jet', rate: 6250, fixed: 1000000, v: 2600 }, super: { label: 'super-midsize jet', rate: 7750, fixed: 1500000, v: 3200 }, heavy: { label: 'heavy jet', rate: 11750, fixed: 2600000, v: 4800 } };

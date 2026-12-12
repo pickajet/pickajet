@@ -9,7 +9,7 @@ html, body { overflow-x: clip; }
 }
 @media (max-width: 900px) {
   /* stack multi-column grids; keep calendars, numbered rows and label/value lists */
-  [style*="grid-template-columns"]:not([style*="grid-template-columns:repeat(7"]):not([style*="grid-template-columns:44px"]):not([style*="grid-template-columns:48px"]):not([style*="grid-template-columns:52px"]):not([style*="grid-template-columns:56px"]):not([style*="grid-template-columns:64px"]):not([style*="grid-template-columns:72px"]):not([style*="grid-template-columns:auto 1fr"]):not([style*="grid-template-columns:minmax(0, 1fr) auto"]):not([style*="grid-template-columns:92px"]) {
+  [style*="grid-template-columns"]:not([style*="grid-template-columns:repeat(7"]):not([style*="grid-template-columns:44px"]):not([style*="grid-template-columns:48px"]):not([style*="grid-template-columns:52px"]):not([style*="grid-template-columns:56px"]):not([style*="grid-template-columns:64px"]):not([style*="grid-template-columns:72px"]):not([style*="grid-template-columns:auto 1fr"]):not([style*="grid-template-columns:minmax(0, 1fr) auto"]):not([style*="grid-template-columns:92px"]):not([style*="grid-template-columns:22px"]) {
     grid-template-columns: minmax(0, 1fr) !important;
   }
   [style*="grid-column"] { grid-column: auto !important; }
