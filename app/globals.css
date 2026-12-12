@@ -58,3 +58,10 @@ html, body { overflow-x: clip; }
   p[style*="white-space:nowrap"], span[style*="white-space:nowrap"] { white-space: normal !important; }
   nav a { white-space: nowrap !important; }
 }
+
+/* Advisory page: large statement type and hero question tiles on phones */
+@media (max-width: 900px) {
+  p[style*="font-size:68px"] { font-size: 38px !important; }
+  a[style*="min-height:150px"] { min-height: 0 !important; gap: 10px !important; padding: 18px 20px !important; }
+  .pj-zoom[style*="min-height:560px"] { min-height: 320px !important; }
+}
