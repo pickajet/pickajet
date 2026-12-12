@@ -21,11 +21,9 @@ a{color:#021932}a:hover{color:#6E5A54}
 @media (prefers-reduced-motion: reduce){.reveal{animation:none!important}}
 .pj-nav a:hover{color:#FFFFFF!important}
 section[id]{scroll-margin-top:60px}
+.pj-circ{transition:background 0.3s ease,color 0.3s ease}a:hover>.pj-circ{background:#FFFFFF;color:#021932;border-color:#D4B668!important}
 .pj-img img{transition:transform 0.8s ease}.pj-img:hover img{transform:scale(1.03)}
 @media (prefers-reduced-motion: reduce){.pj-img img{transition:none}}
-.pj-scard img{transition:transform 1s ease}.pj-scard:hover img{transform:scale(1.04)}.pj-scard .pj-tint{transition:background 0.5s ease}.pj-scard:hover .pj-tint{background:rgba(2,25,50,0.64)!important}
-.pj-circ{transition:background 0.3s ease,color 0.3s ease}.pj-scard:hover .pj-circ,a:hover>.pj-circ{background:#FFFFFF;color:#021932;border-color:#D4B668!important}
-@media (prefers-reduced-motion: reduce){.pj-scard img{transition:none}}
 </style>
 </helmet>
 <div style="font-family: 'Gilroy', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; color: #021932; background: #EEF0F1; width: 100%">
@@ -45,143 +43,77 @@ section[id]{scroll-margin-top:60px}
 </header>
 
 <!-- PAGE INTRO -->
-<section style="position: relative; background: linear-gradient(180deg, #021932 0%, #011326 100%); color: #FFFFFF; overflow: hidden">
-<div aria-hidden="true" class="grain" style="position: absolute; inset: 0; pointer-events: none"></div>
-<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 128px 40px 64px">
-<p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.7)"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Advisory</p>
-<h1 style="margin: 0; max-width: 820px; font-size: 60px; line-height: 1.08; font-weight: 400; letter-spacing: -0.01em">Independent advice,<br><span style="font-weight: 300; color: rgba(255,255,255,0.55)">before you commit.</span></h1>
-<p style="margin: 28px 0 0; max-width: 580px; font-size: 19px; line-height: 1.6; color: rgba(255,255,255,0.88)">Buy-side advice on whether to own an aircraft, how to buy and own one well, and whether the arrangements you already have are working. Plus project management of AOC certification in Malta.</p>
+<section class="grain" style="position: relative; background-color: #021932; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 120px 40px 64px">
+<p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.65)">Advisory</p>
+<h1 style="margin: 0; max-width: 820px; font-size: 58px; line-height: 1.08; font-weight: 400; letter-spacing: -0.01em">Advice for the buyer, before and after you own an aircraft.</h1>
+<p style="margin: 28px 0 0; max-width: 600px; font-size: 19px; line-height: 1.6; color: rgba(255,255,255,0.85)">We help private and corporate buyers decide whether to own an aircraft, how to buy it, and whether an existing set-up is working. We also project-manage AOC certification in Malta.</p>
 <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px">
-<a href="Enquiry.dc.html" style="background: #F7F8F9; color: #021932; border: 1px solid #D4B668; text-decoration: none; padding: 17px 28px; font-size: 15px; font-weight: 400">Speak to an adviser</a>
-<a href="#mandate" style="border: 1px solid rgba(255,255,255,0.7); color: #FFFFFF; text-decoration: none; padding: 16px 28px; font-size: 15px; font-weight: 400">How we are paid</a>
+<a href="Enquiry.dc.html" style="background: #F7F8F9; color: #021932; border: 1px solid #D4B668; text-decoration: none; padding: 17px 28px; font-size: 15px">Speak to an adviser</a>
+<a href="#mandate" style="border: 1px solid rgba(255,255,255,0.7); color: #FFFFFF; text-decoration: none; padding: 16px 28px; font-size: 15px">How we are paid</a>
 </div>
-<div style="margin-top: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border-top: 1px solid rgba(255,255,255,0.22)">
-<a href="#charter-or-acquire" style="color: #FFFFFF; text-decoration: none; padding: 22px 24px 0 0"><span style="display: block; font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.1em">01</span><span style="display: block; margin-top: 6px; font-size: 19px">Should you own an aircraft?</span></a>
-<a href="#buy-and-own" style="color: #FFFFFF; text-decoration: none; padding: 22px 24px 0 0"><span style="display: block; font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.1em">02</span><span style="display: block; margin-top: 6px; font-size: 19px">How should we buy and own the aircraft?</span></a>
-<a href="#oversight" style="color: #FFFFFF; text-decoration: none; padding: 22px 24px 0 0"><span style="display: block; font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.1em">03</span><span style="display: block; margin-top: 6px; font-size: 19px">Are our current arrangements working?</span></a>
-<a href="#aoc" style="color: #FFFFFF; text-decoration: none; padding: 22px 24px 0 0"><span style="display: block; font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.1em">04</span><span style="display: block; margin-top: 6px; font-size: 19px">Setting up an AOC in Malta?</span></a>
+<div style="margin-top: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid rgba(255,255,255,0.22)">
+<a href="#charter-or-acquire" style="color: #FFFFFF; text-decoration: none; padding: 22px 24px 0 0; font-size: 18px">Should you own an aircraft?</a>
+<a href="#buy-and-own" style="color: #FFFFFF; text-decoration: none; padding: 22px 24px 0 0; font-size: 18px">How should you buy it?</a>
+<a href="#oversight" style="color: #FFFFFF; text-decoration: none; padding: 22px 24px 0 0; font-size: 18px">Is your current set-up working?</a>
+<a href="#aoc" style="color: #FFFFFF; text-decoration: none; padding: 22px 24px 0 0; font-size: 18px">Setting up an AOC in Malta</a>
 </div>
 </div>
 </section>
-<nav aria-label="On this page" class="grain pj-nav" style="position: sticky; top: 0; z-index: 40; background-color: #021932; border-top: 1px solid rgba(255,255,255,0.14); box-shadow: 0 1px 0 rgba(255,255,255,0.06)">
+<nav aria-label="On this page" class="grain pj-nav" style="position: sticky; top: 0; z-index: 40; background-color: #021932; border-top: 1px solid rgba(255,255,255,0.14)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; align-items: center; column-gap: 32px; font-size: 14px">
-<span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); padding: 19px 0">On this page</span>
 <sc-for list="{{jumps}}" as="j" hint-placeholder-count="6"><a href="{{j.href}}" aria-current="{{j.current}}" style="color: {{j.color}}; text-decoration: none; padding: 18px 0 16px; border-bottom: 2px solid {{j.line}}; white-space: nowrap">{{j.label}}</a></sc-for>
 </div>
 </nav>
 
 
 <!-- OUR ROLE -->
-<section class="reveal" id="role" style="max-width: 1240px; margin: 0 auto; padding: 136px 40px 128px">
-<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 72px; align-items: end">
-<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Our role</p><h2 style="margin: 0; font-size: 54px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">Clear about what we do,<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">and what we do not.</span></h2></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">Good decisions come from advisers who each know their part. Ours is the operational and commercial judgement, on the buyer’s side and nobody else’s.</p>
-</div>
-<div style="margin-top: 64px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #C9CFD4; border-top: 1px solid #D4B668; background: #F7F8F9">
-<div style="padding: 36px 40px 40px; border-right: 1px solid #C9CFD4"><p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">We do</p><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #D9DDE0; font-size: 17px; line-height: 1.5"><span aria-hidden="true" style="padding-top: 2px"><span style="display: inline-block; width: 7px; height: 7px; background: #D4B668"></span></span><span>Assess whether ownership fits the way you fly</span></li><li style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #D9DDE0; font-size: 17px; line-height: 1.5"><span aria-hidden="true" style="padding-top: 2px"><span style="display: inline-block; width: 7px; height: 7px; background: #D4B668"></span></span><span>Define the aircraft, the ownership structure and the operating model</span></li><li style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #D9DDE0; font-size: 17px; line-height: 1.5"><span aria-hidden="true" style="padding-top: 2px"><span style="display: inline-block; width: 7px; height: 7px; background: #D4B668"></span></span><span>Represent you as buyer’s adviser, under a written mandate</span></li><li style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #D9DDE0; font-size: 17px; line-height: 1.5"><span aria-hidden="true" style="padding-top: 2px"><span style="display: inline-block; width: 7px; height: 7px; background: #D4B668"></span></span><span>Review how an aircraft you already own is run, and what it costs</span></li><li style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #D9DDE0; font-size: 17px; line-height: 1.5"><span aria-hidden="true" style="padding-top: 2px"><span style="display: inline-block; width: 7px; height: 7px; background: #D4B668"></span></span><span>Project-manage AOC certification in Malta</span></li></ul></div>
-<div style="padding: 36px 40px 40px"><p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">We do not</p><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0; color: #3E4C5C"><li style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #D9DDE0; font-size: 17px; line-height: 1.5"><span aria-hidden="true" style="padding-top: 2px"><span style="display: inline-block; width: 12px; height: 1px; background: #6B7684; vertical-align: middle"></span></span><span>Sell aircraft, or take a stake in any sale</span></li><li style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #D9DDE0; font-size: 17px; line-height: 1.5"><span aria-hidden="true" style="padding-top: 2px"><span style="display: inline-block; width: 12px; height: 1px; background: #6B7684; vertical-align: middle"></span></span><span>Own or operate aircraft</span></li><li style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #D9DDE0; font-size: 17px; line-height: 1.5"><span aria-hidden="true" style="padding-top: 2px"><span style="display: inline-block; width: 12px; height: 1px; background: #6B7684; vertical-align: middle"></span></span><span>Give legal, tax or financing advice: that stays with your specialists</span></li><li style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #D9DDE0; font-size: 17px; line-height: 1.5"><span aria-hidden="true" style="padding-top: 2px"><span style="display: inline-block; width: 12px; height: 1px; background: #6B7684; vertical-align: middle"></span></span><span>Grant certificates: that is for the authority</span></li></ul></div>
+<section class="reveal" id="role" style="max-width: 1240px; margin: 0 auto; padding: 120px 40px 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 80px; align-items: start">
+<div><h2 style="margin: 0; font-size: 44px; line-height: 1.12; font-weight: 400; letter-spacing: -0.015em">Where we fit in.</h2><p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">A purchase usually involves a broker, a seller, lawyers and a bank. We are the one adviser whose only job is to look at the decision from your side, with an operator’s eye for what it will mean in practice.</p></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px">
+<div><h3 style="margin: 0 0 14px; font-size: 18px; font-weight: 400">What we do</h3><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Assess whether ownership fits the way you fly</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Help define the aircraft, the ownership structure and the operating model</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Represent you as buyer’s adviser, under a written mandate</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Review how an aircraft you already own is run, and what it costs</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Project-manage AOC certification in Malta</li></ul></div>
+<div style="color: #3E4C5C"><div><h3 style="margin: 0 0 14px; font-size: 18px; font-weight: 400">What we don’t do</h3><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Sell aircraft, or take a share of any sale</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Own or operate aircraft</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Give legal, tax or financing advice. Your specialists keep that</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Grant certificates. That is the authority’s job</li></ul></div></div>
 </div>
 </section>
 
 
-<!-- 01 OWNERSHIP ASSESSMENT -->
-<section class="reveal" id="charter-or-acquire" style="max-width: 1240px; margin: 0 auto; padding: 0 40px 72px">
-<div style="padding-top: 128px; border-top: 1px solid #C9CFD4">
-<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 72px; align-items: end">
-<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>01 — Ownership assessment</p><h2 style="margin: 0; font-size: 46px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">Should you own an aircraft?<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">Decide on your own numbers.</span></h2></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">Buying an aircraft is a long commitment, and much of the advice around it comes from people selling aircraft, management or flying. We set how you actually fly against the full cost and obligations of ownership, beside the alternatives.</p>
-</div>
-<div style="margin-top: 64px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); border: 1px solid #C9CFD4; border-top: 2px solid #021932; background: #F7F8F9">
-<img src="/_blob/083c83c6fdff137f91ff896154fa9c1d" alt="Business jet on the ramp, black and white" style="width: 100%; height: 100%; min-height: 360px; object-fit: cover; object-position: center 60%; display: block">
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
-<div style="padding: 32px 36px 36px; border-right: 1px solid #C9CFD4;"><p style="margin: 0 0 18px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">What we look at</p><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">How you fly: hours, routes and passengers</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Airports and runways you need</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Ownership costs against charter and jet card</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">How much flexibility matters to you</li></ul></div>
-<div style="padding: 32px 36px 36px;"><p style="margin: 0 0 18px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">What you receive</p><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">A written comparison of the options</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">The assumptions behind each figure</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">A clear recommendation, written to share with your other advisers</li></ul></div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="reveal" id="calculator" style="max-width: 1240px; margin: 0 auto; padding: 0 40px 128px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
-<div style="max-width: 640px"><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Calculator</p><h3 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 400; letter-spacing: -0.01em">When does owning start to make sense?</h3></div>
-<p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.65; color: #3E4C5C">Move the slider to your expected flying for a first indication. The assessment itself goes much further, with your real routes, costs and objectives.</p>
-</div>
-<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 32px">
-<div style="flex: 2 1 380px; background: #021932; color: #FFFFFF; padding: 40px; display: flex; flex-direction: column; gap: 28px">
-<label style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">Aircraft category<select value="{{calcCat}}" onChange="{{setCalcCat}}" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 12px; background: #FFFFFF; font: inherit; font-size: 16px; color: #021932"><option value="light">Light jet</option><option value="mid">Midsize jet</option><option value="super">Super-midsize jet</option><option value="heavy">Heavy jet</option></select></label>
-<div><label for="hours" style="display: flex; justify-content: space-between; font-size: 14px"><span>Flight hours a year</span><span style="font-size: 22px">{{hours}} h</span></label>
-<input id="hours" type="range" min="25" max="600" step="5" value="{{hours}}" onChange="{{setHours}}" style="margin-top: 14px; width: 100%; accent-color: #D4B668">
-<div style="display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.65)"><span>25 h</span><span>600 h</span></div></div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.78)">Rough guide: {{hoursHint}}</p>
-</div>
-<div style="flex: 3 1 520px; background: #FFFFFF; border: 1px solid #D9DDE0; padding: 40px">
-<p aria-live="polite" style="margin: 0; font-size: 28px; line-height: 1.3">{{verdict}}</p>
-<p style="margin: 10px 0 0; font-size: 15px; color: #3E4C5C">Break-even at about <strong style="font-weight: 400; color: #021932">{{breakEven}} hours a year</strong> for a {{catLabel}}.</p>
-<div style="margin-top: 32px; display: flex; flex-direction: column; gap: 20px">
-<div><div style="display: flex; justify-content: space-between; font-size: 15px"><span>Charter</span><span>{{charterCost}} a year</span></div><div style="margin-top: 8px; height: 16px; background: #EEF0F1"><div style="height: 100%; width: {{charterPct}}%; background: #021932; transition: width 0.4s ease"></div></div></div>
-<div><div style="display: flex; justify-content: space-between; font-size: 15px"><span>Ownership</span><span>{{ownCost}} a year</span></div><div style="margin-top: 8px; height: 16px; background: #EEF0F1"><div style="height: 100%; width: {{ownPct}}%; background: #6E5A54; transition: width 0.4s ease"></div></div></div>
-</div>
-<dl style="margin: 28px 0 0; padding-top: 20px; border-top: 1px solid #D9DDE0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; font-size: 14px">
-<div><dt style="color: #3E4C5C">Charter rate</dt><dd style="margin: 4px 0 0; font-size: 16px">{{rateTxt}} / h</dd></div>
-<div><dt style="color: #3E4C5C">Fixed ownership costs</dt><dd style="margin: 4px 0 0; font-size: 16px">{{fixedTxt}} / year</dd></div>
-<div><dt style="color: #3E4C5C">Direct operating cost</dt><dd style="margin: 4px 0 0; font-size: 16px">{{varTxt}} / h</dd></div>
-</dl>
-<p style="margin: 20px 0 0; font-size: 13px; line-height: 1.6; color: #3E4C5C">Illustrative assumptions, not advice. Fixed costs include crew, hangar, insurance, management, training and an allowance for depreciation and cost of capital; the purchase price itself is excluded. Charter income from the aircraft is not included. Your own figures will differ.</p>
-<a href="Enquiry.dc.html" style="display: inline-block; margin-top: 22px; background: #021932; color: #F7F8F9; border: 1px solid #021932; text-decoration: none; padding: 16px 26px; font-size: 15px">Get an assessment for your numbers</a>
-</div>
-</div>
-</section>
-
-<!-- 02 ACQUISITION -->
-<section class="reveal" id="buy-and-own" style="max-width: 1240px; margin: 0 auto; padding: 0 40px 128px">
-<div style="padding-top: 128px; border-top: 1px solid #C9CFD4">
-<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 72px; align-items: end">
-<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>02 — Acquisition advisory</p><h2 style="margin: 0; font-size: 46px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">How should we buy and own the aircraft?<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">With no stake in the sale.</span></h2></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">Once ownership makes sense, we help you define the aircraft, the ownership and operating structure, and the route to purchase. If you want us to, we then act for you as an independent buyer’s representative. We do not sell aircraft, so our recommendation never depends on a sale going ahead.</p>
-</div>
-<div style="margin-top: 64px; position: relative; height: 380px; overflow: hidden"><img src="/_blob/2d56e96ddc8aa9b8619e8567e1aca19e" alt="Business jet engine and tail" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block"></div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #C9CFD4; border-top: 0; background: #F7F8F9">
-<div style="padding: 32px 36px 36px; border-right: 1px solid #C9CFD4;"><p style="margin: 0 0 18px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">Acquisition strategy</p><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Aircraft type and mission fit</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">New or pre-owned, and budget</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Search and shortlisting</li></ul></div>
-<div style="padding: 32px 36px 36px; border-right: 1px solid #C9CFD4;"><p style="margin: 0 0 18px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">Ownership strategy</p><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Operator and management model</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Expected running costs</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Coordination with your legal and tax advisers</li></ul></div>
-<div style="padding: 32px 36px 36px;"><p style="margin: 0 0 18px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">As your buyer’s representative</p><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Evaluation of shortlisted aircraft</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Negotiation support</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Coordination through to delivery</li></ul></div>
-</div>
+<section class="reveal" id="charter-or-acquire" style="max-width: 1240px; margin: 0 auto; padding: 0 40px 0">
+<div style="padding-top: 112px; border-top: 1px solid #C9CFD4; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 72px; align-items: stretch">
+<img src="/_blob/083c83c6fdff137f91ff896154fa9c1d" alt="Business jet on the ramp, black and white" style="width: 100%; height: 100%; min-height: 480px; object-fit: cover; object-position: center 60%; display: block"><div><p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">Ownership assessment</p><h2 style="margin: 0; font-size: 44px; line-height: 1.12; font-weight: 400; letter-spacing: -0.015em">Should you own an aircraft?</h2><p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">Owning an aircraft is a long commitment, and a lot of the advice you will hear comes from people selling aircraft, management or flying hours. We look at how you actually fly and put the full cost of owning next to charter and jet card, using your own numbers.</p><div style="margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px"><div><h3 style="margin: 0 0 14px; font-size: 18px; font-weight: 400">What we look at</h3><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Your hours, routes and passengers</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">The airports and runways you need</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Ownership costs against charter and jet card</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">How much flexibility matters to you</li></ul></div><div><h3 style="margin: 0 0 14px; font-size: 18px; font-weight: 400">What you get</h3><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">A written comparison of the options</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">The assumptions behind every figure</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">A recommendation you can share with your other advisers</li></ul></div></div></div>
 </div>
 </section>
 
 
-<!-- 03 OWNER OVERSIGHT -->
-<section class="reveal" id="oversight" style="max-width: 1240px; margin: 0 auto; padding: 0 40px 128px">
-<a href="Oversight.dc.html" class="pj-scard" style="position: relative; display: block; min-height: 340px; overflow: hidden; background: #021932; color: #FFFFFF; text-decoration: none">
-<img src="/_blob/1bc919b8169318cb70b536bf566b10c1" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block">
-<span aria-hidden="true" class="pj-tint" style="position: absolute; inset: 0; background: rgba(2,25,50,0.74)"></span>
-<span style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; min-height: 340px; padding: 36px 40px">
-<span style="display: flex; flex-direction: column">
-<span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.7)">03 — Owner Oversight</span>
-<span style="margin-top: 14px; font-size: 15px; letter-spacing: 0.02em">Costs. Operator. Aircraft care.</span>
-<span style="margin-top: auto; padding-top: 40px; font-size: 40px; line-height: 1.12; letter-spacing: -0.01em">Already own an aircraft?</span>
-<span style="margin-top: 14px; max-width: 620px; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.82)">Owner Oversight gives you an independent view of costs, operator performance and how the aircraft is cared for and used.</span>
-<span style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); font-size: 13px">Costs against budget</span><span style="padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); font-size: 13px">Operator performance</span><span style="padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); font-size: 13px">Aircraft care</span></span>
-</span>
-<span style="align-self: end"><span aria-hidden="true" class="pj-circ" style="flex: none; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></span>
-</span>
-</a>
+<section class="reveal" id="buy-and-own" style="max-width: 1240px; margin: 0 auto; padding: 112px 40px 0">
+<div style="padding-top: 112px; border-top: 1px solid #C9CFD4; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 72px; align-items: stretch">
+<div><p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">Acquisition advisory</p><h2 style="margin: 0; font-size: 44px; line-height: 1.12; font-weight: 400; letter-spacing: -0.015em">How should you buy it?</h2><p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">Once owning makes sense, we help you settle the aircraft, the ownership and operating structure, and how to buy it. If you want, we then act for you as buyer’s representative through to delivery. Because we don’t sell aircraft, our advice doesn’t depend on a sale going through.</p><div style="margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px"><div><h3 style="margin: 0 0 14px; font-size: 18px; font-weight: 400">Buying</h3><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Aircraft type and mission fit</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">New or pre-owned, and budget</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Search, shortlist and evaluation</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Negotiation support through to delivery</li></ul></div><div><h3 style="margin: 0 0 14px; font-size: 18px; font-weight: 400">Owning</h3><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Operator and management model</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Expected running costs</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Working with your legal and tax advisers</li></ul></div></div></div><img src="/_blob/2d56e96ddc8aa9b8619e8567e1aca19e" alt="Business jet engine and tail" style="width: 100%; height: 100%; min-height: 480px; object-fit: cover; object-position: center; display: block">
+</div>
 </section>
 
-<section class="reveal" id="aoc" style="max-width: 1240px; margin: 0 auto; padding: 0 40px 136px">
-<div style="padding-top: 128px; border-top: 1px solid #C9CFD4; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 72px; align-items: start">
+
+<!-- OWNER OVERSIGHT -->
+<section class="reveal" id="oversight" style="max-width: 1240px; margin: 0 auto; padding: 112px 40px 0">
+<div style="padding-top: 112px; border-top: 1px solid #C9CFD4; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center">
+<div><p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">Owner Oversight</p><h2 style="margin: 0; font-size: 44px; line-height: 1.12; font-weight: 400; letter-spacing: -0.015em">Already own an aircraft?</h2><p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">If the aircraft is already flying, we can give you an independent view of what it costs, how the operator is performing and how the aircraft is being looked after.</p>
+<a href="Oversight.dc.html" style="display: inline-block; margin-top: 28px; font-size: 16px; text-decoration: underline; text-underline-offset: 4px">More about Owner Oversight →</a></div>
+<img src="/_blob/1bc919b8169318cb70b536bf566b10c1" alt="Business jet in a hangar" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block">
+</div>
+</section>
+
+<section class="reveal" id="aoc" style="max-width: 1240px; margin: 0 auto; padding: 112px 40px 128px">
+<div style="padding-top: 112px; border-top: 1px solid #C9CFD4; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 72px; align-items: start">
 <div style="position: sticky; top: 90px">
 <img src="/_blob/45c0567d651acd7c183e4e6d028061dc" alt="Business jet with airstairs down on the ramp" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
 <div class="grain" style="background-color: #021932; color: #FFFFFF; padding: 26px 28px; margin-top: -1px">
-<p style="margin: 0; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.65)">Why it fits our experience</p>
-<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6">Andrea’s training as an internal auditor under the EASA framework helps prepare your organisation for the audits it will face.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6">Andrea’s training as an internal auditor under the EASA framework helps prepare your organisation for the audits it will face.</p>
 </div>
 </div>
 <div>
-<p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>04 — AOC certification, Malta</p><h2 style="margin: 0; font-size: 46px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">Setting up an AOC in Malta?<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">One plan, from application to certificate.</span></h2>
-<p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">We project-manage Air Operator Certificate (AOC) certification within the Maltese jurisdiction, for new airlines and charter operators. We keep your team, consultants and suppliers working to one plan, and coordinate with Transport Malta’s Civil Aviation Directorate from application to certification.</p>
+<p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">AOC certification, Malta</p><h2 style="margin: 0; font-size: 44px; line-height: 1.12; font-weight: 400; letter-spacing: -0.015em">Setting up an airline or charter operator in Malta?</h2>
+<p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">We project-manage Air Operator Certificate (AOC) certification within the Maltese jurisdiction. We keep your team, consultants and suppliers working to one plan, and coordinate with Transport Malta’s Civil Aviation Directorate from application to certification.</p>
 <div style="margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px">
-<div><p style="margin: 0 0 12px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6B7684">What we manage</p><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Project plan, milestones and timeline</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Organisation set-up and nominated persons</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Manuals and documentation, coordinated to deadline</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Aircraft and supplier arrangements, with your appointed specialists</li></ul></div>
-<div><p style="margin: 0 0 12px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6B7684">Through to certification</p><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Submissions and liaison with the authority</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Readiness for audits and inspections</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Findings tracked and closed</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">A clear status for you and your investors</li></ul></div>
+<div><h3 style="margin: 0 0 14px; font-size: 18px; font-weight: 400">What we manage</h3><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Project plan, milestones and timeline</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Organisation set-up and nominated persons</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Manuals and documentation, coordinated to deadline</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Aircraft and supplier arrangements, with your appointed specialists</li></ul></div>
+<div><h3 style="margin: 0 0 14px; font-size: 18px; font-weight: 400">Through to certification</h3><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D9DDE0"><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Submissions and liaison with the authority</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Readiness for audits and inspections</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">Findings tracked and closed</li><li style="padding: 12px 0; border-top: 1px solid #D9DDE0; font-size: 16px; line-height: 1.5">A clear status for you and your investors</li></ul></div>
 </div>
 <p style="margin: 28px 0 0; font-size: 14px; line-height: 1.6; color: #6B7684">We manage the project. The certificate is granted by the authority, and legal advice remains with your lawyers.</p>
 <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px"><a href="Enquiry.dc.html" style="background: #021932; color: #FFFFFF; border: 1px solid #021932; text-decoration: none; padding: 16px 26px; font-size: 15px">Discuss an AOC project</a><a href="CaseStudy.dc.html" style="color: #021932; border: 1px solid #021932; text-decoration: none; padding: 16px 26px; font-size: 15px">Related case study</a></div>
@@ -191,12 +123,8 @@ section[id]{scroll-margin-top:60px}
 
 <!-- MANDATE & FEES -->
 <section class="reveal grain" id="mandate" style="background-color: #021932; color: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 128px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 80px; align-items: start">
-<div>
-<p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.7)"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Independent buyer representation</p>
-<h2 style="margin: 0; font-size: 46px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">Who we act for,<br><span style="font-weight: 300; color: rgba(255,255,255,0.55)">and how we are paid.</span></h2>
-<p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.82)">Before any work starts, you receive a written mandate that sets out these terms. Here they are in plain language.</p>
-</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 120px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 80px; align-items: start">
+<div><p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.65)">Buyer representation</p><h2 style="margin: 0; font-size: 44px; line-height: 1.12; font-weight: 400; letter-spacing: -0.015em">Who we act for, and how we’re paid.</h2><p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.82)">Before any work starts you get a written mandate that sets out these terms. In short:</p></div>
 <dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)">
 <div style="padding: 32px 40px 36px 0; border-top: 1px solid rgba(255,255,255,0.22)"><span style="font-size: 13px; letter-spacing: 0.14em; color: rgba(255,255,255,0.6)">01</span><dt style="margin-top: 14px; font-size: 22px; font-weight: 400">Who we act for</dt><dd style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.82)">You, the buyer. Your mandate names you as our client for the transaction.</dd></div>
 <div style="padding: 32px 40px 36px 0; border-top: 1px solid rgba(255,255,255,0.22)"><span style="font-size: 13px; letter-spacing: 0.14em; color: rgba(255,255,255,0.6)">02</span><dt style="margin-top: 14px; font-size: 22px; font-weight: 400">What the mandate covers</dt><dd style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.82)">The agreed scope: for example search, evaluation, negotiation support and coordination through to delivery.</dd></div>
@@ -208,23 +136,17 @@ section[id]{scroll-margin-top:60px}
 
 
 <!-- ENGAGEMENT -->
-<section class="reveal" id="engagement" style="max-width: 1240px; margin: 0 auto; padding: 136px 40px 128px">
-<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 72px; align-items: end">
-<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>How an engagement runs</p><h2 style="margin: 0; font-size: 54px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">You approve each step<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">before the next begins.</span></h2></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">So you stay in control of scope and cost, from the first conversation to the recommendation.</p>
-</div>
-<ol style="margin: 64px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #C9CFD4; border-top: 2px solid #021932; background: #F7F8F9"><li style="padding: 32px 32px 40px; border-right: 1px solid #C9CFD4;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">01</p><h3 style="margin: 28px 0 0; font-size: 24px; font-weight: 400">Conversation</h3><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: #3E4C5C">We learn the decision and what is already in place.</p></li><li style="padding: 32px 32px 40px; border-right: 1px solid #C9CFD4;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">02</p><h3 style="margin: 28px 0 0; font-size: 24px; font-weight: 400">Scope and fee</h3><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: #3E4C5C">You approve a written scope and fee before work begins.</p></li><li style="padding: 32px 32px 40px; border-right: 1px solid #C9CFD4;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">03</p><h3 style="margin: 28px 0 0; font-size: 24px; font-weight: 400">Evaluation</h3><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: #3E4C5C">We test the options against your brief, with your advisers where needed.</p></li><li style="padding: 32px 32px 40px;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">04</p><h3 style="margin: 28px 0 0; font-size: 24px; font-weight: 400">Recommendation</h3><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: #3E4C5C">A clear view, and the next steps we coordinate if you go ahead.</p></li></ol>
+<section class="reveal" id="engagement" style="max-width: 1240px; margin: 0 auto; padding: 120px 40px 112px">
+<div style="max-width: 640px"><h2 style="margin: 0; font-size: 44px; line-height: 1.12; font-weight: 400; letter-spacing: -0.015em">How an engagement runs</h2><p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">Nothing moves to the next step until you have agreed it, so you stay in control of scope and cost.</p></div>
+<ol style="margin: 56px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px"><li style="padding-top: 24px; border-top: 1px solid #021932"><span style="font-size: 14px; color: #6B7684">1.</span><h3 style="margin: 10px 0 0; font-size: 22px; font-weight: 400">Conversation</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #3E4C5C">We talk through the decision and what is already in place.</p></li><li style="padding-top: 24px; border-top: 1px solid #021932"><span style="font-size: 14px; color: #6B7684">2.</span><h3 style="margin: 10px 0 0; font-size: 22px; font-weight: 400">Scope and fee</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #3E4C5C">You approve a written scope and fee before we start.</p></li><li style="padding-top: 24px; border-top: 1px solid #021932"><span style="font-size: 14px; color: #6B7684">3.</span><h3 style="margin: 10px 0 0; font-size: 22px; font-weight: 400">Evaluation</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #3E4C5C">We work through the options against your brief, with your other advisers where needed.</p></li><li style="padding-top: 24px; border-top: 1px solid #021932"><span style="font-size: 14px; color: #6B7684">4.</span><h3 style="margin: 10px 0 0; font-size: 22px; font-weight: 400">Recommendation</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #3E4C5C">You get a clear view, and we coordinate the next steps if you go ahead.</p></li></ol>
 </section>
 
 
 <!-- ADVISORY IN PRACTICE -->
-<section class="reveal" style="max-width: 1240px; margin: 0 auto; padding: 0 40px 136px">
-<div style="padding-top: 128px; border-top: 1px solid #C9CFD4">
-<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 72px; align-items: end">
-<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7684"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Advisory in practice</p><h2 style="margin: 0; font-size: 50px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">Sometimes the answer<br><span style="font-weight: 300; color: rgba(2,25,50,0.42)">is not yet.</span></h2></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">A client planned to buy an aircraft to launch a regional seat-sharing service. Our review came before the purchase.</p>
-</div>
-<div style="margin-top: 64px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); border: 1px solid #C9CFD4; border-top: 2px solid #021932; background: #F7F8F9">
+<section class="reveal" style="max-width: 1240px; margin: 0 auto; padding: 0 40px 128px">
+<div style="padding-top: 112px; border-top: 1px solid #C9CFD4">
+<div style="max-width: 720px"><p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7684">Case study</p><h2 style="margin: 0; font-size: 44px; line-height: 1.12; font-weight: 400; letter-spacing: -0.015em">Testing a business model before buying the aircraft</h2><p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: #3E4C5C">A client planned to buy an aircraft to launch a regional seat-sharing service. They asked us to look at it first.</p></div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); border: 1px solid #C9CFD4; border-top: 2px solid #021932; background: #F7F8F9">
 <img src="/_blob/a52a1539c2ed11edd0570e9411bb154e" alt="Passenger boarding a private jet" style="width: 100%; height: 100%; min-height: 360px; object-fit: cover; display: block">
 <div style="display: grid; grid-template-rows: 1fr auto">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
@@ -241,8 +163,8 @@ section[id]{scroll-margin-top:60px}
 
 <!-- CTA -->
 <section class="reveal grain" style="background-color: #021932; color: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 128px 40px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 64px; align-items: end">
-<div><p style="margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.7)"><span aria-hidden="true" style="width: 7px; height: 7px; background: #D4B668; display: inline-block"></span>Speak to an adviser</p><h2 style="margin: 0; font-size: 50px; line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">Start with the decision<br><span style="font-weight: 300; color: rgba(255,255,255,0.55)">in front of you.</span></h2><p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.82)">You will see a written scope and fee before any work begins.</p></div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 40px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 64px; align-items: end">
+<div><h2 style="margin: 0; font-size: 44px; line-height: 1.12; font-weight: 400; letter-spacing: -0.015em">Tell us about the decision you’re facing.</h2><p style="margin: 20px 0 0; font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.82)">We’ll reply within 24 hours. You’ll see a written scope and fee before any work begins.</p></div>
 <div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
 <a href="Enquiry.dc.html" style="background: #F7F8F9; color: #021932; border: 1px solid #D4B668; text-decoration: none; padding: 17px 28px; font-size: 15px">Speak to an adviser</a>
 <a href="mailto:advisory@pickajet.com" style="color: #FFFFFF; font-size: 15px">advisory@pickajet.com</a>
@@ -267,35 +189,23 @@ section[id]{scroll-margin-top:60px}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9600}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7780}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = Object.assign({ active: "role" }, { hours: 150, calcCat: 'mid' }); }
+constructor(props) { super(props); this.state = { active: "role" }; }
 componentDidMount() {
 const ids = ["role", "charter-or-acquire", "buy-and-own", "oversight", "aoc", "mandate", "engagement"];
 try {
 this._io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) this.setState({ active: e.target.id }); }); }, { rootMargin: '-35% 0px -60% 0px' });
 ids.forEach((id) => { const el = document.getElementById(id); if (el) this._io.observe(el); });
 } catch (err) {}
-
 }
 componentWillUnmount() { if (this._io) this._io.disconnect(); }
-
 renderVals() {
 const s = this.state;
-const ids = ["role", "charter-or-acquire", "buy-and-own", "oversight", "aoc", "mandate", "engagement"]; const labels = ["Our role", "Ownership", "Acquisition", "Owner Oversight", "AOC in Malta", "How we are paid", "Process"];
+const ids = ["role", "charter-or-acquire", "buy-and-own", "oversight", "aoc", "mandate", "engagement"];
+const labels = ["Where we fit in", "Ownership", "Acquisition", "Owner Oversight", "AOC in Malta", "How we are paid", "Process"];
 const jumps = ids.map((id, i) => ({ label: labels[i], href: '#' + id, current: s.active === id ? 'location' : 'false', color: s.active === id ? '#FFFFFF' : 'rgba(255,255,255,0.68)', line: s.active === id ? '#D4B668' : 'transparent' }));
-return Object.assign({ jumps }, (() => { 
-const C = { light: { label: 'light jet', rate: 4500, fixed: 650000, v: 1800 }, mid: { label: 'midsize jet', rate: 6250, fixed: 1000000, v: 2600 }, super: { label: 'super-midsize jet', rate: 7750, fixed: 1500000, v: 3200 }, heavy: { label: 'heavy jet', rate: 11750, fixed: 2600000, v: 4800 } };
-const c = C[s.calcCat] || C.mid, h = s.hours;
-const charter = h * c.rate, own = c.fixed + h * c.v, be = Math.round(c.fixed / (c.rate - c.v) / 5) * 5;
-const mx = Math.max(charter, own);
-const eur = (x) => x >= 1e6 ? '€' + (x / 1e6).toFixed(2) + 'm' : '€' + Math.round(x / 1000) + 'k';
-const diff = Math.abs(own - charter);
-const verdict = charter < own ? 'At ' + h + ' hours, charter is about ' + eur(diff) + ' a year cheaper.' : 'At ' + h + ' hours, ownership is about ' + eur(diff) + ' a year cheaper.';
-const hoursHint = h < 80 ? 'a few trips a month in season.' : h < 200 ? 'regular business travel, two or three flights most weeks.' : h < 350 ? 'frequent travel, several flights every week.' : 'very intensive use, close to full-time.';
-return { hours: h, calcCat: s.calcCat, setHours: (e) => this.setState({ hours: Number(e.target.value) }), setCalcCat: (e) => this.setState({ calcCat: e.target.value }),
- verdict, breakEven: be, catLabel: c.label, charterCost: eur(charter), ownCost: eur(own), charterPct: (charter / mx * 100).toFixed(1), ownPct: (own / mx * 100).toFixed(1),
- rateTxt: '€' + c.rate.toLocaleString('en-GB'), fixedTxt: eur(c.fixed), varTxt: '€' + c.v.toLocaleString('en-GB'), hoursHint }; })() || {});
+return { jumps };
 }
 }
 </script>
