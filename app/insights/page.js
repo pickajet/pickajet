@@ -2,8 +2,9 @@
 import Client from './Client';
 import css from '../../generated/pages/insights.css.js';
 import { getSlotData } from '../../lib/posts';
+import { pageMeta } from '../../lib/pageMeta';
 
-export const metadata = { title: "Insights — Pickajet" };
+export const metadata = pageMeta("/insights", "Insights — Pickajet");
 
 export default async function Page() {
   const slotData = await getSlotData(["insights"]);
