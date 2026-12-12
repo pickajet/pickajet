@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "convert": "node scripts/convert.mjs",
+    "prebuild": "node scripts/convert.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start"

@@ -1,0 +1,67 @@
+# Pickajet website: instructions for Claude
+
+This is the Pickajet.com website. It's a Next.js site deployed on Vercel. Andrea Cini owns Pickajet and this repo. Jake (BeyondView) built the site, and both of them may edit it.
+
+## How the site is built
+
+- **`design/*.dc.html` holds the source of every page.** Make content and layout changes here.
+- `npm run convert` turns `design/` into `generated/` and the page files under `app/`. The `prebuild` script runs it automatically, so `npm run build` and Vercel always regenerate.
+- **Never hand-edit `generated/` or the `page.js` and `Client.js` files under `app/`.** The next build overwrites them. Edit the matching `design/` file instead.
+- The hand-written files that are safe to edit are:
+  - `app/globals.css`: site-wide styles, including all phone and tablet layout rules
+  - `app/layout.js`: site title and description
+  - `runtime/`: the renderer
+  - `scripts/convert.mjs`: the converter. Edit the `ROUTES` map to add a page.
+- Images and fonts live in `public/assets/`. `design/assets.json` maps design references to those files.
+- React writes inline styles without spaces (`font-size:40px`). CSS attribute selectors in `globals.css` must use that no-space form.
+
+Routes:
+
+| Design file | Address |
+|---|---|
+| Main | `/` |
+| Advisory | `/advisory` |
+| Oversight | `/owner-oversight` |
+| Charter | `/charter` |
+| Insights | `/insights` |
+| CaseStudy | `/insights/assessing-an-aviation-concept` |
+| About | `/about` |
+| Enquiry | `/contact` |
+| Dest-<name> | `/charter/destinations/<name>`. These pages are hidden: not linked in the menu. |
+
+## Workflow
+
+1. Work on a **new branch**, never directly on `main`. Vercel gives every branch its own preview link.
+2. After a change, run `npm run build`. It must finish with no errors.
+3. Check the page at desktop width and at phone width (390px). Look for any sideways scrolling.
+4. Commit, push the branch, and give the owner the preview link. Merge into `main` only when asked. Merging updates the live site.
+
+## Brand rules
+
+- Font: Gilroy (licensed, in `public/assets`).
+- Colours: Night Sky Blue `#021932`, Jet White `#EEF0F1`, gold `#D4B668`.
+- **Gold is for lines, bullets and edges only. Never use it for text.** Use it sparingly.
+- No light blue (`#538BB0` was removed on purpose). No luxury clichés.
+
+## Content rules (from Andrea's brief)
+
+- Pickajet is an independent, **buy-side aviation advisory**. It does **not** sell, own or operate aircraft.
+- Do **not** mention EASA CAMO or Part-145 advisory services.
+- Do **not** advertise fractional ownership or co-ownership.
+- Do **not** introduce an "Independent Aircraft Ownership Review".
+- **Never invent** clients, testimonials, transaction values, certifications, qualifications, offices or case outcomes. Keep client quotes word for word.
+- Andrea's credentials, worded exactly:
+  - 10+ years in operations
+  - trained as an aviation internal auditor under the EASA framework
+  - flight dispatcher
+
+  Don't upgrade this wording to "EASA auditor" or "certified".
+- AOC certification project management is offered **within Maltese jurisdiction**, working with the client's appointed specialists.
+- Based in Malta, advising clients internationally.
+- Keep the homepage hero headline: "Buy-side aviation advice, grounded in how aircraft really operate."
+
+## Not built yet
+
+The forms and the charter estimator show their confirmation messages but send nothing. Connecting email, folk and Linear is planned. When that work starts:
+- API keys go in the Vercel project's environment variables, never in the code.
+- Add spam protection, for example Cloudflare Turnstile.
