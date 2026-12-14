@@ -33,12 +33,38 @@ Routes:
 
 ## Insights: articles and case studies
 
-- Posts live in `content/posts/*.mdoc` (front matter + Markdoc body) and are edited in the dashboard at `/keystatic` (Keystatic). Photos go in `public/images/insights/`.
-- Only posts with `status: published` appear. The homepage shows the three newest (featured first); `/insights` shows all with topic filters; `/insights/<slug>` is each post.
+- Posts live in `content/posts/*.mdoc` (front matter + Markdoc body). Photos go in `public/images/insights/`.
+- Front matter fields are defined in `lib/schema.js`: `status` is `draft`, `scheduled` (goes live at `publishAt`) or `published`.
+- Only live posts appear (`isLive` in `lib/schema.js`). The homepage shows the three newest (featured first); `/insights` shows all with topic filters; `/insights/<slug>` is each post.
 - The converter swaps parts of three designs for live content (`SLOTS` in `scripts/convert.mjs`): Main's Insights section, Insights' listing, and CaseStudy's article area. They are drawn by `components/slots/index.js` from data in `lib/posts.js`. Change their look there, not in the designs.
-- Old Wix addresses redirect to the new pages (`content/redirects.json`, `next.config.mjs`).
-- The dashboard saves to GitHub only when `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` and the GitHub app keys are set in Vercel. Without them it edits local files (useful with `npm run dev`).
+- Legal pages live in `content/legal/*.mdoc` and are served at `/privacy-policy`, `/terms-conditions` and `/regulatory-disclosures`.
+- Old Wix addresses redirect to the new pages (`content/redirects.json`, `next.config.mjs`). The dashboard adds a redirect when a live post is renamed or deleted.
 - New posts must follow the content rules below. Never invent case studies, clients or outcomes.
+
+## The dashboard (`/admin`)
+
+Andrea and Jake manage the site at `pickajet.com/admin`. It is a custom dashboard (Keystatic was removed).
+
+- **Sign-in:** GitHub, through the "Pickajet Editor" GitHub App. Anyone with write access to the repo can sign in. Sessions are an encrypted cookie (`lib/admin/session.js`).
+- **Saving:** every save is one commit to `main` through the GitHub API (`lib/admin/github.js`). Vercel then republishes the site, usually within a minute or two.
+- **Pages:** overview, articles and case studies (rich editor, photos, scheduling, search and brief checks in `lib/seo.js`), leads inbox, legal pages, settings.
+- **Leads:** the contact form and every charter estimator post to `/api/leads`. Leads are stored in Upstash Redis (`lib/admin/leads.js`) and emailed through Resend (`lib/admin/email.js`). Spam protection: a hidden `website` field, a minimum fill time and a rate limit per IP address.
+- **Scheduled posts:** a Vercel cron (`vercel.json`) calls `/api/cron/publish` every 15 minutes and triggers the deploy hook when a scheduled post is due.
+- Code: pages in `app/admin/`, components in `components/admin/`, API routes in `app/api/admin/`, server code in `lib/admin/`.
+- **Local mode:** `ADMIN_LOCAL_MODE=1 npm run dev` opens the dashboard without sign-in and saves to the files on this computer, with leads in `.admin-local/` (not committed). It is ignored on Vercel. Use it to test dashboard changes.
+
+Environment variables (set in Vercel, never in the code):
+
+| Variable | What it does |
+|---|---|
+| `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET` | The GitHub App's sign-in keys (also accepted as `ADMIN_GITHUB_CLIENT_ID/SECRET`) |
+| `KEYSTATIC_SECRET` | Encrypts the sign-in cookie (also accepted as `ADMIN_SECRET`) |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Leads storage, added automatically when Upstash Redis is connected |
+| `RESEND_API_KEY` | Sends lead notifications and estimate copies |
+| `EMAIL_FROM`, `LEAD_NOTIFY_TO` | Optional. Default: `Pickajet <advisory@pickajet.com>` and `advisory@pickajet.com` |
+| `VERCEL_DEPLOY_HOOK_URL`, `CRON_SECRET` | Scheduled publishing |
+
+The GitHub App's callback address stays `https://<site>/api/keystatic/github/oauth/callback`; the dashboard reuses it.
 
 ## Workflow
 
@@ -71,8 +97,6 @@ Routes:
 - Based in Malta, advising clients internationally.
 - Keep the homepage hero headline: "Buy-side aviation advice, grounded in how aircraft really operate."
 
-## Not built yet
+## Still to do
 
-The forms and the charter estimator show their confirmation messages but send nothing. Connecting email, folk and Linear is planned. When that work starts:
-- API keys go in the Vercel project's environment variables, never in the code.
-- Add spam protection, for example Cloudflare Turnstile.
+- Connecting folk (CRM) and Linear is planned. Keys go in Vercel environment variables, never in the code.

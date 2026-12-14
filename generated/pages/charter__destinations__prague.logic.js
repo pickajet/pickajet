@@ -1,5 +1,10 @@
 import DCLogic from '../../runtime/DCLogic';
 export default class Component extends DCLogic {
+_utm() { try { const q = new URLSearchParams(window.location.search); const o = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'].forEach((k) => { if (q.get(k)) o[k] = q.get(k); }); return o; } catch (e) { return {}; } }
+_sendLead(n, m, p) { try { const st = this.state; const L = this._lead || {}; const bl = { 'u10': 'Under €10,000', '10-25': '€10,000–25,000', '25-50': '€25,000–50,000', '50+': 'Over €50,000', 'unsure': 'Not sure yet' }[st.budget] || st.budget || '';
+  fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: 'estimate', name: n, email: m, phone: p, website: st.gateHp || '', startedAt: this._t0, page: window.location.pathname, utm: this._utm(), details: Object.assign({}, L, { budget: bl }) }) })
+   .then((r) => r.json()).then((j) => { if (j && j.copySent) this.setState({ copySent: true }); }).catch(() => {}); } catch (e) {} }
+
 constructor(props) { super(props); this.state = Object.assign({ active: "estimate" }, { sent: false, unlocked: false, gateName: '', gateEmail: '', gatePhone: '', errName: false, errEmail: false, errPhone: false, budget: '', errBudget: false, pets: false, petDesc: '', errPet: false, depDate: '', retDate: '', calOpen: false, calPick: 'dep', calMonth: '', errDep: false, errRet: false, gateHp: '', isReturn: false, pax: 4, cat: 'light', trip: 'oneway', rangeCat: 'light', data: null, loadErr: false, from: { code: 'MLA', name: 'Malta International Airport', place: 'Valletta, Malta', lat: 35.857, lon: 14.478 }, to: { code: 'PRG', name: 'Václav Havel Airport Prague', place: 'Prague, Czech Republic', lat: 50.101, lon: 14.26 }, fromQuery: 'MLA · Malta', toQuery: 'PRG · Václav Havel Airport Prague', fromOpen: false, toOpen: false }); }
 componentDidMount() {
 const ids = ["estimate", "range", "process", "pets", "ownership", "destinations"];
@@ -56,6 +61,8 @@ const legs = s.trip === 'return' ? 2 : 1;
 const totH = Math.max(legH * legs, legs);
 const fmtT = (x) => { const m = Math.round(x * 60); return Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm'; };
 const eur = (x) => '€' + (Math.round(x / 500) * 500).toLocaleString('en-GB');
+if (!this._t0) this._t0 = Date.now();
+this._lead = { route: A.name + ' (' + A.code + ') → ' + B.name + ' (' + B.code + ')', aircraft: cat.name, estimate: same ? '' : eur(totH * cat.hi), flightTime: same ? '' : fmtT(totH), passengers: String(s.pax), trip: s.trip === 'return' ? 'Return' : 'One way', date: s.depDate || '', returnDate: s.trip === 'return' ? (s.retDate || '') : '', pets: s.pets ? ((s.petDesc || '').trim() || 'Yes') : 'No' };
 // projection: equirectangular on a 3000x500 strip (three world copies), centre copy offset 1000
 const PX = (lon) => (lon + 180) / 360 * 1000 + 1000, PY = (lat) => (90 - lat) / 180 * 500;
 // great-circle points with continuous longitude
@@ -114,7 +121,7 @@ return {
  depInvalid: s.errDep ? 'true' : 'false', retInvalid: s.errRet ? 'true' : 'false', depBorder: s.errDep ? '#A3412F' : '#AEB6BD', retBorder: s.errRet ? '#A3412F' : '#AEB6BD',
  onDep: (e) => this.setState({ depDate: e.target.value, errDep: false }), onRet: (e) => this.setState({ retDate: e.target.value, errRet: false }),
  hasDates: !!s.depDate, dateLabel: (() => { const f = (v, y) => new Date(v + 'T00:00:00').toLocaleDateString('en-GB', y ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }); if (!s.depDate) return ''; if (s.trip !== 'return' || !s.retDate) return f(s.depDate, true); return (s.depDate.slice(0, 4) === s.retDate.slice(0, 4) ? f(s.depDate, false) : f(s.depDate, true)) + ' – ' + f(s.retDate, true); })(),
- gateHp: s.gateHp, onGateHp: (e) => this.setState({ gateHp: e.target.value }),
+ gateThanks: s.copySent ? 'Thank you. A copy is on its way to ' + s.gateEmail + '.' : 'Thank you. We have your details and will be in touch shortly.', gateHp: s.gateHp, onGateHp: (e) => this.setState({ gateHp: e.target.value }),
  errName: !!s.errName, errEmail: !!s.errEmail, errPhone: !!s.errPhone,
  invName: s.errName ? 'true' : 'false', invEmail: s.errEmail ? 'true' : 'false', invPhone: s.errPhone ? 'true' : 'false',
  bdName: s.errName ? '#F3C9C0' : '#D9DDE0', bdEmail: s.errEmail ? '#F3C9C0' : '#D9DDE0', bdPhone: s.errPhone ? '#F3C9C0' : '#D9DDE0',
@@ -123,7 +130,7 @@ return {
  onGatePhone: (e) => this.setState({ gatePhone: e.target.value, errPhone: false }),
  unlock: (e) => { e && e.preventDefault && e.preventDefault(); const st = this.state; const n = (st.gateName || '').trim(), m = (st.gateEmail || '').trim(), p = (st.gatePhone || '').trim();
   const errDep = !st.depDate || st.depDate < (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })(); const errRet = st.trip === 'return' && (!st.retDate || st.retDate < st.depDate); const errBudget = !st.budget; const errPet = !!st.pets && (st.petDesc || '').trim().length < 3; const errName = n.length < 2 || !/\s/.test(n), errEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m), errPhone = !/^\+?[\d\s().-]{7,20}$/.test(p) || p.replace(/\D/g, '').length < 7;
-  if (errDep || errRet || errPet || errName || errEmail || errPhone || errBudget) this.setState({ errDep, errRet, errPet, errName, errEmail, errPhone, errBudget }); else this.setState({ unlocked: true, gateName: n, gateEmail: m, gatePhone: p, errName: false, errEmail: false, errPhone: false }); },
+  if (errDep || errRet || errPet || errName || errEmail || errPhone || errBudget) this.setState({ errDep, errRet, errPet, errName, errEmail, errPhone, errBudget }); else { this.setState({ unlocked: true, gateName: n, gateEmail: m, gatePhone: p, errName: false, errEmail: false, errPhone: false }); this._sendLead(n, m, p); } },
  ...(() => {
   const pad = (n) => String(n).padStart(2, '0');
   const isoOf = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());

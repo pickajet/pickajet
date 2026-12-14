@@ -56,6 +56,8 @@ Vercel project's environment variables, never in the code.
 
 ## Articles and case studies
 
-Posts are in `content/posts` and are edited at **/keystatic** (the editing dashboard). On the live site, pressing **Save** in the dashboard commits the post to GitHub and Vercel republishes the site in about a minute. Set **Status** to *Draft* to hide a post.
+Posts are in `content/posts` and legal pages in `content/legal`. Edit them in the dashboard at **/admin**. Sign in with a GitHub account that has write access to this repo. Saving commits to GitHub, and Vercel republishes the site in a minute or two. The dashboard also has a leads inbox for the contact form and charter estimators, scheduled publishing, and search and brief checks for every post.
 
-Dashboard setup (once): create a GitHub App for the pickajet organisation, install it on this repo, and add these environment variables in Vercel: `NEXT_PUBLIC_KEYSTATIC_STORAGE=github`, `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
+Setup on Vercel (environment variables): `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET` and `KEYSTATIC_SECRET` for sign-in (already set); Upstash Redis from the Vercel Marketplace for leads; `RESEND_API_KEY` for email; `VERCEL_DEPLOY_HOOK_URL` and `CRON_SECRET` for scheduled posts. The dashboard's Settings page shows what's connected and the steps for the rest. `NEXT_PUBLIC_KEYSTATIC_STORAGE` and `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` are no longer used and can be deleted.
+
+To try the dashboard on your own computer: `ADMIN_LOCAL_MODE=1 npm run dev`, then open http://localhost:3000/admin. It saves to the local files, with no sign-in.

@@ -3,7 +3,7 @@ import { SITE_URL } from '../lib/pageMeta';
 
 export default function robots() {
   return {
-    rules: [{ userAgent: '*', allow: '/', disallow: ['/keystatic', '/api/'] }],
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/admin', '/api/'] }],
     sitemap: SITE_URL + '/sitemap.xml',
   };
 }

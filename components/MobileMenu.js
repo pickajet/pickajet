@@ -27,7 +27,7 @@ export default function MobileMenu() {
     return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
   }, [open]);
 
-  if (path.startsWith('/keystatic')) return null;
+  if (path.startsWith('/admin')) return null;
   const isCurrent = (href) => path === href || path.startsWith(href + '/');
 
   return (

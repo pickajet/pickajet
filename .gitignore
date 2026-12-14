@@ -9,3 +9,5 @@ out/
 # smaller photo copies made by scripts/images.mjs at build time
 public/**/*-800.webp
 public/**/*-1600.webp
+.admin-local
+generated/build.json

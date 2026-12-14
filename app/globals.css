@@ -176,7 +176,7 @@ html, body { overflow-x: clip; }
   [style*="margin-top:96px"][style*="border-top:1px solid rgba(255,255,255"] { margin-top: 40px !important; }
   [style*="margin-top:120px"] { margin-top: 48px !important; }
   /* stop iOS zooming into form fields: they need 16px text */
-  input, select, textarea { font-size: 16px !important; }
+  :where(input, select, textarea):not(.pa *) { font-size: 16px !important; }
   /* comfortable tap targets */
   button, [role="tab"], footer a { min-height: 44px; }
   footer a { display: inline-flex; align-items: center; }

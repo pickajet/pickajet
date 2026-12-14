@@ -1,7 +1,30 @@
 import DCLogic from '../../runtime/DCLogic';
 export default class Component extends DCLogic {
+_utm() { try { const q = new URLSearchParams(window.location.search); const o = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'].forEach((k) => { if (q.get(k)) o[k] = q.get(k); }); return o; } catch (e) { return {}; } }
+_submit(e) {
+  if (this.state.sending) return;
+  const form = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('form') : null;
+  if (!form) { this.setState({ sent: true }); return; }
+  const f = {}; form.querySelectorAll('[name]').forEach((el) => { f[el.name] = (el.value || '').trim(); });
+  const adv = this.state.mode === 'advisory';
+  let email = f.email || '', phone = f.phone || '';
+  if (!adv && f.contact) { if (/@/.test(f.contact)) email = f.contact; else phone = f.contact; }
+  if ((f.name || '').length < 2) { this.setState({ sendError: 'Please add your name.' }); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && (adv || phone.replace(/\D/g, '').length < 7)) { this.setState({ sendError: adv ? 'Please add a valid email address.' : 'Please add a valid email address or phone number.' }); return; }
+  const body = adv
+    ? { source: 'contact', name: f.name, email, phone, subject: this.state.decision, message: f.context || '', details: { clientType: f.clientType || '' } }
+    : { source: 'contact', name: f.name, email, phone, subject: 'Charter request', message: f.extras ? 'Luggage or pets: ' + f.extras : '', details: { route: [f.from, f.to].filter(Boolean).join(' → '), passengers: f.pax || '', date: f.date || '', returnDate: f.returnDate || '', pets: f.extras || '' } };
+  Object.assign(body, { website: f.website || '', startedAt: this._t0, page: window.location.pathname, utm: this._utm() });
+  this.setState({ sending: true, sendError: '' });
+  fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then((r) => r.json().then((j) => ({ ok: r.ok, j })))
+    .then(({ ok, j }) => { if (ok && j.ok) this.setState({ sent: true, sending: false }); else this.setState({ sending: false, sendError: (j && j.error) || 'Sorry, that did not send. Please email advisory@pickajet.com.' }); })
+    .catch(() => this.setState({ sending: false, sendError: 'Sorry, that did not send. Please email advisory@pickajet.com or WhatsApp +356 7900 1629.' }));
+}
+
 constructor(props) { super(props); this.state = { mode: 'advisory', sent: false, decision: 'Should we own an aircraft?', quiz: 'closed', q: 0, a: [] }; }
 renderVals() {
+if (!this._t0) this._t0 = Date.now();
 
 const st = this.state;
 const QS = [ { t: 'Do you own an aircraft today?', o: ['Yes', 'No'] }, { t: 'Are you considering buying an aircraft?', o: ['Yes', 'Possibly', 'No'] }, { t: 'Do you need a flight in the next few weeks?', o: ['Yes', 'No'] } ];
@@ -35,9 +58,9 @@ advTab: adv, chTab: !adv,
 sent: sent, showAdvisoryForm: adv && !sent, showCharterForm: !adv && !sent,
 nextTitle: adv ? 'What happens next' : 'What happens with a charter request',
 steps: adv ? advSteps : chSteps,
-showAdvisory: () => this.setState({ mode: 'advisory', sent: false }),
-showCharter: () => this.setState({ mode: 'charter', sent: false }),
-send: () => this.setState({ sent: true }),
+showAdvisory: () => this.setState({ mode: 'advisory', sent: false, sendError: '' }),
+showCharter: () => this.setState({ mode: 'charter', sent: false, sendError: '' }),
+send: (e) => this._submit(e), sendError: this.state.sendError || '', sending: !!this.state.sending,
 reset: () => this.setState({ sent: false })
 });
 }

@@ -29,7 +29,7 @@ for (const f of fs.readdirSync(DESIGN)) {
   if (m) ROUTES[f] = `/charter/destinations/${m[1]}`;
 }
 
-// Parts of a design that are filled from the posts in content/posts (edited in the /keystatic dashboard).
+// Parts of a design that are filled from the posts in content/posts (edited in the dashboard at /admin).
 // Everything from `start` up to (not including) `end` is replaced by a <pj-slot>, rendered by components/slots.
 const SLOTS = {
   'Main.dc.html': [{ name: 'latest', start: '<!-- INSIGHTS -->', end: '<!-- CLOSING -->' }],
@@ -192,3 +192,6 @@ ${data}  return (
 `);
 }
 console.log('routes written');
+
+// When this version of the site was built: the scheduled-publishing check compares posts against it.
+fs.writeFileSync(path.join(OUT, 'build.json'), JSON.stringify({ builtAt: new Date().toISOString() }));

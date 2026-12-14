@@ -7,6 +7,8 @@ const postRedirects = JSON.parse(fs.readFileSync(new URL('./content/redirects.js
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // the scheduled-publishing check reads the posts and the build time at run time
+  outputFileTracingIncludes: { '/api/cron/publish': ['./content/posts/**', './generated/build.json'] },
   async headers() {
     const security = [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -18,12 +20,14 @@ const nextConfig = {
     return [
       { source: '/:path*', headers: security },
       { source: '/assets/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
-      { source: '/keystatic/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }] },
     ];
   },
   async redirects() {
     return [
       ...postRedirects,
+      { source: '/keystatic', destination: '/admin', permanent: false },
+      { source: '/keystatic/:path*', destination: '/admin', permanent: false },
       { source: '/case-studies', destination: '/insights', permanent: true },
       { source: '/insights/page/:n', destination: '/insights', permanent: true },
       { source: '/insights/categories/:c', destination: '/insights', permanent: true },
