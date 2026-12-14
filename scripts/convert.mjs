@@ -33,7 +33,7 @@ for (const f of fs.readdirSync(DESIGN)) {
 // Everything from `start` up to (not including) `end` is replaced by a <pj-slot>, rendered by components/slots.
 const SLOTS = {
   'Main.dc.html': [{ name: 'latest', start: '<!-- INSIGHTS -->', end: '<!-- CLOSING -->' }],
-  'Insights.dc.html': [{ name: 'insights', start: '<nav aria-label="On this page"', end: '<section id="contact"' }],
+  'Insights.dc.html': [{ name: 'insights', start: '<section class="reveal" id="featured"', end: '<section id="contact"' }],
   'CaseStudy.dc.html': [{ name: 'article', start: '<section class="grain"', end: '<footer' }],
 };
 // Links from design pages to the case study go to its post page.

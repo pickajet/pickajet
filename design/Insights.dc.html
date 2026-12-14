@@ -80,7 +80,7 @@ section[id]{scroll-margin-top:60px}
 </article>
 </section>
 
-<section class="reveal" id="case-studies" style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 110px">
+<section class="reveal" id="all" style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 110px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #5E6A78; font-weight: 400">Proven in practice</p><h2 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 400">Case studies</h2></div>
 <nav aria-label="Filter insights" style="display: flex; flex-wrap: wrap; gap: 8px"><a href="#" style="text-decoration: none; padding: 10px 18px; border: 1px solid #021932; background: #021932; color: #F7F8F9; font-size: 14px">All</a><a href="#" style="text-decoration: none; padding: 10px 18px; border: 1px solid #C5CBD0; background: transparent; color: #021932; font-size: 14px">Ownership & advisory</a><a href="#" style="text-decoration: none; padding: 10px 18px; border: 1px solid #C5CBD0; background: transparent; color: #021932; font-size: 14px">Case studies</a><a href="#" style="text-decoration: none; padding: 10px 18px; border: 1px solid #C5CBD0; background: transparent; color: #021932; font-size: 14px">Charter guides</a><a href="#" style="text-decoration: none; padding: 10px 18px; border: 1px solid #C5CBD0; background: transparent; color: #021932; font-size: 14px">Destinations & routes</a><a href="#" style="text-decoration: none; padding: 10px 18px; border: 1px solid #C5CBD0; background: transparent; color: #021932; font-size: 14px">Safety & standards</a></nav>
@@ -166,7 +166,7 @@ section[id]{scroll-margin-top:60px}
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = Object.assign({ active: "featured" }, {}); }
 componentDidMount() {
-const ids = ["featured", "case-studies", "contact"];
+const ids = ["featured", "all", "contact"];
 try {
 this._io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) this.setState({ active: e.target.id }); }); }, { rootMargin: '-35% 0px -60% 0px' });
 ids.forEach((id) => { const el = document.getElementById(id); if (el) this._io.observe(el); });
@@ -177,7 +177,7 @@ componentWillUnmount() { if (this._io) this._io.disconnect(); }
 
 renderVals() {
 const s = this.state;
-const ids = ["featured", "case-studies", "contact"]; const labels = ["Featured", "Case studies", "Get in touch"];
+const ids = ["featured", "all", "contact"]; const labels = ["Featured", "All insights", "Get in touch"];
 const jumps = ids.map((id, i) => ({ label: labels[i], href: '#' + id, current: s.active === id ? 'location' : 'false', color: s.active === id ? '#FFFFFF' : 'rgba(255,255,255,0.68)', line: s.active === id ? '#D4B668' : 'transparent' }));
 return Object.assign({ jumps }, (() => {  })() || {});
 }
