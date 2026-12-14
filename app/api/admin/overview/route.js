@@ -2,9 +2,11 @@ import { admin, json } from '../../../../lib/admin/api.js';
 import { listPosts } from '../../../../lib/admin/posts.js';
 import { listLeads, leadsConfigured } from '../../../../lib/admin/leads.js';
 import { integrations } from '../../../../lib/admin/config.js';
+import { publishDuePosts } from '../../../../lib/admin/publishDue.js';
 export const dynamic = 'force-dynamic';
 
 export const GET = admin(async (req, { store }) => {
+  const publishing = await publishDuePosts().catch(() => ({ due: [] })); // scheduled posts that are due go live now
   const [posts, changes, deployment] = await Promise.all([
     listPosts(store),
     store.recentChanges(10).catch(() => []),
@@ -46,5 +48,5 @@ export const GET = admin(async (req, { store }) => {
       };
     } catch (e) { leads = { error: e.message }; }
   }
-  return json({ summary, upcoming, drafts, attention, changes, deployment, leads, integrations: integrations() });
+  return json({ publishing, summary, upcoming, drafts, attention, changes, deployment, leads, integrations: integrations() });
 });

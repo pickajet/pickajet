@@ -220,7 +220,7 @@ export default function PostEditor({ slug: initialSlug }) {
                 {data.status === 'scheduled' ? (
                   <label className="pa-field"><span>Publish on</span>
                     <input className="pa-input" type="datetime-local" value={localInput(data.publishAt)} min={localInput(new Date().toISOString())} onChange={(e) => set('publishAt', e.target.value ? new Date(e.target.value).toISOString() : '')} />
-                    <span className="pa-hint">Your local time. Goes live within 15 minutes of this time.</span>
+                    <span className="pa-hint">Your local time. Goes live at the next daily check after this time (early morning), or sooner if someone opens the dashboard after it.</span>
                   </label>
                 ) : (
                   <label className="pa-field"><span>Date shown</span><input className="pa-input" type="date" value={data.date || ''} onChange={(e) => set('date', e.target.value)} /></label>

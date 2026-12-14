@@ -49,7 +49,7 @@ Andrea and Jake manage the site at `pickajet.com/admin`. It is a custom dashboar
 - **Saving:** every save is one commit to `main` through the GitHub API (`lib/admin/github.js`). Vercel then republishes the site, usually within a minute or two.
 - **Pages:** overview, articles and case studies (rich editor, photos, scheduling, search and brief checks in `lib/seo.js`), leads inbox, legal pages, settings.
 - **Leads:** the contact form and every charter estimator post to `/api/leads`. Leads are stored in Upstash Redis (`lib/admin/leads.js`) and emailed through Resend (`lib/admin/email.js`). Spam protection: a hidden `website` field, a minimum fill time and a rate limit per IP address.
-- **Scheduled posts:** a Vercel cron (`vercel.json`) calls `/api/cron/publish` every 15 minutes and triggers the deploy hook when a scheduled post is due.
+- **Scheduled posts:** `lib/admin/publishDue.js` triggers the deploy hook when a scheduled post is due. It runs from a daily Vercel cron (`vercel.json`, 06:00 UTC) and whenever the dashboard overview is opened. The Vercel Hobby plan only allows daily crons (a more frequent one makes every deployment fail); on Pro the schedule can be `*/15 * * * *`.
 - Code: pages in `app/admin/`, components in `components/admin/`, API routes in `app/api/admin/`, server code in `lib/admin/`.
 - **Local mode:** `ADMIN_LOCAL_MODE=1 npm run dev` opens the dashboard without sign-in and saves to the files on this computer, with leads in `.admin-local/` (not committed). It is ignored on Vercel. Use it to test dashboard changes.
 

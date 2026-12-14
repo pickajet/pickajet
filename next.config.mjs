@@ -8,7 +8,7 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // the scheduled-publishing check reads the posts and the build time at run time
-  outputFileTracingIncludes: { '/api/cron/publish': ['./content/posts/**', './generated/build.json'] },
+  outputFileTracingIncludes: { '/api/cron/publish': ['./content/posts/**', './generated/build.json'], '/api/admin/overview': ['./content/posts/**', './generated/build.json'] },
   async headers() {
     const security = [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
