@@ -33,6 +33,7 @@ const organisation = {
     addressCountry: 'MT',
   },
   areaServed: 'Worldwide',
+  sameAs: ['https://www.instagram.com/pickajet', 'https://www.linkedin.com/company/pickajet'],
 };
 
 export default function RootLayout({ children }) {
