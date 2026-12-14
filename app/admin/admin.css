@@ -268,10 +268,9 @@
 /* Sign in */
 .pa-login { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--bg); }
 .pa-login-art { background: linear-gradient(180deg, #021932 0%, #011326 100%); color: #fff; padding: 48px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
-.pa-login-art::after { content: ''; position: absolute; left: 48px; right: 48px; bottom: 120px; height: 1px; background: var(--gold); opacity: 0.6; }
 .pa-login-art b { font-size: 28px; font-weight: 400; }
 .pa-login-art h2 { color: #fff; font-size: 40px; line-height: 1.1; max-width: 440px; }
-.pa-login-art p { color: rgba(255,255,255,0.7); font-size: 15px; max-width: 380px; margin: 14px 0 0; }
+.pa-login-art p { color: rgba(255,255,255,0.7); font-size: 15px; max-width: 440px; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid rgba(212,182,104,0.6); }
 .pa-login-form { display: flex; align-items: center; justify-content: center; padding: 40px; }
 .pa-login-box { width: min(380px, 100%); }
 .pa-login-box h1 { font-size: 30px; }
@@ -309,5 +308,5 @@
   .pa-kv { grid-template-columns: 110px minmax(0, 1fr); }
   .pa-quick { grid-template-columns: minmax(0, 1fr); }
   .pa-login { grid-template-columns: minmax(0, 1fr); }
-  .pa-login-art { min-height: 220px; padding: 28px; } .pa-login-art h2 { font-size: 28px; } .pa-login-art::after { display: none; }
+  .pa-login-art { min-height: 220px; padding: 28px; } .pa-login-art h2 { font-size: 28px; }
 }
