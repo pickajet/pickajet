@@ -92,7 +92,7 @@ export function LeadDetail({ id }) {
   const l = data.lead; const d = l.details || {};
   const first = (l.name || '').split(' ')[0];
   const about = l.source === 'estimate' ? `your charter estimate${d.route ? ` for ${d.route}` : ''}` : (l.subject ? `your enquiry about ${l.subject.toLowerCase()}` : 'your enquiry');
-  const mail = `mailto:${l.email}?subject=${encodeURIComponent(`Pickajet: ${l.source === 'estimate' ? `your flight ${d.route || ''}` : (l.subject || 'your enquiry')}`.trim())}&body=${encodeURIComponent(`Dear ${first},\n\nThank you for ${about}.\n\n\n\nKind regards,\n\nPickajet\nadvisory@pickajet.com · +356 7900 1629`)}`;
+  const mail = `mailto:${l.email}?subject=${encodeURIComponent(`Pickajet: ${l.source === 'estimate' ? `your flight ${d.route || ''}` : (l.subject || 'your enquiry')}`.trim())}&body=${encodeURIComponent(`Dear ${first},\n\nThank you for ${about}.\n\n\n\nKind regards,\n\nPickajet\n${l.source === 'estimate' || l.subject === 'Charter request' ? 'sales' : 'advisory'}@pickajet.com · +356 7900 1629`)}`;
   const digits = String(l.phone || '').replace(/[^\d+]/g, '').replace(/^00/, '+').replace(/^\+/, '');
   const wa = digits.length >= 8 ? `https://wa.me/${digits}?text=${encodeURIComponent(`Hello ${first}, this is Pickajet, following up on ${about}.`)}` : '';
   const rows = [

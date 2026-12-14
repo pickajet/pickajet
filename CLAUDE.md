@@ -61,7 +61,7 @@ Environment variables (set in Vercel, never in the code):
 | `KEYSTATIC_SECRET` | Encrypts the sign-in cookie (also accepted as `ADMIN_SECRET`) |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Leads storage, added automatically when Upstash Redis is connected |
 | `RESEND_API_KEY` | Sends lead notifications and estimate copies |
-| `EMAIL_FROM`, `LEAD_NOTIFY_TO` | Optional. Default: `Pickajet <advisory@pickajet.com>` and `advisory@pickajet.com` |
+| `SALES_NOTIFY_TO`, `LEAD_NOTIFY_TO` | Optional. Where lead alerts go. Charter requests and estimates: `sales@pickajet.com`; advisory enquiries: `advisory@pickajet.com`. Estimate copies to clients come from sales@ |
 | `VERCEL_DEPLOY_HOOK_URL`, `CRON_SECRET` | Scheduled publishing |
 
 The GitHub App's callback address stays `https://<site>/api/keystatic/github/oauth/callback`; the dashboard reuses it.
