@@ -1,6 +1,6 @@
 'use client';
 // Components that fill the <pj-slot>s left in the converted designs (see SLOTS in scripts/convert.mjs).
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Markdoc from '@markdoc/markdoc';
 
 const NAVY = '#021932';
@@ -66,6 +66,17 @@ function Insights({ posts = [], categories = [] }) {
   }, [posts, categories]);
   const active = filters.find((f) => f.id === filter) || filters[0];
   const shown = posts.filter((p) => p !== featured || filter !== 'all').filter(active.fn);
+  // "#case-studies" (the hero's Case studies box, and old links) opens the list filtered to case studies.
+  useEffect(() => {
+    const go = () => {
+      if (window.location.hash !== '#case-studies') return;
+      setFilter('case');
+      requestAnimationFrame(() => document.getElementById('all')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    };
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  }, []);
   return (
     <>
       {featured ? (
