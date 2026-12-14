@@ -15,6 +15,7 @@ This is the Pickajet.com website. It's a Next.js site deployed on Vercel. Andrea
 - Images and fonts live in `public/assets/`. `design/assets.json` maps design references to those files.
 - `scripts/images.mjs` runs before each build and makes 800px and 1600px WebP copies of every photo (not committed). Pages get `srcset`, and every photo except the first on a page lazy-loads.
 - Phones (900px wide and below) use `components/MobileMenu.js`: a slim sticky header with a menu button and a full-screen menu. Its links are listed in that file. Phone layout rules are in `app/globals.css`.
+- Desktop: when an "On this page" bar (`nav.pj-nav`) locks to the top, `components/BarLogo.js` drops the Pickajet wordmark into it (styles at the end of `app/globals.css`).
 - React writes inline styles without spaces (`font-size:40px`). CSS attribute selectors in `globals.css` must use that no-space form.
 
 Routes:
