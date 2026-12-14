@@ -1,6 +1,7 @@
 import './globals.css';
 import { SITE_URL, SITE_NAME, DEFAULT_IMAGE } from '../lib/pageMeta';
 import MobileMenu from '../components/MobileMenu';
+import BarLogo from '../components/BarLogo';
 import { Analytics } from '@vercel/analytics/next';
 
 export const metadata = {
@@ -45,7 +46,7 @@ export default function RootLayout({ children }) {
         <link rel="preload" href="/assets/5c9c03c7a9fcb0695e79e326607beeab.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
       </head>
-      <body>{children}<MobileMenu /><Analytics /></body>
+      <body>{children}<MobileMenu /><BarLogo /><Analytics /></body>
     </html>
   );
 }

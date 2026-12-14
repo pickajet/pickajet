@@ -198,3 +198,38 @@ html, body { overflow-x: clip; }
 @supports (animation-timeline: scroll()) {
   a[aria-label="WhatsApp Pickajet charter desk"] { animation: pj-wa-in linear both; animation-timeline: scroll(root); animation-range: 0 480px; }
 }
+
+/* ---------- Wordmark that drops into the sticky "On this page" bar (components/BarLogo.js) ---------- */
+/* Desktop only: on phones the top menu stays fixed, so the bar never needs it. */
+.pj-barlogo, .pj-barrule, .pj-barmark { display: none; }
+@media (min-width: 901px) {
+  .pj-barmark { display: block; height: 0; }
+  nav.pj-nav { overflow: hidden; }
+  nav.pj-nav > div { transition: padding-left .6s cubic-bezier(.2,.8,.2,1); }
+  .pj-barlogo {
+    display: block; position: absolute; z-index: 1; top: 50%;
+    left: max(40px, calc((100% - 1240px) / 2 + 40px));
+    color: #FFFFFF; text-decoration: none; font-size: 24px; font-weight: 400; letter-spacing: 0.02em; line-height: 1; white-space: nowrap;
+    opacity: 0; transform: translateY(calc(-50% - 44px)); pointer-events: none;
+    transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .35s ease;
+  }
+  .pj-barrule {
+    display: block; position: absolute; z-index: 1; top: 50%; width: 1px; height: 18px; background: #D4B668;
+    left: calc(max(40px, calc((100% - 1240px) / 2 + 40px)) + var(--pj-barlogo-w, 92px) + 24px);
+    opacity: 0; transform: translateY(-50%) scaleY(0); transform-origin: top;
+    transition: transform .45s .18s cubic-bezier(.2,.8,.2,1), opacity .3s .18s ease;
+  }
+  .pj-bar-stuck .pj-barlogo { opacity: 1; transform: translateY(-50%); pointer-events: auto; }
+  .pj-bar-stuck .pj-barrule { opacity: 0.8; transform: translateY(-50%) scaleY(1); }
+  .pj-bar-stuck nav.pj-nav > div { padding-left: calc(40px + var(--pj-barlogo-w, 92px) + 49px) !important; }
+  /* while locked the bar stays on one line; on smaller screens the "On this page" label makes room */
+  .pj-bar-stuck nav.pj-nav > div { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
+  .pj-bar-stuck nav.pj-nav > div::-webkit-scrollbar { display: none; }
+  .pj-bar-stuck nav.pj-nav > div > a { flex-shrink: 0; }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .pj-bar-stuck nav.pj-nav > div > span:first-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj-barlogo, .pj-barrule, nav.pj-nav > div { transition: none !important; }
+}
