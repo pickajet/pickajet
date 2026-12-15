@@ -58,13 +58,14 @@ input,select,textarea,button{font:inherit;color:#021932}
 .ct-sug .c{font-size:14px;letter-spacing:.06em;color:#5E6A78;padding-top:2px}
 .ct-sug .n{display:block;font-size:16px;line-height:1.3}
 .ct-sug .p{display:block;font-size:13px;color:#5E6A78;margin-top:2px}
-.ct-date{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;height:54px;padding:0 14px 0 16px;background:#F7F8F9;border:1px solid #AEB6BD;font-size:16px;color:#021932}
+.ct-dates{grid-column:span 4}.ct-dates-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ct-date-w{position:relative}
+.pj-day[aria-disabled="false"]:hover{box-shadow:inset 0 0 0 1px #021932!important}.pj-nav-btn:hover{border-color:#021932!important}
+.ct-date{width:100%;font:inherit;text-align:left;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;height:54px;padding:0 14px 0 16px;background:#F7F8F9;border:1px solid #AEB6BD;font-size:16px;color:#021932}
 .ct-date svg{flex:none;color:#5E6A78}
 .ct-date-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ct-date[data-empty="true"] .ct-date-l{color:#8A94A0}
-.ct-date:focus-within{border-color:#021932;box-shadow:0 0 0 1px #021932;background:#FFFFFF}
+.ct-date:hover{border-color:#8A939C}.ct-date:focus-visible,.ct-date[data-open="true"]{outline:none;border-color:#021932;box-shadow:0 0 0 1px #021932;background:#FFFFFF}
 .ct-date[data-invalid="true"]{border-color:#A3412F;box-shadow:0 0 0 1px #A3412F}
-.ct-field .ct-date input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;box-shadow:none}
 .ct-date-x{position:absolute;right:42px;top:50%;transform:translateY(-50%);z-index:2;width:32px;height:32px;border:0;background:transparent;font:inherit;font-size:20px;line-height:1;color:#5E6A78;cursor:pointer}
 .ct-date-x:hover{color:#021932}
 .ct-err{margin:8px 0 0;font-size:14px;color:#A3412F}
@@ -115,7 +116,7 @@ input,select,textarea,button{font:inherit;color:#021932}
 .ct-opt{padding:14px;min-height:0}
 .ct-opt-t{font-size:16px}.ct-opt-s{font-size:12px}
 .ct-form{margin-top:24px;gap:18px 12px}
-.ct-half{grid-column:1/-1}.ct-third{grid-column:span 3}.ct-third.ct-pax-f{grid-column:1/-1}
+.ct-half{grid-column:1/-1}.ct-third{grid-column:span 3}.ct-third.ct-pax-f{grid-column:1/-1}.ct-dates{grid-column:1/-1}.ct-dates-row{gap:12px}
 .ct-chip{font-size:14px;padding:10px 14px}
 .ct-btn{width:100%}
 .ct-note{flex-basis:100%}
@@ -176,8 +177,47 @@ input,select,textarea,button{font:inherit;color:#021932}
 <form class="ct-form" onSubmit="{{submit}}" novalidate>
 <div class="ct-field ct-half"><label class="ct-label" for="ct-from">From</label><input id="ct-from" type="text" autocomplete="off" role="combobox" aria-expanded="{{fromExp}}" aria-controls="ct-from-list" placeholder="City, airport or code" value="{{from}}" onInput="{{on_from}}" onFocus="{{focus_from}}" onBlur="{{blur_from}}" aria-invalid="{{inv_from}}"><sc-if value="{{fromOpen}}" hint-placeholder-val="{{ false }}"><ul id="ct-from-list" class="ct-sug" role="listbox" aria-label="Suggested departure airports"><sc-for list="{{fromSugs}}" as="o" hint-placeholder-count="4"><li><button type="button" role="option" onMouseDown="{{o.pick}}"><span class="c">{{o.code}}</span><span><span class="n">{{o.name}}</span><span class="p">{{o.place}}</span></span></button></li></sc-for></ul></sc-if><sc-if value="{{err_from}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Where are you flying from?</p></sc-if></div>
 <div class="ct-field ct-half"><label class="ct-label" for="ct-to">To</label><input id="ct-to" type="text" autocomplete="off" role="combobox" aria-expanded="{{toExp}}" aria-controls="ct-to-list" placeholder="City, airport or code" value="{{to}}" onInput="{{on_to}}" onFocus="{{focus_to}}" onBlur="{{blur_to}}" aria-invalid="{{inv_to}}"><sc-if value="{{toOpen}}" hint-placeholder-val="{{ false }}"><ul id="ct-to-list" class="ct-sug" role="listbox" aria-label="Suggested destination airports"><sc-for list="{{toSugs}}" as="o" hint-placeholder-count="4"><li><button type="button" role="option" onMouseDown="{{o.pick}}"><span class="c">{{o.code}}</span><span><span class="n">{{o.name}}</span><span class="p">{{o.place}}</span></span></button></li></sc-for></ul></sc-if><sc-if value="{{err_to}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Where are you flying to?</p></sc-if></div>
-<div class="ct-field ct-third"><label class="ct-label" for="ct-dep">Departure date</label><div class="ct-date" data-empty="{{depEmpty}}" data-invalid="{{inv_dep}}"><span class="ct-date-l">{{depLabel}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg><input id="ct-dep" type="date" min="{{today}}" value="{{dep}}" onInput="{{on_dep}}" onChange="{{on_dep}}" onClick="{{pickDate}}" aria-invalid="{{inv_dep}}"></div><sc-if value="{{err_dep}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please choose a date from today.</p></sc-if></div>
-<div class="ct-field ct-third"><label class="ct-label" for="ct-ret">Return date <small>(optional)</small></label><div class="ct-date" data-empty="{{retEmpty}}" data-invalid="{{inv_ret}}"><span class="ct-date-l">{{retLabel}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg><input id="ct-ret" type="date" min="{{retMin}}" value="{{ret}}" onInput="{{on_ret}}" onChange="{{on_ret}}" onClick="{{pickDate}}" aria-invalid="{{inv_ret}}"><sc-if value="{{hasRet}}" hint-placeholder-val="{{ false }}"><button type="button" class="ct-date-x" onClick="{{clearRet}}" aria-label="Clear return date">×</button></sc-if></div><sc-if value="{{err_ret}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Return must be after departure.</p></sc-if></div>
+<div class="ct-field ct-dates">
+<div class="ct-dates-row">
+<div><span class="ct-label" id="ct-dep-l">Departure date</span><button type="button" id="ct-dep" class="ct-date" aria-haspopup="dialog" aria-labelledby="ct-dep-l ct-dep" aria-expanded="{{depExp}}" data-empty="{{depEmpty}}" data-invalid="{{inv_dep}}" data-open="{{depExp}}" onClick="{{openDep}}"><span class="ct-date-l">{{depLabel}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg></button><sc-if value="{{err_dep}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please choose a departure date.</p></sc-if></div>
+<div><span class="ct-label" id="ct-ret-l">Return date <small>(optional)</small></span><div class="ct-date-w"><button type="button" id="ct-ret" class="ct-date" aria-haspopup="dialog" aria-labelledby="ct-ret-l ct-ret" aria-expanded="{{retExp}}" data-empty="{{retEmpty}}" data-invalid="{{inv_ret}}" data-open="{{retExp}}" onClick="{{openRet}}"><span class="ct-date-l">{{retLabel}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg></button><sc-if value="{{hasRet}}" hint-placeholder-val="{{ false }}"><button type="button" class="ct-date-x" onClick="{{clearRet}}" aria-label="Clear return date">×</button></sc-if></div><sc-if value="{{err_ret}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Return must be after departure.</p></sc-if></div>
+</div>
+<sc-if value="{{calOpen}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" onClick="{{calClose}}" style="position: fixed; inset: 0; z-index: 25"></div>
+<div role="dialog" aria-label="Choose travel dates" style="position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: 640px; max-width: calc(100vw - 48px); background: #FFFFFF; border: 1px solid #C9CFD4; box-shadow: 0 32px 64px -28px rgba(2,25,50,0.5); padding: 22px 24px 18px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6B7684">{{calHint}}</p>
+<div style="display: flex; gap: 6px">
+<button type="button" class="pj-nav-btn" aria-label="Previous month" onClick="{{calPrev}}" aria-disabled="{{prevDisabled}}" style="width: 34px; height: 34px; border: 1px solid #D9DDE0; background: #FFFFFF; color: {{prevColor}}; cursor: {{prevCursor}}; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" class="pj-nav-btn" aria-label="Next month" onClick="{{calNext}}" style="width: 34px; height: 34px; border: 1px solid #D9DDE0; background: #FFFFFF; color: #021932; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</div>
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 28px">
+<div style="flex: 1 1 260px">
+<p style="margin: 0 0 12px; font-size: 16px; text-align: center">{{m0Title}}</p>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 1fr); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7684; text-align: center; padding-bottom: 6px"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px">
+<sc-for list="{{m0Days}}" as="d" hint-placeholder-count="35"><button type="button" class="pj-day" aria-label="{{d.aria}}" aria-pressed="{{d.pressed}}" aria-disabled="{{d.dis}}" tabindex="{{d.tab}}" onClick="{{d.pick}}" style="height: 40px; border: 0; padding: 0; font: inherit; font-size: 14px; background: {{d.bg}}; color: {{d.fg}}; cursor: {{d.cur}}; visibility: {{d.vis}}; box-shadow: {{d.ring}}; text-decoration: {{d.strike}}">{{d.label}}</button></sc-for>
+</div>
+</div>
+<div style="flex: 1 1 260px">
+<p style="margin: 0 0 12px; font-size: 16px; text-align: center">{{m1Title}}</p>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 1fr); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7684; text-align: center; padding-bottom: 6px"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px">
+<sc-for list="{{m1Days}}" as="d" hint-placeholder-count="35"><button type="button" class="pj-day" aria-label="{{d.aria}}" aria-pressed="{{d.pressed}}" aria-disabled="{{d.dis}}" tabindex="{{d.tab}}" onClick="{{d.pick}}" style="height: 40px; border: 0; padding: 0; font: inherit; font-size: 14px; background: {{d.bg}}; color: {{d.fg}}; cursor: {{d.cur}}; visibility: {{d.vis}}; box-shadow: {{d.ring}}; text-decoration: {{d.strike}}">{{d.label}}</button></sc-for>
+</div>
+</div>
+</div>
+<div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #E3E6E9; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<p style="margin: 0; font-size: 14px; color: #3E4C5C">{{calSummary}}</p>
+<div style="display: flex; gap: 8px">
+<button type="button" onClick="{{calClear}}" style="padding: 10px 14px; border: 0; background: transparent; font: inherit; font-size: 14px; color: #021932; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Clear</button>
+<button type="button" onClick="{{calClose}}" style="padding: 10px 20px; border: 1px solid #021932; background: #021932; font: inherit; font-size: 14px; color: #FFFFFF; cursor: pointer">Done</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
 <div class="ct-field ct-third ct-pax-f"><span class="ct-label" id="ct-pax-l">Passengers</span><div class="ct-pax" role="group" aria-labelledby="ct-pax-l"><button type="button" aria-label="Fewer passengers" onClick="{{paxDown}}">−</button><output aria-live="polite">{{pax}}</output><button type="button" aria-label="More passengers" onClick="{{paxUp}}">+</button></div></div>
 <div class="ct-field ct-half"><label class="ct-label" for="ct-name">Full name</label><input id="ct-name" type="text" autocomplete="name" value="{{name}}" onInput="{{on_name}}" aria-invalid="{{inv_name}}"><sc-if value="{{err_name}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add your full name.</p></sc-if></div>
 <div class="ct-field ct-half"><label class="ct-label" for="ct-email">Email</label><input id="ct-email" type="email" autocomplete="email" inputmode="email" value="{{email}}" onInput="{{on_email}}" aria-invalid="{{inv_email}}"><sc-if value="{{err_email}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add a valid email address.</p></sc-if></div>
@@ -276,6 +316,60 @@ _search(q) {
   scored.sort((x, y) => y[0] - x[0]);
   return scored.slice(0, 6).map((x) => x[1]);
 }
+// The same calendar as the charter estimator. Departure closes it; the return date is optional.
+_cal() {
+  const s = this.state;
+  const pad = (n) => String(n).padStart(2, '0');
+  const isoOf = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const today = isoOf(new Date());
+  const fmt = (v, opts) => new Date(v + 'T00:00:00').toLocaleDateString('en-GB', opts);
+  const long = { weekday: 'short', day: 'numeric', month: 'short' };
+  const short = { day: 'numeric', month: 'short', year: 'numeric' };
+  const pickRet = s.calPick === 'ret';
+  const base = s.calMonth || ((pickRet && s.ret ? s.ret : s.dep) || today).slice(0, 7);
+  const addM = (ym, k) => { const d = new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1 + k, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); };
+  const clearErr = (...ks) => { const err = Object.assign({}, this.state.err); ks.forEach((k) => delete err[k]); return err; };
+  const pick = (v) => {
+    const st = this.state;
+    if (st.calPick !== 'ret') { this.setState({ dep: v, ret: st.ret && st.ret < v ? '' : st.ret, err: clearErr('dep', 'ret'), calOpen: false, calMonth: '' }); return; }
+    if (!st.dep || v < st.dep) { this.setState({ dep: v, ret: '', err: clearErr('dep', 'ret') }); return; } // no departure yet (or earlier than it): this becomes the departure
+    this.setState({ ret: v, err: clearErr('ret'), calOpen: false, calMonth: '' });
+  };
+  const month = (ym) => {
+    const y = +ym.slice(0, 4), m = +ym.slice(5, 7);
+    const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, n = new Date(y, m, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push({ label: '', aria: '', pressed: 'false', dis: 'true', tab: '-1', pick: () => {}, bg: 'transparent', fg: 'transparent', cur: 'default', vis: 'hidden', ring: 'none', strike: 'none' });
+    for (let d = 1; d <= n; d++) {
+      const v = ym + '-' + pad(d), past = v < today;
+      const end = v === s.dep || v === s.ret;
+      const mid = s.dep && s.ret && v > s.dep && v < s.ret;
+      cells.push({ label: String(d), aria: fmt(v, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (past ? ', unavailable' : ''),
+        pressed: end ? 'true' : 'false', dis: past ? 'true' : 'false', tab: past ? '-1' : '0', pick: past ? () => {} : () => pick(v),
+        bg: end ? '#021932' : mid ? '#E8EBEE' : 'transparent', fg: end ? '#FFFFFF' : past ? '#B9C0C6' : '#021932',
+        cur: past ? 'default' : 'pointer', vis: 'visible', ring: v === today && !end ? 'inset 0 -2px 0 #D4B668' : 'none', strike: 'none' });
+    }
+    return cells;
+  };
+  const title = (ym) => new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  const atStart = base <= today.slice(0, 7);
+  const nights = s.dep && s.ret ? Math.round((new Date(s.ret) - new Date(s.dep)) / 86400000) : 0;
+  const open = !!s.calOpen;
+  return {
+    depLabel: s.dep ? fmt(s.dep, short) : 'Add date', retLabel: s.ret ? fmt(s.ret, short) : 'Add date', depEmpty: s.dep ? 'false' : 'true', retEmpty: s.ret ? 'false' : 'true', hasRet: !!s.ret,
+    depExp: open && !pickRet ? 'true' : 'false', retExp: open && pickRet ? 'true' : 'false',
+    openDep: () => this.setState({ calOpen: !(this.state.calOpen && this.state.calPick !== 'ret'), calPick: 'dep', calMonth: '', open: '' }),
+    openRet: () => this.setState({ calOpen: !(this.state.calOpen && this.state.calPick === 'ret'), calPick: 'ret', calMonth: '', open: '' }),
+    clearRet: () => this.setState({ ret: '', err: clearErr('ret') }),
+    calOpen: open, calClose: () => this.setState({ calOpen: false, calMonth: '' }),
+    calClear: () => this.setState(this.state.calPick === 'ret' ? { ret: '' } : { dep: '', ret: '' }),
+    calPrev: () => { if (!atStart) this.setState({ calMonth: addM(base, -1) }); }, calNext: () => this.setState({ calMonth: addM(base, 1) }),
+    prevDisabled: atStart ? 'true' : 'false', prevColor: atStart ? '#C9CFD4' : '#021932', prevCursor: atStart ? 'default' : 'pointer',
+    calHint: pickRet ? (s.dep ? 'Choose your return date' : 'Choose your departure date first') : 'Choose your departure date',
+    calSummary: s.dep ? (s.ret ? fmt(s.dep, long) + ' → ' + fmt(s.ret, long) + ' · ' + nights + (nights === 1 ? ' night' : ' nights') : 'Departing ' + fmt(s.dep, Object.assign({ year: 'numeric' }, long))) : 'No dates selected',
+    m0Title: title(base), m1Title: title(addM(base, 1)), m0Days: month(base), m1Days: month(addM(base, 1))
+  };
+}
 _topics() { return [
   { id: 'acquisition', label: 'Acquisition', subject: 'Acquisition' },
   { id: 'oversight', label: 'Owner oversight', subject: 'Owner oversight' },
@@ -322,10 +416,7 @@ const short = (n) => String(n).replace(/\s+International Airport$/i, '').replace
   out['focus_' + k] = () => { this._loadAirports(); this.setState({ open: k }); };
   out['blur_' + k] = () => setTimeout(() => { if (this.state.open === k) this.setState({ open: '' }); }, 150);
 });
-const dl = (v) => { try { return v ? new Date(v + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; } catch (e) { return v; } };
-Object.assign(out, { depLabel: dl(st.dep) || 'Add date', retLabel: dl(st.ret) || 'Add date', depEmpty: st.dep ? 'false' : 'true', retEmpty: st.ret ? 'false' : 'true', hasRet: !!st.ret,
-  clearRet: () => { const err = Object.assign({}, this.state.err); delete err.ret; this.setState({ ret: '', err }); },
-  pickDate: (e) => { try { e.currentTarget.showPicker && e.currentTarget.showPicker(); } catch (x) {} } });
+Object.assign(out, this._cal());
 ['name', 'email', 'phone', 'msg', 'from', 'to', 'dep', 'ret'].forEach((k) => { out[k] = st[k]; out['on_' + k] = setv(k); out['err_' + k] = !!E[k]; out['inv_' + k] = E[k] ? 'true' : 'false'; });
 return out;
 }

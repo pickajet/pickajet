@@ -43,6 +43,60 @@ _search(q) {
   scored.sort((x, y) => y[0] - x[0]);
   return scored.slice(0, 6).map((x) => x[1]);
 }
+// The same calendar as the charter estimator. Departure closes it; the return date is optional.
+_cal() {
+  const s = this.state;
+  const pad = (n) => String(n).padStart(2, '0');
+  const isoOf = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const today = isoOf(new Date());
+  const fmt = (v, opts) => new Date(v + 'T00:00:00').toLocaleDateString('en-GB', opts);
+  const long = { weekday: 'short', day: 'numeric', month: 'short' };
+  const short = { day: 'numeric', month: 'short', year: 'numeric' };
+  const pickRet = s.calPick === 'ret';
+  const base = s.calMonth || ((pickRet && s.ret ? s.ret : s.dep) || today).slice(0, 7);
+  const addM = (ym, k) => { const d = new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1 + k, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); };
+  const clearErr = (...ks) => { const err = Object.assign({}, this.state.err); ks.forEach((k) => delete err[k]); return err; };
+  const pick = (v) => {
+    const st = this.state;
+    if (st.calPick !== 'ret') { this.setState({ dep: v, ret: st.ret && st.ret < v ? '' : st.ret, err: clearErr('dep', 'ret'), calOpen: false, calMonth: '' }); return; }
+    if (!st.dep || v < st.dep) { this.setState({ dep: v, ret: '', err: clearErr('dep', 'ret') }); return; } // no departure yet (or earlier than it): this becomes the departure
+    this.setState({ ret: v, err: clearErr('ret'), calOpen: false, calMonth: '' });
+  };
+  const month = (ym) => {
+    const y = +ym.slice(0, 4), m = +ym.slice(5, 7);
+    const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, n = new Date(y, m, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push({ label: '', aria: '', pressed: 'false', dis: 'true', tab: '-1', pick: () => {}, bg: 'transparent', fg: 'transparent', cur: 'default', vis: 'hidden', ring: 'none', strike: 'none' });
+    for (let d = 1; d <= n; d++) {
+      const v = ym + '-' + pad(d), past = v < today;
+      const end = v === s.dep || v === s.ret;
+      const mid = s.dep && s.ret && v > s.dep && v < s.ret;
+      cells.push({ label: String(d), aria: fmt(v, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (past ? ', unavailable' : ''),
+        pressed: end ? 'true' : 'false', dis: past ? 'true' : 'false', tab: past ? '-1' : '0', pick: past ? () => {} : () => pick(v),
+        bg: end ? '#021932' : mid ? '#E8EBEE' : 'transparent', fg: end ? '#FFFFFF' : past ? '#B9C0C6' : '#021932',
+        cur: past ? 'default' : 'pointer', vis: 'visible', ring: v === today && !end ? 'inset 0 -2px 0 #D4B668' : 'none', strike: 'none' });
+    }
+    return cells;
+  };
+  const title = (ym) => new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  const atStart = base <= today.slice(0, 7);
+  const nights = s.dep && s.ret ? Math.round((new Date(s.ret) - new Date(s.dep)) / 86400000) : 0;
+  const open = !!s.calOpen;
+  return {
+    depLabel: s.dep ? fmt(s.dep, short) : 'Add date', retLabel: s.ret ? fmt(s.ret, short) : 'Add date', depEmpty: s.dep ? 'false' : 'true', retEmpty: s.ret ? 'false' : 'true', hasRet: !!s.ret,
+    depExp: open && !pickRet ? 'true' : 'false', retExp: open && pickRet ? 'true' : 'false',
+    openDep: () => this.setState({ calOpen: !(this.state.calOpen && this.state.calPick !== 'ret'), calPick: 'dep', calMonth: '', open: '' }),
+    openRet: () => this.setState({ calOpen: !(this.state.calOpen && this.state.calPick === 'ret'), calPick: 'ret', calMonth: '', open: '' }),
+    clearRet: () => this.setState({ ret: '', err: clearErr('ret') }),
+    calOpen: open, calClose: () => this.setState({ calOpen: false, calMonth: '' }),
+    calClear: () => this.setState(this.state.calPick === 'ret' ? { ret: '' } : { dep: '', ret: '' }),
+    calPrev: () => { if (!atStart) this.setState({ calMonth: addM(base, -1) }); }, calNext: () => this.setState({ calMonth: addM(base, 1) }),
+    prevDisabled: atStart ? 'true' : 'false', prevColor: atStart ? '#C9CFD4' : '#021932', prevCursor: atStart ? 'default' : 'pointer',
+    calHint: pickRet ? (s.dep ? 'Choose your return date' : 'Choose your departure date first') : 'Choose your departure date',
+    calSummary: s.dep ? (s.ret ? fmt(s.dep, long) + ' → ' + fmt(s.ret, long) + ' · ' + nights + (nights === 1 ? ' night' : ' nights') : 'Departing ' + fmt(s.dep, Object.assign({ year: 'numeric' }, long))) : 'No dates selected',
+    m0Title: title(base), m1Title: title(addM(base, 1)), m0Days: month(base), m1Days: month(addM(base, 1))
+  };
+}
 _topics() { return [
   { id: 'acquisition', label: 'Acquisition', subject: 'Acquisition' },
   { id: 'oversight', label: 'Owner oversight', subject: 'Owner oversight' },
@@ -89,10 +143,7 @@ const short = (n) => String(n).replace(/\s+International Airport$/i, '').replace
   out['focus_' + k] = () => { this._loadAirports(); this.setState({ open: k }); };
   out['blur_' + k] = () => setTimeout(() => { if (this.state.open === k) this.setState({ open: '' }); }, 150);
 });
-const dl = (v) => { try { return v ? new Date(v + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; } catch (e) { return v; } };
-Object.assign(out, { depLabel: dl(st.dep) || 'Add date', retLabel: dl(st.ret) || 'Add date', depEmpty: st.dep ? 'false' : 'true', retEmpty: st.ret ? 'false' : 'true', hasRet: !!st.ret,
-  clearRet: () => { const err = Object.assign({}, this.state.err); delete err.ret; this.setState({ ret: '', err }); },
-  pickDate: (e) => { try { e.currentTarget.showPicker && e.currentTarget.showPicker(); } catch (x) {} } });
+Object.assign(out, this._cal());
 ['name', 'email', 'phone', 'msg', 'from', 'to', 'dep', 'ret'].forEach((k) => { out[k] = st[k]; out['on_' + k] = setv(k); out['err_' + k] = !!E[k]; out['inv_' + k] = E[k] ? 'true' : 'false'; });
 return out;
 }
