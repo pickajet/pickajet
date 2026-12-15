@@ -519,3 +519,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   button[style*="background:#021932"][style*="padding:17px 30px"]:not(#_), form button[type="submit"]:not(#_) { font-size: 16px !important; }
   label[style*="font-size:13px"]:not(#_), legend[style*="font-size:13px"]:not(#_), figcaption:not(#_), .pj-eyebrow:not(#_):not(#__) { font-size: 12px !important; }
 }
+/* Service cards (homepage): on touch screens a tap counts as hover and lightened the tint; keep it dark */
+@media (hover: none) { .pj-scard:hover .pj-tint { background: rgba(2,25,50,0.88) !important; } .pj-scard:hover img { transform: none; } }
+@media (max-width: 900px) {
+  .pj-scard .pj-tint:not(#_) { background: rgba(2,25,50,0.88) !important; }
+  .pj-scard span[style*="border:1px solid rgba(255,255,255,0.35)"] { border-color: rgba(255,255,255,0.55) !important; }
+}
