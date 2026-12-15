@@ -50,6 +50,7 @@ Andrea and Jake manage the site at `pickajet.com/admin`. It is a custom dashboar
 - **Sign-in:** GitHub, through the "Pickajet Editor" GitHub App. Anyone with write access to the repo can sign in. Sessions are an encrypted cookie (`lib/admin/session.js`).
 - **Saving:** every save is one commit to `main` through the GitHub API (`lib/admin/github.js`). Vercel then republishes the site, usually within a minute or two.
 - **Pages:** overview, articles and case studies (rich editor, photos, scheduling, search and brief checks in `lib/seo.js`), leads inbox, legal pages, settings.
+- **folk CRM:** each new lead is looked up in folk by email. If folk already has that person, nothing in folk is changed (folk merges duplicates on create, which can overwrite data). Otherwise the person is created in the charter or advisory group with the enquiry as a note. The result is written to the lead's history. folk being down never blocks a lead.
 - **Leads:** the contact form and every charter estimator post to `/api/leads`. Leads are stored in Upstash Redis (`lib/admin/leads.js`) and emailed through Resend (`lib/admin/email.js`). Spam protection: a hidden `website` field, a minimum fill time and a rate limit per IP address.
 - **Scheduled posts:** `lib/admin/publishDue.js` triggers the deploy hook when a scheduled post is due. It runs from a daily Vercel cron (`vercel.json`, 06:00 UTC) and whenever the dashboard overview is opened. The Vercel Hobby plan only allows daily crons (a more frequent one makes every deployment fail); on Pro the schedule can be `*/15 * * * *`.
 - Code: pages in `app/admin/`, components in `components/admin/`, API routes in `app/api/admin/`, server code in `lib/admin/`.
@@ -65,6 +66,7 @@ Environment variables (set in Vercel, never in the code):
 | `RESEND_API_KEY` | Sends lead notifications and estimate copies |
 | `SALES_NOTIFY_TO`, `LEAD_NOTIFY_TO` | Optional. Where lead alerts go. Charter requests and estimates: `sales@pickajet.com`; advisory enquiries: `advisory@pickajet.com`. Estimate copies to clients come from sales@ |
 | `VERCEL_DEPLOY_HOOK_URL`, `CRON_SECRET` | Scheduled publishing |
+| `FOLK_API_KEY` | Adds new website contacts to folk CRM (`lib/admin/folk.js`). Optional `FOLK_GROUP_CHARTER`, `FOLK_GROUP_ADVISORY` (default "Website: Charter", "Website: Advisory") |
 
 The GitHub App's callback address stays `https://<site>/api/keystatic/github/oauth/callback`; the dashboard reuses it.
 
@@ -101,4 +103,4 @@ The GitHub App's callback address stays `https://<site>/api/keystatic/github/oau
 
 ## Still to do
 
-- Connecting folk (CRM) and Linear is planned. Keys go in Vercel environment variables, never in the code.
+- Connecting Linear is planned. Keys go in Vercel environment variables, never in the code.

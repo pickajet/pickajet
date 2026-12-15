@@ -2,6 +2,7 @@
 import { NextResponse } from 'next/server';
 import { saveLead, newId, rateLimit, leadsConfigured } from '../../../lib/admin/leads.js';
 import { notifyTeam, sendEstimateCopy, sendEnquiryCopy } from '../../../lib/admin/email.js';
+import { sendToFolk } from '../../../lib/admin/folk.js';
 export const dynamic = 'force-dynamic';
 
 const s = (v, n = 300) => (v == null ? '' : String(v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n));
@@ -38,7 +39,14 @@ export async function POST(req) {
   let stored = false;
   if (leadsConfigured()) { try { await saveLead(lead); stored = true; } catch (e) { console.error('[leads] save failed', e); } }
   else console.warn('[leads] inbox not set up; lead not stored', lead.id);
-  const results = await Promise.allSettled([notifyTeam(lead), (source === 'estimate' || source === 'quote') ? sendEstimateCopy(lead) : source === 'contact' ? sendEnquiryCopy(lead) : Promise.resolve({ sent: false })]);
-  const copySent = results[1].status === 'fulfilled' && results[1].value.sent;
+  const results = await Promise.allSettled([sendToFolk(lead), notifyTeam(lead), (source === 'estimate' || source === 'quote') ? sendEstimateCopy(lead) : source === 'contact' ? sendEnquiryCopy(lead) : Promise.resolve({ sent: false })]);
+  const copySent = results[2].status === 'fulfilled' && results[2].value.sent;
+  // Record what happened in folk on the lead, so the dashboard shows it.
+  const fk = results[0].status === 'fulfilled' ? results[0].value : { status: 'error', message: String(results[0].reason || 'folk failed') };
+  if (stored && fk.status !== 'off') {
+    lead.folk = { status: fk.status, personId: fk.personId || '', message: fk.message };
+    lead.history.push({ at: new Date().toISOString(), by: 'folk', text: fk.message });
+    try { await saveLead(lead); } catch (e) { console.error('[leads] folk note save failed', e); }
+  }
   return NextResponse.json({ ok: true, stored, copySent });
 }
