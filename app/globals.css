@@ -621,4 +621,4 @@ main:focus { outline: none; }
 }
 
 /* Insights: posts beyond "Show more" are in the page but not shown */
-.pj-pc[hidden] { display: none !important; }
+.pj-pc[hidden]:not(#_):not(#_) { display: none !important; }
