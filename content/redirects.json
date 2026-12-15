@@ -51,7 +51,7 @@
   },
   {
     "source": "/post/pickajet-celebrates-three-years-of-trusted-private-jet-brokerage",
-    "destination": "/insights/pickajet-celebrates-three-years-of-trusted-private-jet-brokerage",
+    "destination": "/insights",
     "permanent": true
   },
   {
@@ -141,7 +141,7 @@
   },
   {
     "source": "/post/crypto-private-jet-payment-now-available-with-pickajet-x-swapin",
-    "destination": "/insights/crypto-private-jet-payment-now-available-with-pickajet-x-swapin",
+    "destination": "/insights",
     "permanent": true
   },
   {
@@ -166,7 +166,7 @@
   },
   {
     "source": "/post/private-jet-broker-vs-concierge",
-    "destination": "/insights/private-jet-broker-vs-concierge",
+    "destination": "/insights",
     "permanent": true
   },
   {
