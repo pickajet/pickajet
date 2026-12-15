@@ -658,3 +658,10 @@ main:focus { outline: none; }
 
 /* The lighter half of two-tone headlines: dark enough to read at phone sizes, where the type is smaller */
 @media (max-width: 760px) { span[style*="color:rgba(2,25,50,0.5)"]:not(#_) { color: rgba(2,25,50,0.6) !important; } }
+
+/* Estimator: the two optional time dropdowns stay side by side on phones */
+@media (max-width: 760px) {
+  .pj-times[style*="repeat(2"]:not(#_):not(#__) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .pj-timesel label span { display: none; }
+  .pj-timesel:not(#_) { padding: 12px 12px 10px !important; }
+}

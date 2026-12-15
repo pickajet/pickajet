@@ -22,7 +22,7 @@ _submit(e) {
   const TOPIC = this._topics().find((x) => x.id === st.topic) || this._topics()[0];
   const body = adv
     ? { source: 'contact', name, email, phone, subject: TOPIC.subject, message: msg, details: {} }
-    : { source: 'quote', subject: 'Flight request', name, email, phone, message: msg, details: { route: from + ' → ' + to, trip: st.ret ? 'Return' : 'One way', date: st.dep, returnDate: st.ret || '', passengers: String(st.pax) } };
+    : { source: 'quote', subject: 'Flight request', name, email, phone, message: msg, details: { route: from + ' → ' + to, trip: st.ret ? 'Return' : 'One way', date: st.dep, returnDate: st.ret || '', time: st.depTime || '', returnTime: st.ret ? (st.retTime || '') : '', passengers: String(st.pax) } };
   Object.assign(body, { consent: true, website: st.website || '', startedAt: this._t0, page: window.location.pathname, utm: this._utm() });
   this.setState({ sending: true, sendError: '', err: {} });
   fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -104,7 +104,7 @@ _topics() { return [
   { id: 'aoc', label: 'AOC certification in Malta', subject: 'AOC certification in Malta' },
   { id: 'other', label: 'Other', subject: 'Other' } ]; }
 
-constructor(props) { super(props); this.state = { mode: 'advisory', topic: 'acquisition', name: '', email: '', phone: '', msg: '', from: '', to: '', dep: '', ret: '', pax: 2, website: '', consent: false, err: {}, sent: false, sending: false, sendError: '' }; }
+constructor(props) { super(props); this.state = { mode: 'advisory', topic: 'acquisition', name: '', email: '', phone: '', msg: '', from: '', to: '', dep: '', ret: '', pax: 2, depTime: '', retTime: '', website: '', consent: false, err: {}, sent: false, sending: false, sendError: '' }; }
 componentDidMount() {
   try { const h = (window.location.hash || '').replace('#', '').toLowerCase(); const q = new URLSearchParams(window.location.search); const k = h || (q.get('type') || q.get('topic') || '').toLowerCase();
     if (k === 'flight' || k === 'charter') this.setState({ mode: 'charter' });
@@ -145,6 +145,10 @@ const short = (n) => String(n).replace(/\s+International Airport$/i, '').replace
   out['blur_' + k] = () => setTimeout(() => { if (this.state.open === k) this.setState({ open: '' }); }, 150);
 });
 Object.assign(out, this._cal());
+const times = (first) => [{ v: '', l: first }].concat(Array.from({ length: 48 }, (_, i) => { const t = String(Math.floor(i / 2)).padStart(2, '0') + ':' + (i % 2 ? '30' : '00'); return { v: t, l: t }; }));
+out.depTime = st.depTime || ''; out.retTime = st.retTime || ''; out.depTimeOpts = times('Time (optional)'); out.retTimeOpts = times('Time (optional)');
+out.depTimeEmpty = st.depTime ? 'false' : 'true'; out.retTimeEmpty = st.retTime ? 'false' : 'true';
+out.onDepTime = (e) => this.setState({ depTime: e.target.value }); out.onRetTime = (e) => this.setState({ retTime: e.target.value });
 out.consentOn = st.consent ? 'true' : 'false'; out.err_consent = !!E.consent; out.inv_consent = E.consent ? 'true' : 'false';
 out.toggleConsent = () => { const err = Object.assign({}, this.state.err); delete err.consent; this.setState({ consent: !this.state.consent, err }); };
 ['name', 'email', 'phone', 'msg', 'from', 'to', 'dep', 'ret'].forEach((k) => { out[k] = st[k]; out['on_' + k] = setv(k); out['err_' + k] = !!E[k]; out['inv_' + k] = E[k] ? 'true' : 'false'; });

@@ -97,8 +97,8 @@ export function LeadDetail({ id }) {
   const wa = digits.length >= 8 ? `https://wa.me/${digits}?text=${encodeURIComponent(`Hello ${first}, this is Pickajet, following up on ${about}.`)}` : '';
   const rows = [
     ['Email', l.email ? <a href={`mailto:${l.email}`}>{l.email}</a> : ''], ['Phone', l.phone ? <a href={`tel:${l.phone}`}>{l.phone}</a> : ''],
-    ['About', l.subject], ['Route', d.route], ['Date', d.date], ['Return', d.returnDate], ['Passengers', d.passengers], ['Aircraft', d.aircraft], ['Flight time', d.flightTime],
-    ['Estimate', d.estimate], ['Budget', d.budget], ['Pets', d.pets], ['Client type', d.clientType], ['Page', l.page], ['Accepted policies', l.consent && l.consent.at ? new Date(l.consent.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''], ['Campaign', Object.entries(l.utm || {}).map(([k, v]) => `${k}: ${v}`).join(', ')],
+    ['About', l.subject], ['Route', d.route], ['Date', [d.date, d.time].filter(Boolean).join(', ')], ['Return', [d.returnDate, d.returnTime].filter(Boolean).join(', ')], ['Passengers', d.passengers], ['Aircraft', d.aircraft], ['Flight time', d.flightTime],
+    ['Estimate', d.estimate], ['Budget', d.budget], ['Pets', d.pets], ['Client type', d.clientType], ['Lead quality', l.quality ? `${l.quality.rank}: ${(l.quality.why || []).join(', ')}` : ''], ['Page', l.page], ['Accepted policies', l.consent && l.consent.at ? new Date(l.consent.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''], ['Campaign', Object.entries(l.utm || {}).map(([k, v]) => `${k}: ${v}`).join(', ')],
   ].filter(([, v]) => v);
   const timeline = [...(l.history || []).map((h) => ({ ...h, kind: 'event' })), ...(l.notes || []).map((n) => ({ ...n, kind: 'note' }))].sort((a, b) => b.at.localeCompare(a.at));
   return (

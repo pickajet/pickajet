@@ -3,6 +3,7 @@ import { NextResponse, after } from 'next/server';
 import { saveLead, getLead, newId, rateLimit, allowCopy, leadsConfigured } from '../../../lib/admin/leads.js';
 import { notifyTeam, sendEstimateCopy, sendEnquiryCopy } from '../../../lib/admin/email.js';
 import { sendToFolk } from '../../../lib/admin/folk.js';
+import { leadQuality } from '../../../lib/admin/quality.js';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60; // room for folk, which is updated after the visitor has their answer
 
@@ -38,6 +39,10 @@ export async function POST(req) {
     notes: [],
     history: [{ at: new Date().toISOString(), by: 'Website', text: source === 'quote' ? 'Flight request from the charter estimator' : `Received from the ${source === 'estimate' ? 'charter estimator' : 'contact form'}` }],
   };
+  const took = Number(b.startedAt) ? Math.round((Date.now() - Number(b.startedAt)) / 1000) : null;
+  if (took != null && took >= 0 && took < 86400) lead.fillSeconds = took;
+  // Charter leads are ranked by how likely they are to be real (see lib/admin/quality.js).
+  if (source === 'estimate' || source === 'quote') lead.quality = leadQuality(lead);
   if (!lead.name || !EMAIL.test(lead.email)) return NextResponse.json({ ok: false, error: 'Please add your name and a valid email.' }, { status: 400 });
 
   let stored = false;

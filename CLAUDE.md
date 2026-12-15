@@ -127,3 +127,10 @@ The GitHub App's callback address stays `https://<site>/api/keystatic/github/oau
 - These lists are `CONTACT_FIELDS` and `CHARTER_FLIGHT_FIELDS` in lib/admin/folk.js. A property already in folk is used as it is, whatever its spelling or type; a missing one is added; the site's older Route, Departure date and Estimate are renamed to Context, Date of Flight and Deal Value. Nothing is removed (the API cannot).
 - The charter list is the one called "Charter Flights" if there is one, else one with "flight" or "request" in its name.
 - The advisory list is unchanged (stages and Topic).
+
+## Charter in folk: titles, times, task, stage and quality (15 December 2026)
+- Card title: the ICAO code of each sector, then the departure date: `LSZH - VTSP - LSZH // 01.01.2027` (`charterTitle`, `icaoOf` in lib/admin/folk.js; lookup in lib/admin/icao.js, built from the estimator's airport list). A typed place with several main airports (London, Paris) stays as typed.
+- The forms have optional Departure time and Return time dropdowns (`details.time`, `details.returnTime`, HH:MM). Estimator edits: /home/claude/scripts/times.py.
+- Card properties now also include Date of Return Flight, Outbound Time, Inbound Time and Passengers. Context is written by the site from the form (route, trip, passengers, times, aircraft, pets, budget, note); no AI is used.
+- Each charter card gets a folk task "Reach out: <title>", due two hours after the request, in Malta time.
+- Contacts in Website: Charter carry Lead Stage (Interest for an estimate only, Request once they ask for a quote; never moved back) and Lead Quality (High, Medium, Low for estimate-only contacts; lib/admin/quality.js; the reasons are in the contact's note and on the lead in the dashboard).
