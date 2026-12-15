@@ -526,7 +526,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .pj-scard span[style*="border:1px solid rgba(255,255,255,0.35)"] { border-color: rgba(255,255,255,0.55) !important; }
 }
 /* Scroll-in fade: on phones a section is fully shown as soon as it enters, not a fifth of the way in */
-@media (max-width: 900px) { .reveal { animation-range: entry 0% entry 35% !important; } }
 
 @media (max-width: 900px) {
   /* date picker: one month at a time on phones (the arrows step through months) */
@@ -575,3 +574,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* "Get an exact quote" sends the flight request in place */
 section#estimate aside button.pj-quote:disabled { cursor: progress; opacity: 0.7; }
 section#estimate aside button.pj-quote:hover > span, section#estimate aside button.pj-quote:focus-visible > span { background: #FFFFFF !important; }
+/* Charter: "More destinations" link list stays two columns on phones */
+@media (max-width: 900px) { .pj-moredest ul:not(#_) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 20px !important; } .pj-moredest a:not(#_) { font-size: 16px !important; flex-direction: column; gap: 2px !important; } .pj-moredest a span:not(#_) { font-size: 12px !important; } }
+
+/* Skip link for keyboard users: hidden until focused */
+.pj-skip { font-family: "Gilroy", "Helvetica Neue", Arial, sans-serif; position: absolute; left: 12px; top: -60px; z-index: 1000; padding: 12px 18px; background: #FFFFFF; color: #021932; border: 2px solid #021932; font-size: 15px; text-decoration: none; }
+.pj-skip:focus { top: 12px; }
+main:focus { outline: none; }
+/* No scroll-in fade animations: content is always shown at full strength */
+.reveal, .reveal:not(#_) { animation: none !important; opacity: 1 !important; transform: none !important; }

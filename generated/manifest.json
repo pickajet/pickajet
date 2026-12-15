@@ -70,6 +70,30 @@
   "source": null
  },
  {
+  "file": "Dest-amsterdam.dc.html",
+  "route": "/charter/destinations/amsterdam",
+  "slug": "charter__destinations__amsterdam",
+  "title": "Private jet to Amsterdam — Pickajet",
+  "slots": [],
+  "source": null
+ },
+ {
+  "file": "Dest-brussels.dc.html",
+  "route": "/charter/destinations/brussels",
+  "slug": "charter__destinations__brussels",
+  "title": "Private jet to Brussels — Pickajet",
+  "slots": [],
+  "source": null
+ },
+ {
+  "file": "Dest-cannes.dc.html",
+  "route": "/charter/destinations/cannes",
+  "slug": "charter__destinations__cannes",
+  "title": "Private jet to Cannes — Pickajet",
+  "slots": [],
+  "source": null
+ },
+ {
   "file": "Dest-chambery.dc.html",
   "route": "/charter/destinations/chambery",
   "slug": "charter__destinations__chambery",
@@ -82,6 +106,22 @@
   "route": "/charter/destinations/courchevel",
   "slug": "charter__destinations__courchevel",
   "title": "Private jet to Courchevel — Pickajet",
+  "slots": [],
+  "source": null
+ },
+ {
+  "file": "Dest-dubai.dc.html",
+  "route": "/charter/destinations/dubai",
+  "slug": "charter__destinations__dubai",
+  "title": "Private jet to Dubai — Pickajet",
+  "slots": [],
+  "source": null
+ },
+ {
+  "file": "Dest-frankfurt.dc.html",
+  "route": "/charter/destinations/frankfurt",
+  "slug": "charter__destinations__frankfurt",
+  "title": "Private jet to Frankfurt — Pickajet",
   "slots": [],
   "source": null
  },
@@ -102,6 +142,14 @@
   "source": null
  },
  {
+  "file": "Dest-ibiza.dc.html",
+  "route": "/charter/destinations/ibiza",
+  "slug": "charter__destinations__ibiza",
+  "title": "Private jet to Ibiza — Pickajet",
+  "slots": [],
+  "source": null
+ },
+ {
   "file": "Dest-innsbruck.dc.html",
   "route": "/charter/destinations/innsbruck",
   "slug": "charter__destinations__innsbruck",
@@ -118,10 +166,50 @@
   "source": null
  },
  {
+  "file": "Dest-luxembourg.dc.html",
+  "route": "/charter/destinations/luxembourg",
+  "slug": "charter__destinations__luxembourg",
+  "title": "Private jet to Luxembourg — Pickajet",
+  "slots": [],
+  "source": null
+ },
+ {
+  "file": "Dest-malta.dc.html",
+  "route": "/charter/destinations/malta",
+  "slug": "charter__destinations__malta",
+  "title": "Private jet to Malta — Pickajet",
+  "slots": [],
+  "source": null
+ },
+ {
   "file": "Dest-milan.dc.html",
   "route": "/charter/destinations/milan",
   "slug": "charter__destinations__milan",
   "title": "Private jet to Milan — Pickajet",
+  "slots": [],
+  "source": null
+ },
+ {
+  "file": "Dest-munich.dc.html",
+  "route": "/charter/destinations/munich",
+  "slug": "charter__destinations__munich",
+  "title": "Private jet to Munich — Pickajet",
+  "slots": [],
+  "source": null
+ },
+ {
+  "file": "Dest-nice.dc.html",
+  "route": "/charter/destinations/nice",
+  "slug": "charter__destinations__nice",
+  "title": "Private jet to Nice — Pickajet",
+  "slots": [],
+  "source": null
+ },
+ {
+  "file": "Dest-palma-de-mallorca.dc.html",
+  "route": "/charter/destinations/palma-de-mallorca",
+  "slug": "charter__destinations__palma-de-mallorca",
+  "title": "Private jet to Palma de Mallorca — Pickajet",
   "slots": [],
   "source": null
  },
@@ -138,6 +226,14 @@
   "route": "/charter/destinations/prague",
   "slug": "charter__destinations__prague",
   "title": "Private jet to Prague — Pickajet",
+  "slots": [],
+  "source": null
+ },
+ {
+  "file": "Dest-riyadh.dc.html",
+  "route": "/charter/destinations/riyadh",
+  "slug": "charter__destinations__riyadh",
+  "title": "Private jet to Riyadh — Pickajet",
   "slots": [],
   "source": null
  },

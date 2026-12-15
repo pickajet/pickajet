@@ -1,222 +1,422 @@
 [
- {
-  "source": "/post/booking-private-jet-on-whatsapp",
-  "destination": "/insights/booking-private-jet-on-whatsapp",
-  "permanent": true
- },
- {
-  "source": "/post/private-jet-new-year-travel",
-  "destination": "/insights/private-jet-new-year-travel",
-  "permanent": true
- },
- {
-  "source": "/post/last-minute-private-jet-charter",
-  "destination": "/insights/last-minute-private-jet-charter",
-  "permanent": true
- },
- {
-  "source": "/post/how-to-save-money-on-private-jet-charters-in-2024",
-  "destination": "/insights/how-to-save-money-on-private-jet-charters-in-2024",
-  "permanent": true
- },
- {
-  "source": "/post/4-years-of-pickajet-how-experience-has-shaped-our-approach-to-private-aviation",
-  "destination": "/insights/4-years-of-pickajet-how-experience-has-shaped-our-approach-to-private-aviation",
-  "permanent": true
- },
- {
-  "source": "/post/why-family-offices-get-aircraft-acquisitions-wrong-and-how-pickajet-advisory-fixes-it",
-  "destination": "/insights/why-family-offices-get-aircraft-acquisitions-wrong-and-how-pickajet-advisory-fixes-it",
-  "permanent": true
- },
- {
-  "source": "/post/the-perfect-business-jet-for-european-weekend-getaways-with-pickajet",
-  "destination": "/insights/the-perfect-business-jet-for-european-weekend-getaways-with-pickajet",
-  "permanent": true
- },
- {
-  "source": "/post/fly-legal-day-why-compliance-still-dictates-the-rules-of-aviation",
-  "destination": "/insights/fly-legal-day-why-compliance-still-dictates-the-rules-of-aviation",
-  "permanent": true
- },
- {
-  "source": "/post/private-jet-pricing-in-winter-explained",
-  "destination": "/insights/private-jet-pricing-in-winter-explained",
-  "permanent": true
- },
- {
-  "source": "/post/private-jet-charter-for-christmas-and-new-year-2026-what-you-need-to-know",
-  "destination": "/insights/private-jet-charter-for-christmas-and-new-year-2026-what-you-need-to-know",
-  "permanent": true
- },
- {
-  "source": "/post/pickajet-celebrates-three-years-of-trusted-private-jet-brokerage",
-  "destination": "/insights/pickajet-celebrates-three-years-of-trusted-private-jet-brokerage",
-  "permanent": true
- },
- {
-  "source": "/post/message-from-the-founder",
-  "destination": "/insights/message-from-the-founder",
-  "permanent": true
- },
- {
-  "source": "/post/private-jet-to-st-moritz-ski-season-guide",
-  "destination": "/insights/private-jet-to-st-moritz-ski-season-guide",
-  "permanent": true
- },
- {
-  "source": "/post/falcon-10x-private-jet",
-  "destination": "/insights/falcon-10x-private-jet",
-  "permanent": true
- },
- {
-  "source": "/post/winter-season-in-st-moritz-white-turf-precision-and-private-jets",
-  "destination": "/insights/winter-season-in-st-moritz-white-turf-precision-and-private-jets",
-  "permanent": true
- },
- {
-  "source": "/post/understanding-empty-legs",
-  "destination": "/insights/understanding-empty-legs",
-  "permanent": true
- },
- {
-  "source": "/post/flying-with-pets-on-a-private-jet-at-christmas-what-you-need-to-know",
-  "destination": "/insights/flying-with-pets-on-a-private-jet-at-christmas-what-you-need-to-know",
-  "permanent": true
- },
- {
-  "source": "/post/what-affects-the-price-of-a-private-jet-charter",
-  "destination": "/insights/what-affects-the-price-of-a-private-jet-charter",
-  "permanent": true
- },
- {
-  "source": "/post/pickajet-christmas-message-2025",
-  "destination": "/insights/pickajet-christmas-message-2025",
-  "permanent": true
- },
- {
-  "source": "/post/private-jet-charter-prices-in-europe-summer-2026-guide",
-  "destination": "/insights/private-jet-charter-prices-in-europe-summer-2026-guide",
-  "permanent": true
- },
- {
-  "source": "/post/private-jet-charter-questions",
-  "destination": "/insights/private-jet-charter-questions",
-  "permanent": true
- },
- {
-  "source": "/post/honda-jet-interview-ebace24",
-  "destination": "/insights/honda-jet-interview-ebace24",
-  "permanent": true
- },
- {
-  "source": "/post/empty-leg-flights-explained-how-to-fly-private-for-less",
-  "destination": "/insights/empty-leg-flights-explained-how-to-fly-private-for-less",
-  "permanent": true
- },
- {
-  "source": "/post/st-moritz-the-ultimate-winter-wonderland-for-jet-setters",
-  "destination": "/insights/st-moritz-the-ultimate-winter-wonderland-for-jet-setters",
-  "permanent": true
- },
- {
-  "source": "/post/aircraft-ownership-costs-financial-sense",
-  "destination": "/insights/aircraft-ownership-costs-financial-sense",
-  "permanent": true
- },
- {
-  "source": "/post/private-jet-christmas-travel-guide",
-  "destination": "/insights/private-jet-christmas-travel-guide",
-  "permanent": true
- },
- {
-  "source": "/post/pickajet-your-private-jet-experience",
-  "destination": "/insights/pickajet-your-private-jet-experience",
-  "permanent": true
- },
- {
-  "source": "/post/best-european-ski-destinations-to-reach-by-private-jet-in-2026-27",
-  "destination": "/insights/best-european-ski-destinations-to-reach-by-private-jet-in-2026-27",
-  "permanent": true
- },
- {
-  "source": "/post/crypto-private-jet-payment-now-available-with-pickajet-x-swapin",
-  "destination": "/insights/crypto-private-jet-payment-now-available-with-pickajet-x-swapin",
-  "permanent": true
- },
- {
-  "source": "/post/soar-into-the-festive-season-with-a-private-jet-charter",
-  "destination": "/insights/soar-into-the-festive-season-with-a-private-jet-charter",
-  "permanent": true
- },
- {
-  "source": "/post/we-have-interviewed-andrea-cini-the-founder-of-pickajet-com-on-their-recent-milestone-the-aca-memb",
-  "destination": "/insights/we-have-interviewed-andrea-cini-the-founder-of-pickajet-com-on-their-recent-milestone-the-aca-memb",
-  "permanent": true
- },
- {
-  "source": "/post/private-jet-compliance-checklist-family-offices",
-  "destination": "/insights/private-jet-compliance-checklist-family-offices",
-  "permanent": true
- },
- {
-  "source": "/post/top-private-jet-destinations-for-december-2026",
-  "destination": "/insights/top-private-jet-destinations-for-december-2026",
-  "permanent": true
- },
- {
-  "source": "/post/private-jet-broker-vs-concierge",
-  "destination": "/insights/private-jet-broker-vs-concierge",
-  "permanent": true
- },
- {
-  "source": "/case-studies/aviation-concept-assessment-before-capital-commitment",
-  "destination": "/insights/aviation-concept-assessment-before-capital-commitment",
-  "permanent": true
- },
- {
-  "source": "/case-studies/ibiza-barcelona-cancelled-flight-private-charter",
-  "destination": "/insights/ibiza-barcelona-cancelled-flight-private-charter",
-  "permanent": true
- },
- {
-  "source": "/case-studies/travelling-with-pets-to-new-york",
-  "destination": "/insights/travelling-with-pets-to-new-york",
-  "permanent": true
- },
- {
-  "source": "/case-studies/private-jet-flight-malta",
-  "destination": "/insights/private-jet-flight-malta",
-  "permanent": true
- },
- {
-  "source": "/case-studies/last-minute-private-jet-charter",
-  "destination": "/insights/last-minute-private-jet-charter-to-malta",
-  "permanent": true
- },
- {
-  "source": "/case-studies/rome-libya-private-charter-permit-coordination",
-  "destination": "/insights/rome-libya-private-charter-permit-coordination",
-  "permanent": true
- },
- {
-  "source": "/case-studies/private-jet-charter-planning",
-  "destination": "/insights/private-jet-charter-planning",
-  "permanent": true
- },
- {
-  "source": "/case-studies/first-private-flight-family-dog-in-cabin",
-  "destination": "/insights/first-private-flight-family-dog-in-cabin",
-  "permanent": true
- },
- {
-  "source": "/case-studies/operational-expertise",
-  "destination": "/insights/operational-expertise",
-  "permanent": true
- },
- {
-  "source": "/case-studies/private-jet-client-experience",
-  "destination": "/insights/private-jet-client-experience",
-  "permanent": true
- }
+  {
+    "source": "/post/booking-private-jet-on-whatsapp",
+    "destination": "/insights/booking-private-jet-on-whatsapp",
+    "permanent": true
+  },
+  {
+    "source": "/post/private-jet-new-year-travel",
+    "destination": "/insights/private-jet-new-year-travel",
+    "permanent": true
+  },
+  {
+    "source": "/post/last-minute-private-jet-charter",
+    "destination": "/insights/last-minute-private-jet-charter",
+    "permanent": true
+  },
+  {
+    "source": "/post/how-to-save-money-on-private-jet-charters-in-2024",
+    "destination": "/insights/how-to-save-money-on-private-jet-charters-in-2024",
+    "permanent": true
+  },
+  {
+    "source": "/post/4-years-of-pickajet-how-experience-has-shaped-our-approach-to-private-aviation",
+    "destination": "/insights/4-years-of-pickajet-how-experience-has-shaped-our-approach-to-private-aviation",
+    "permanent": true
+  },
+  {
+    "source": "/post/why-family-offices-get-aircraft-acquisitions-wrong-and-how-pickajet-advisory-fixes-it",
+    "destination": "/insights/why-family-offices-get-aircraft-acquisitions-wrong-and-how-pickajet-advisory-fixes-it",
+    "permanent": true
+  },
+  {
+    "source": "/post/the-perfect-business-jet-for-european-weekend-getaways-with-pickajet",
+    "destination": "/insights/the-perfect-business-jet-for-european-weekend-getaways-with-pickajet",
+    "permanent": true
+  },
+  {
+    "source": "/post/fly-legal-day-why-compliance-still-dictates-the-rules-of-aviation",
+    "destination": "/insights/fly-legal-day-why-compliance-still-dictates-the-rules-of-aviation",
+    "permanent": true
+  },
+  {
+    "source": "/post/private-jet-pricing-in-winter-explained",
+    "destination": "/insights/private-jet-pricing-in-winter-explained",
+    "permanent": true
+  },
+  {
+    "source": "/post/private-jet-charter-for-christmas-and-new-year-2026-what-you-need-to-know",
+    "destination": "/insights/private-jet-charter-for-christmas-and-new-year-2026-what-you-need-to-know",
+    "permanent": true
+  },
+  {
+    "source": "/post/pickajet-celebrates-three-years-of-trusted-private-jet-brokerage",
+    "destination": "/insights/pickajet-celebrates-three-years-of-trusted-private-jet-brokerage",
+    "permanent": true
+  },
+  {
+    "source": "/post/message-from-the-founder",
+    "destination": "/insights/message-from-the-founder",
+    "permanent": true
+  },
+  {
+    "source": "/post/private-jet-to-st-moritz-ski-season-guide",
+    "destination": "/insights/private-jet-to-st-moritz-ski-season-guide",
+    "permanent": true
+  },
+  {
+    "source": "/post/falcon-10x-private-jet",
+    "destination": "/insights/falcon-10x-private-jet",
+    "permanent": true
+  },
+  {
+    "source": "/post/winter-season-in-st-moritz-white-turf-precision-and-private-jets",
+    "destination": "/insights/winter-season-in-st-moritz-white-turf-precision-and-private-jets",
+    "permanent": true
+  },
+  {
+    "source": "/post/understanding-empty-legs",
+    "destination": "/insights/understanding-empty-legs",
+    "permanent": true
+  },
+  {
+    "source": "/post/flying-with-pets-on-a-private-jet-at-christmas-what-you-need-to-know",
+    "destination": "/insights/flying-with-pets-on-a-private-jet-at-christmas-what-you-need-to-know",
+    "permanent": true
+  },
+  {
+    "source": "/post/what-affects-the-price-of-a-private-jet-charter",
+    "destination": "/insights/what-affects-the-price-of-a-private-jet-charter",
+    "permanent": true
+  },
+  {
+    "source": "/post/pickajet-christmas-message-2025",
+    "destination": "/insights/pickajet-christmas-message-2025",
+    "permanent": true
+  },
+  {
+    "source": "/post/private-jet-charter-prices-in-europe-summer-2026-guide",
+    "destination": "/insights/private-jet-charter-prices-in-europe-summer-2026-guide",
+    "permanent": true
+  },
+  {
+    "source": "/post/private-jet-charter-questions",
+    "destination": "/insights/private-jet-charter-questions",
+    "permanent": true
+  },
+  {
+    "source": "/post/honda-jet-interview-ebace24",
+    "destination": "/insights",
+    "permanent": true
+  },
+  {
+    "source": "/post/empty-leg-flights-explained-how-to-fly-private-for-less",
+    "destination": "/insights/empty-leg-flights-explained-how-to-fly-private-for-less",
+    "permanent": true
+  },
+  {
+    "source": "/post/st-moritz-the-ultimate-winter-wonderland-for-jet-setters",
+    "destination": "/insights/st-moritz-the-ultimate-winter-wonderland-for-jet-setters",
+    "permanent": true
+  },
+  {
+    "source": "/post/aircraft-ownership-costs-financial-sense",
+    "destination": "/insights/aircraft-ownership-costs-financial-sense",
+    "permanent": true
+  },
+  {
+    "source": "/post/private-jet-christmas-travel-guide",
+    "destination": "/insights/private-jet-christmas-travel-guide",
+    "permanent": true
+  },
+  {
+    "source": "/post/pickajet-your-private-jet-experience",
+    "destination": "/insights/pickajet-your-private-jet-experience",
+    "permanent": true
+  },
+  {
+    "source": "/post/best-european-ski-destinations-to-reach-by-private-jet-in-2026-27",
+    "destination": "/insights/best-european-ski-destinations-to-reach-by-private-jet-in-2026-27",
+    "permanent": true
+  },
+  {
+    "source": "/post/crypto-private-jet-payment-now-available-with-pickajet-x-swapin",
+    "destination": "/insights/crypto-private-jet-payment-now-available-with-pickajet-x-swapin",
+    "permanent": true
+  },
+  {
+    "source": "/post/soar-into-the-festive-season-with-a-private-jet-charter",
+    "destination": "/insights/soar-into-the-festive-season-with-a-private-jet-charter",
+    "permanent": true
+  },
+  {
+    "source": "/post/we-have-interviewed-andrea-cini-the-founder-of-pickajet-com-on-their-recent-milestone-the-aca-memb",
+    "destination": "/insights/we-have-interviewed-andrea-cini-the-founder-of-pickajet-com-on-their-recent-milestone-the-aca-memb",
+    "permanent": true
+  },
+  {
+    "source": "/post/private-jet-compliance-checklist-family-offices",
+    "destination": "/insights/private-jet-compliance-checklist-family-offices",
+    "permanent": true
+  },
+  {
+    "source": "/post/top-private-jet-destinations-for-december-2026",
+    "destination": "/insights/top-private-jet-destinations-for-december-2026",
+    "permanent": true
+  },
+  {
+    "source": "/post/private-jet-broker-vs-concierge",
+    "destination": "/insights/private-jet-broker-vs-concierge",
+    "permanent": true
+  },
+  {
+    "source": "/case-studies/aviation-concept-assessment-before-capital-commitment",
+    "destination": "/insights/aviation-concept-assessment-before-capital-commitment",
+    "permanent": true
+  },
+  {
+    "source": "/case-studies/ibiza-barcelona-cancelled-flight-private-charter",
+    "destination": "/insights/ibiza-barcelona-cancelled-flight-private-charter",
+    "permanent": true
+  },
+  {
+    "source": "/case-studies/travelling-with-pets-to-new-york",
+    "destination": "/insights/travelling-with-pets-to-new-york",
+    "permanent": true
+  },
+  {
+    "source": "/case-studies/private-jet-flight-malta",
+    "destination": "/insights/private-jet-flight-malta",
+    "permanent": true
+  },
+  {
+    "source": "/case-studies/last-minute-private-jet-charter",
+    "destination": "/insights/last-minute-private-jet-charter-to-malta",
+    "permanent": true
+  },
+  {
+    "source": "/case-studies/rome-libya-private-charter-permit-coordination",
+    "destination": "/insights/rome-libya-private-charter-permit-coordination",
+    "permanent": true
+  },
+  {
+    "source": "/case-studies/private-jet-charter-planning",
+    "destination": "/insights/private-jet-charter-planning",
+    "permanent": true
+  },
+  {
+    "source": "/case-studies/first-private-flight-family-dog-in-cabin",
+    "destination": "/insights/first-private-flight-family-dog-in-cabin",
+    "permanent": true
+  },
+  {
+    "source": "/case-studies/operational-expertise",
+    "destination": "/insights/operational-expertise",
+    "permanent": true
+  },
+  {
+    "source": "/case-studies/private-jet-client-experience",
+    "destination": "/insights/private-jet-client-experience",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/amsterdam",
+    "destination": "/charter/destinations/amsterdam",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/brussels",
+    "destination": "/charter/destinations/brussels",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/riyadh",
+    "destination": "/charter/destinations/riyadh",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/dubai",
+    "destination": "/charter/destinations/dubai",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/malta",
+    "destination": "/charter/destinations/malta",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/frankfurt",
+    "destination": "/charter/destinations/frankfurt",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/palma-de-mallorca",
+    "destination": "/charter/destinations/palma-de-mallorca",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/ibiza",
+    "destination": "/charter/destinations/ibiza",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/cannes",
+    "destination": "/charter/destinations/cannes",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/nice",
+    "destination": "/charter/destinations/nice",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/courchevel",
+    "destination": "/charter/destinations/courchevel",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/innsbruck",
+    "destination": "/charter/destinations/innsbruck",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/chambery",
+    "destination": "/charter/destinations/chambery",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/zurich",
+    "destination": "/charter/destinations/zurich",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/london",
+    "destination": "/charter/destinations/london",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/st-moritz",
+    "destination": "/charter/destinations/st-moritz",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/milan",
+    "destination": "/charter/destinations/milan",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/gstaad",
+    "destination": "/charter/destinations/gstaad",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/paris",
+    "destination": "/charter/destinations/paris",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/prague",
+    "destination": "/charter/destinations/prague",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/munich",
+    "destination": "/charter/destinations/munich",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/luxemburg",
+    "destination": "/charter/destinations/luxembourg",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/geneve",
+    "destination": "/charter/destinations/geneva",
+    "permanent": true
+  },
+  {
+    "source": "/experiences",
+    "destination": "/insights",
+    "permanent": true
+  },
+  {
+    "source": "/last-minute-private-jet-charter",
+    "destination": "/insights/last-minute-private-jet-charter-to-malta",
+    "permanent": true
+  },
+  {
+    "source": "/about-us",
+    "destination": "/about",
+    "permanent": true
+  },
+  {
+    "source": "/family-office-aviation-advisory",
+    "destination": "/advisory",
+    "permanent": true
+  },
+  {
+    "source": "/destination",
+    "destination": "/charter",
+    "permanent": true
+  },
+  {
+    "source": "/travelling-with-pets-to-new-york",
+    "destination": "/insights/travelling-with-pets-to-new-york",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-ownership-oversight",
+    "destination": "/owner-oversight",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-client-experience",
+    "destination": "/insights/private-jet-client-experience",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-charter-planning",
+    "destination": "/insights/private-jet-charter-planning",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-with-pets",
+    "destination": "/charter",
+    "permanent": true
+  },
+  {
+    "source": "/aircraft-acquisition-consulting",
+    "destination": "/advisory",
+    "permanent": true
+  },
+  {
+    "source": "/inquiry-services-page",
+    "destination": "/contact",
+    "permanent": true
+  },
+  {
+    "source": "/our-ethos",
+    "destination": "/about",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-flight-malta",
+    "destination": "/insights/private-jet-flight-malta",
+    "permanent": true
+  },
+  {
+    "source": "/privatejet-ownership-advisory",
+    "destination": "/advisory",
+    "permanent": true
+  },
+  {
+    "source": "/operational-expertise",
+    "destination": "/insights/operational-expertise",
+    "permanent": true
+  },
+  {
+    "source": "/private-jet-to/:slug",
+    "destination": "/charter",
+    "permanent": true
+  }
 ]

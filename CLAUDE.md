@@ -92,9 +92,9 @@ The GitHub App's callback address stays `https://<site>/api/keystatic/github/oau
 - Andrea's credentials, worded exactly:
   - 10+ years in operations
   - trained as an aviation internal auditor under the EASA framework
-  - flight dispatcher
+  - licensed flight dispatcher
 
-  Don't upgrade this wording to "EASA auditor" or "certified".
+  Don't upgrade the auditor wording to "EASA auditor" or "certified".
 - AOC certification project management is offered **within Maltese jurisdiction**, working with the client's appointed specialists.
 - Based in Malta, advising clients internationally.
 - Keep the homepage hero headline: "Buy-side aviation advice, grounded in how aircraft really operate."

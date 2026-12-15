@@ -46,7 +46,7 @@ export default function RootLayout({ children }) {
         <link rel="preload" href="/assets/5c9c03c7a9fcb0695e79e326607beeab.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
       </head>
-      <body>{children}<MobileMenu /><BarLogo /><Analytics /></body>
+      <body><a href="#main" className="pj-skip">Skip to content</a>{children}<MobileMenu /><BarLogo /><Analytics /></body>
     </html>
   );
 }

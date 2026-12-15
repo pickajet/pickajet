@@ -122,6 +122,9 @@ for (const { file, route, slots, source } of PAGES) {
     if (i < 0 || j < 0) throw new Error(`slot ${sl.name}: markers not found in ${file}`);
     html = html.slice(0, i) + `<pj-slot name="${sl.name}"></pj-slot>\n` + html.slice(j);
   }
+  // One <main id="main"> per page, between the header and the footer, for screen readers and the skip link.
+  if (/<main[\s>]/.test(html)) html = html.replace(/<main(?=[\s>])/, '<main id="main"');
+  else { const h = html.indexOf('</header>'); const f = html.lastIndexOf('<footer'); if (h > 0 && f > h) html = html.slice(0, h + 9) + '\n<main id="main">' + html.slice(h + 9, f) + '</main>\n' + html.slice(f); }
   const title = (html.match(/<title>([^<]*)<\/title>/) || [, 'Pickajet'])[1];
   const css = [...html.matchAll(/<helmet>\s*<style>([\s\S]*?)<\/style>\s*<\/helmet>/g)].map((m) => m[1]).join('\n');
   const scriptM = html.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/);
