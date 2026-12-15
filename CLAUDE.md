@@ -53,7 +53,7 @@ Andrea and Jake manage the site at `pickajet.com/admin`. It is a custom dashboar
 - **folk CRM** (`lib/admin/folk.js`; rules are in the comment at the top of that file):
   - The site only writes inside the folk groups "Website: Charter" and "Website: Advisory". Andrea's own groups and pipelines are off limits.
   - A contact is created once (looked up by email first). Every later request adds a note to the same record.
-  - Each flight request (lead source `quote`) becomes a deal in Website: Charter's Deals list; each advisory enquiry becomes one in Website: Advisory's. Price-only estimates add a note, no deal. Stages are set in `PIPELINES`; new deals start at the first stage.
+  - Each flight request (lead source `quote`) becomes a deal in Website: Charter's Deals list; each advisory enquiry becomes one in Website: Advisory's. Price-only estimates add a note, no deal. Stages are set in `PIPELINES`; new deals start at the first stage. The list can be renamed in folk (it is currently "Requests" in Website: Charter): the site uses whatever list the group has and only adds a "Deals" list when there is none.
   - A contact already in a Website group can be added to the other one (folk replaces the whole group list on update, so all their groups are sent back). A contact only in Andrea's own groups is never changed; their deal is created unlinked.
   - The result is written to the lead's history. folk being down never blocks a lead. Settings shows a live connection check.
 - **Leads:** the contact form and every charter estimator post to `/api/leads`. Leads are stored in Upstash Redis (`lib/admin/leads.js`) and emailed through Resend (`lib/admin/email.js`). Spam protection: a hidden `website` field, a minimum fill time and a rate limit per IP address.
