@@ -3,7 +3,7 @@ import Client from './Client';
 import css from '../../generated/pages/contact.css.js';
 import { pageMeta } from '../../lib/pageMeta';
 
-export const metadata = pageMeta("/contact", "Speak to an adviser — Pickajet");
+export const metadata = pageMeta("/contact", "Contact — Pickajet");
 
 export default async function Page() {
   return (

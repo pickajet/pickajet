@@ -8,7 +8,7 @@ const LINKS = [
   { href: '/owner-oversight', label: 'Owner Oversight', note: 'For aircraft already flying' },
   { href: '/charter', label: 'Charter', note: 'Instant flight estimate' },
   { href: '/insights', label: 'Insights', note: 'Articles and case studies' },
-  { href: '/about', label: 'About', note: 'Andrea Cini and the team' },
+  { href: '/about', label: 'About', note: 'Who we are and how we work' },
 ];
 
 export default function MobileMenu() {

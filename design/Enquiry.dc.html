@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Speak to an adviser — Pickajet</title>
+<title>Contact — Pickajet</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -21,6 +21,97 @@ a{color:#021932}a:hover{color:#6E5A54}
 @media (prefers-reduced-motion: reduce){.reveal{animation:none!important}}
 .pj-nav a:hover{color:#FFFFFF!important}
 input,select,textarea,button{font:inherit;color:#021932}
+
+.ct{max-width:1240px;margin:0 auto;padding:64px 40px 120px}
+.ct-eyebrow{margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#5E6A78}
+.ct-hero h1{margin:14px 0 0;font-size:56px;line-height:1.05;font-weight:400;letter-spacing:-.01em}
+.ct-lead{margin:18px 0 0;max-width:640px;font-size:19px;line-height:1.6;color:#3E4C5C}
+.ct-talk{margin:18px 0 0;font-size:16px;color:#3E4C5C;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.ct-talk a{display:inline-flex;align-items:center;gap:8px;color:#021932}
+.ct-grid{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
+.ct-card{background:#FFFFFF;border:1px solid #D9DDE0;padding:40px}
+.ct-label{display:block;margin:0 0 8px;font-size:14px;color:#3E4C5C}
+.ct-label small{font-size:14px;color:#6B7684}
+.ct-intent{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ct-opt{display:flex;flex-direction:column;gap:4px;text-align:left;padding:20px 22px;background:#F7F8F9;border:1px solid #C9CFD4;cursor:pointer;color:#021932;font:inherit;min-height:84px}
+.ct-opt:hover{border-color:#021932}
+.ct-opt[aria-checked="true"]{background:#FFFFFF;border-color:#021932;box-shadow:inset 0 0 0 1px #021932,inset 0 3px 0 #D4B668}
+.ct-opt-t{font-size:18px}
+.ct-opt-s{font-size:14px;color:#5E6A78;line-height:1.4}
+.ct-form{margin-top:32px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 18px}
+.ct-full{grid-column:1/-1}.ct-half{grid-column:span 3}.ct-third{grid-column:span 2}
+.ct-fs{margin:0;padding:0;border:0;min-width:0}
+.ct-fs legend{padding:0}
+.ct-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ct-chip{padding:11px 16px;font:inherit;font-size:15px;line-height:1.3;background:#FFFFFF;color:#021932;border:1px solid #AEB6BD;cursor:pointer;text-align:left}
+.ct-chip:hover{border-color:#021932}
+.ct-chip[aria-checked="true"]{background:#021932;border-color:#021932;color:#FFFFFF}
+.ct-field input,.ct-field textarea{display:block;width:100%;height:54px;padding:0 16px;font:inherit;font-size:16px;color:#021932;background:#F7F8F9;border:1px solid #AEB6BD;border-radius:0;-webkit-appearance:none;appearance:none}
+.ct-field textarea{height:auto;min-height:112px;padding:14px 16px;line-height:1.6;resize:vertical}
+.ct-field input:focus,.ct-field textarea:focus{outline:none;border-color:#021932;box-shadow:0 0 0 1px #021932;background:#FFFFFF}
+.ct-field input[aria-invalid="true"],.ct-field textarea[aria-invalid="true"]{border-color:#A3412F;box-shadow:0 0 0 1px #A3412F}
+.ct-field input::placeholder,.ct-field textarea::placeholder{color:#8A94A0}
+.ct-err{margin:8px 0 0;font-size:14px;color:#A3412F}
+.ct-pax{display:flex;align-items:stretch;height:54px;border:1px solid #AEB6BD;background:#F7F8F9}
+.ct-pax button{width:54px;flex:none;font:inherit;font-size:22px;line-height:1;background:transparent;border:0;color:#021932;cursor:pointer}
+.ct-pax button:hover{background:#E6E9EC}
+.ct-pax output{flex:1;display:flex;align-items:center;justify-content:center;font-size:17px;border-left:1px solid #D9DDE0;border-right:1px solid #D9DDE0}
+.ct-submit{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:6px}
+.ct-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 32px;font:inherit;font-size:16px;background:#021932;color:#FFFFFF;border:1px solid #021932;cursor:pointer}
+.ct-btn:hover{background:#0B2A4C}
+.ct-btn:disabled{opacity:.7;cursor:progress}
+.ct-note{margin:0;flex:1 1 240px;font-size:14px;line-height:1.6;color:#5E6A78}
+.ct-note a{color:#021932}
+.ct-alert{margin:0;padding:14px 16px;background:#FBE6E3;color:#6E1A12;font-size:15px;line-height:1.5}
+.ct-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.ct-done{padding:8px 0}
+.ct-done h2{margin:14px 0 0;font-size:32px;line-height:1.2;font-weight:400}
+.ct-done p.ct-done-b{margin:14px 0 0;font-size:17px;line-height:1.7;color:#2F3D4D;max-width:560px}
+.ct-done-links{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.ct-link{padding:0;border:0;background:none;font:inherit;font-size:15px;color:#021932;text-decoration:underline;cursor:pointer}
+.ct-side{display:flex;flex-direction:column;gap:20px;position:sticky;top:32px}
+.ct-next{background-color:#021932;color:#FFFFFF;padding:32px}
+.ct-next h2{margin:0;font-size:22px;font-weight:400}
+.ct-next ol{margin:24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:20px}
+.ct-next li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16)}
+.ct-next li:first-child{padding-top:0;border-top:0}
+.ct-next .n{font-size:13px;color:rgba(255,255,255,.7);padding-top:3px}
+.ct-next h3{margin:0;font-size:17px;font-weight:400}
+.ct-next p{margin:6px 0 0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.85)}
+.ct-direct{background:#FFFFFF;border:1px solid #D9DDE0;padding:8px 24px}
+.ct-direct a{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;align-items:center;padding:16px 0;border-top:1px solid #E3E6E9;color:#021932;text-decoration:none}
+.ct-direct a:first-child{border-top:0}
+.ct-direct a:hover .v{text-decoration:underline}
+.ct-direct .k{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5E6A78}
+.ct-direct .v{display:block;margin-top:3px;font-size:16px;overflow-wrap:anywhere}
+.ct-office{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 4px}
+.ct-office p{margin:0;font-size:14px;line-height:1.6;color:#3E4C5C}
+.ct-office img{width:120px;height:auto;flex:none;display:block}
+@media (max-width:1080px){.ct-grid{grid-template-columns:minmax(0,1fr) 320px;gap:28px}.ct-card{padding:32px}}
+@media (max-width:900px){
+.ct{padding:36px 20px 64px}
+.ct-hero h1{font-size:36px}
+.ct-lead{font-size:17px;margin-top:12px}
+.ct-talk{font-size:15px;margin-top:14px}
+.ct-grid{margin-top:28px;grid-template-columns:minmax(0,1fr);gap:24px}
+.ct-card{margin:0 -20px;border-left:0;border-right:0;padding:24px 20px 28px}
+.ct-intent{gap:8px}
+.ct-opt{padding:14px;min-height:0}
+.ct-opt-t{font-size:16px}.ct-opt-s{font-size:12px}
+.ct-form{margin-top:24px;gap:18px 12px}
+.ct-half{grid-column:1/-1}.ct-third{grid-column:span 3}.ct-third.ct-pax-f{grid-column:1/-1}
+.ct-chip{font-size:14px;padding:10px 14px}
+.ct-btn{width:100%}
+.ct-note{flex-basis:100%}
+.ct-done h2{font-size:28px}
+.ct-side{position:static}
+.ct-next{margin:0 -20px;padding:28px 20px}
+.ct-next h2{font-size:20px}
+.ct-direct{padding:4px 20px}
+.ct-office img{width:104px}
+}
+@media (max-width:900px){.ct-talk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ct-talk .ct-talk-l{grid-column:1/-1;font-size:14px}.ct-talk .ct-talk-n{display:none}.ct-talk a{justify-content:center;min-height:48px;border:1px solid #AEB6BD;background:#FFFFFF;text-decoration:none;font-size:15px}}
+@media (max-width:380px){.ct-third{grid-column:1/-1}}
 </style>
 </helmet>
 <div style="font-family: 'Gilroy', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; color: #021932; background: #EEF0F1; width: 100%">
@@ -39,103 +130,72 @@ input,select,textarea,button{font:inherit;color:#021932}
 </div>
 </header>
 
-<main style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 110px; display: flex; flex-wrap: wrap; gap: 64px">
-
-<!-- FORM COLUMN -->
-<div style="flex: 3 1 560px; min-width: 0">
-<h1 style="margin: 0; font-size: 52px; line-height: 1.1; font-weight: 400">Speak to an adviser</h1>
-<p style="margin: 18px 0 0; max-width: 580px; font-size: 18px; line-height: 1.6; color: #3E4C5C">A few lines is enough. Tell us the decision you are facing and we will come back to you to arrange a conversation.</p>
-
-<div style="margin-top: 32px; background: #FFFFFF; border: 1px solid #D9DDE0; border-left: 3px solid #D4B668; padding: 24px 28px">
-<sc-if value="{{quizClosed}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px"><p style="margin: 0; font-size: 16px">Not sure which service you need? Answer three quick questions.</p><button type="button" onClick="{{startQuiz}}" style="padding: 12px 20px; font: inherit; font-size: 15px; cursor: pointer; border: 1px solid #021932; background: #021932; color: #F7F8F9">Find my service</button></div></sc-if>
-<sc-if value="{{quizAsking}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5E6A78">Question {{qNum}} of 3</p>
-<p style="margin: 10px 0 0; font-size: 22px; line-height: 1.35">{{qText}}</p>
-<div role="group" style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{qOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="padding: 12px 18px; font: inherit; font-size: 15px; cursor: pointer; border: 1px solid #AEB6BD; background: #FFFFFF; color: #021932">{{o.label}}</button></sc-for></div>
-</sc-if>
-<sc-if value="{{quizDone}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5E6A78">Our suggestion</p>
-<p style="margin: 10px 0 0; font-size: 24px">{{resTitle}}</p>
-<p style="margin: 8px 0 0; font-size: 18px; line-height: 1.7; color: #2F3D4D">{{resBody}}</p>
-<div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px"><button type="button" onClick="{{applyResult}}" style="padding: 13px 22px; font: inherit; font-size: 15px; cursor: pointer; border: 1px solid #021932; background: #021932; color: #F7F8F9">Continue with this enquiry</button><a href="{{resHref}}" style="font-size: 15px">Read about {{resPage}} →</a><button type="button" onClick="{{startQuiz}}" style="padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: #3E4C5C; text-decoration: underline; cursor: pointer">Start again</button></div>
-</sc-if>
+<main class="ct">
+<section class="ct-hero">
+<p class="ct-eyebrow">Contact</p>
+<h1>How can we help?</h1>
+<p class="ct-lead">Advice on an aircraft decision, or a private flight. Tell us a little and we will reply within 24 hours.</p>
+<p class="ct-talk"><span class="ct-talk-l">Prefer to talk?</span> <a href="https://wa.me/35679001629"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.4a8.4 8.4 0 1 1 15.4-4.5z"></path><path d="M9 9.2c.2 2.6 2.9 5.2 5.6 5.6l1.2-1.3-1.8-.9-.8.8c-.9-.4-2-1.5-2.4-2.4l.8-.8-.9-1.8z"></path></svg>WhatsApp</a><a href="tel:+35679001629"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 5.2 5.2l1.4-2.1 4.2 1.6V17a2.5 2.5 0 0 1-2.7 2.5C9.8 19 5 14.2 4.5 6.2A2.5 2.5 0 0 1 5 3.5z"></path></svg><span>Call</span><span class="ct-talk-n"> +356 7900 1629</span></a></p>
+</section>
+<div class="ct-grid">
+<div class="ct-card">
+<sc-if value="{{notSent}}" hint-placeholder-val="{ true }">
+<div class="ct-intent" role="radiogroup" aria-label="What do you need?">
+<button type="button" role="radio" class="ct-opt" aria-checked="{{advOn}}" onClick="{{showAdvisory}}"><span class="ct-opt-t">Advice</span><span class="ct-opt-s">Owning, buying, oversight or an AOC</span></button>
+<button type="button" role="radio" class="ct-opt" aria-checked="{{chOn}}" onClick="{{showCharter}}"><span class="ct-opt-t">A private flight</span><span class="ct-opt-s">Charter with licensed operators</span></button>
 </div>
-<div role="tablist" aria-label="Type of enquiry" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid #C5CBD0">
-<sc-if value="{{advTab}}" hint-placeholder-val="{{ true }}">
-<button type="button" role="tab" aria-selected="true" onClick="{{showAdvisory}}" style="background: transparent; border: 0; border-bottom: 3px solid #021932; margin-bottom: -1px; padding: 16px 4px; margin-right: 32px; font-size: 17px; font-weight: 400; color: #021932; cursor: pointer; min-height: 44px">Advice on an aircraft decision</button>
-<button type="button" role="tab" aria-selected="false" onClick="{{showCharter}}" style="background: transparent; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 16px 4px; font-size: 17px; font-weight: 400; color: #3E4C5C; cursor: pointer; min-height: 44px">I need a flight</button>
+<sc-if value="{{showAdv}}" hint-placeholder-val="{{ true }}">
+<form class="ct-form" onSubmit="{{submit}}" novalidate>
+<fieldset class="ct-fs ct-full"><legend class="ct-label">What would you like help with?</legend><div class="ct-chips" role="radiogroup" aria-label="What would you like help with?"><sc-for list="{{topics}}" as="t" hint-placeholder-count="5"><button type="button" role="radio" class="ct-chip" aria-checked="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></fieldset>
+<div class="ct-field ct-half"><label class="ct-label" for="ct-name">Full name</label><input id="ct-name" type="text" autocomplete="name" value="{{name}}" onInput="{{on_name}}" aria-invalid="{{inv_name}}"><sc-if value="{{err_name}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add your full name.</p></sc-if></div>
+<div class="ct-field ct-half"><label class="ct-label" for="ct-email">Email</label><input id="ct-email" type="email" autocomplete="email" inputmode="email" value="{{email}}" onInput="{{on_email}}" aria-invalid="{{inv_email}}"><sc-if value="{{err_email}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add a valid email address.</p></sc-if></div>
+<div class="ct-field ct-half"><label class="ct-label" for="ct-phone">Phone <small>(optional)</small></label><input id="ct-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="If you would rather we call" value="{{phone}}" onInput="{{on_phone}}" aria-invalid="{{inv_phone}}"><sc-if value="{{err_phone}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please check the phone number.</p></sc-if></div>
+<div class="ct-field ct-full"><label class="ct-label" for="ct-msg">A little context <small>(optional)</small></label><textarea id="ct-msg" rows="4" placeholder="For example, how often you fly, or the aircraft you have now." value="{{msg}}" onInput="{{on_msg}}"></textarea></div>
+<div class="ct-hp" aria-hidden="true"><label for="ct-website">Website</label><input id="ct-website" type="text" tabindex="-1" autocomplete="off" value="{{website}}" onInput="{{on_website}}"></div>
+<sc-if value="{{sendError}}" hint-placeholder-val="{{ false }}"><p class="ct-alert ct-full" role="alert">{{sendError}}</p></sc-if>
+<div class="ct-submit ct-full"><button type="submit" class="ct-btn" disabled="{{sending}}">{{advBtn}}</button><p class="ct-note">We reply within 24 hours. Nothing starts until you agree a written scope and fee.</p></div>
+</form>
 </sc-if>
-<sc-if value="{{chTab}}" hint-placeholder-val="{{ false }}">
-<button type="button" role="tab" aria-selected="false" onClick="{{showAdvisory}}" style="background: transparent; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 16px 4px; margin-right: 32px; font-size: 17px; font-weight: 400; color: #3E4C5C; cursor: pointer; min-height: 44px">Advice on an aircraft decision</button>
-<button type="button" role="tab" aria-selected="true" onClick="{{showCharter}}" style="background: transparent; border: 0; border-bottom: 3px solid #021932; margin-bottom: -1px; padding: 16px 4px; font-size: 17px; font-weight: 400; color: #021932; cursor: pointer; min-height: 44px">I need a flight</button>
+<sc-if value="{{showCh}}" hint-placeholder-val="{{ false }}">
+<form class="ct-form" onSubmit="{{submit}}" novalidate>
+<div class="ct-field ct-half"><label class="ct-label" for="ct-from">From</label><input id="ct-from" type="text" autocomplete="off" placeholder="City or airport" value="{{from}}" onInput="{{on_from}}" aria-invalid="{{inv_from}}"><sc-if value="{{err_from}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Where are you flying from?</p></sc-if></div>
+<div class="ct-field ct-half"><label class="ct-label" for="ct-to">To</label><input id="ct-to" type="text" autocomplete="off" placeholder="City or airport" value="{{to}}" onInput="{{on_to}}" aria-invalid="{{inv_to}}"><sc-if value="{{err_to}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Where are you flying to?</p></sc-if></div>
+<div class="ct-field ct-third"><label class="ct-label" for="ct-dep">Departure date</label><input id="ct-dep" type="date" min="{{today}}" value="{{dep}}" onInput="{{on_dep}}" aria-invalid="{{inv_dep}}"><sc-if value="{{err_dep}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please choose a date from today.</p></sc-if></div>
+<div class="ct-field ct-third"><label class="ct-label" for="ct-ret">Return date <small>(optional)</small></label><input id="ct-ret" type="date" min="{{retMin}}" value="{{ret}}" onInput="{{on_ret}}" aria-invalid="{{inv_ret}}"><sc-if value="{{err_ret}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Return must be after departure.</p></sc-if></div>
+<div class="ct-field ct-third ct-pax-f"><span class="ct-label" id="ct-pax-l">Passengers</span><div class="ct-pax" role="group" aria-labelledby="ct-pax-l"><button type="button" aria-label="Fewer passengers" onClick="{{paxDown}}">−</button><output aria-live="polite">{{pax}}</output><button type="button" aria-label="More passengers" onClick="{{paxUp}}">+</button></div></div>
+<div class="ct-field ct-half"><label class="ct-label" for="ct-name">Full name</label><input id="ct-name" type="text" autocomplete="name" value="{{name}}" onInput="{{on_name}}" aria-invalid="{{inv_name}}"><sc-if value="{{err_name}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add your full name.</p></sc-if></div>
+<div class="ct-field ct-half"><label class="ct-label" for="ct-email">Email</label><input id="ct-email" type="email" autocomplete="email" inputmode="email" value="{{email}}" onInput="{{on_email}}" aria-invalid="{{inv_email}}"><sc-if value="{{err_email}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add a valid email address.</p></sc-if></div>
+<div class="ct-field ct-full"><label class="ct-label" for="ct-phone">Phone <small>(optional)</small></label><input id="ct-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="For the quickest reply" value="{{phone}}" onInput="{{on_phone}}" aria-invalid="{{inv_phone}}"><sc-if value="{{err_phone}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please check the phone number.</p></sc-if></div>
+<div class="ct-field ct-full"><label class="ct-label" for="ct-msg">Luggage, pets or anything else <small>(optional)</small></label><textarea id="ct-msg" rows="4" value="{{msg}}" onInput="{{on_msg}}"></textarea></div>
+<div class="ct-hp" aria-hidden="true"><label for="ct-website">Website</label><input id="ct-website" type="text" tabindex="-1" autocomplete="off" value="{{website}}" onInput="{{on_website}}"></div>
+<sc-if value="{{sendError}}" hint-placeholder-val="{{ false }}"><p class="ct-alert ct-full" role="alert">{{sendError}}</p></sc-if>
+<div class="ct-submit ct-full"><button type="submit" class="ct-btn" disabled="{{sending}}">{{chBtn}}</button><p class="ct-note">Flying in the next 48 hours? <a href="https://wa.me/35679001629">Message us on WhatsApp</a>. Want a price first? <a href="Charter.dc.html#estimate">Get an instant estimate</a>.</p></div>
+</form>
 </sc-if>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{ false }">
+<div class="ct-done" role="status">
+<p class="ct-eyebrow">{{doneEyebrow}}</p>
+<h2>{{doneTitle}}</h2>
+<p class="ct-done-b">{{doneBody}}</p>
+<div class="ct-done-links"><a href="https://wa.me/35679001629" class="ct-btn" style="text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.4a8.4 8.4 0 1 1 15.4-4.5z"></path><path d="M9 9.2c.2 2.6 2.9 5.2 5.6 5.6l1.2-1.3-1.8-.9-.8.8c-.9-.4-2-1.5-2.4-2.4l.8-.8-.9-1.8z"></path></svg>Message us on WhatsApp</a><button type="button" class="ct-link" onClick="{{reset}}">Send another enquiry</button></div>
 </div>
-
-<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="margin-top: 32px; background: #F7F8F9; border: 1px solid #D9DDE0; border-top: 3px solid #021932; padding: 36px">
-<h2 style="margin: 0; font-size: 28px; font-weight: 400">Thank you. Your enquiry is with us.</h2>
-<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.7; color: #2F3D4D">You will hear from us within 24 hours.</p>
-<button type="button" onClick="{{reset}}" style="margin-top: 20px; background: transparent; border: 1px solid #021932; padding: 12px 20px; cursor: pointer; font-size: 15px; font-weight: 400">Send another enquiry</button>
-</div>
-</sc-if>
-
-<sc-if value="{{showAdvisoryForm}}" hint-placeholder-val="{{ true }}">
-<form style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Name<input name="name" type="text" autocomplete="name" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Email<input name="email" type="email" autocomplete="email" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">I am<select name="clientType" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 12px; background: #F7F8F9"><option>A private client</option><option>An aircraft owner</option><option>A family office</option><option>An adviser to a client</option></select></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">The decision<select value="{{decision}}" onChange="{{setDecision}}" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 12px; background: #F7F8F9"><option>Should we own an aircraft?</option><option>How to buy and own an aircraft</option><option>Reviewing current arrangements</option><option>AOC certification in Malta</option><option>Not sure yet</option></select></label>
-<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">A little context <span style="font-weight: 400; color: #3E4C5C">Optional. For example, how often you fly, or the aircraft you have now.</span><textarea name="context" rows="4" style="border: 1px solid #AEB6BD; padding: 12px 14px; background: #F7F8F9; resize: vertical"></textarea></label>
-<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Phone <span style="font-weight: 400; color: #3E4C5C">Optional, if you would rather we call.</span><input name="phone" type="tel" autocomplete="tel" style="height: 52px; max-width: 360px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
-<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
-<button type="button" onClick="{{send}}" style="background: #021932; color: #F7F8F9; border: 1px solid #021932;  padding: 17px 30px; cursor: pointer; font-size: 15px; font-weight: 400">Speak to an adviser</button>
-<p style="margin: 0; font-size: 14px; color: #3E4C5C">Your details are used only to reply to this enquiry.</p>
-</div><sc-if value="{{sendError}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 14px 0 0; padding: 12px 14px; background: #FBE6E3; color: #6E1A12; font-size: 15px; line-height: 1.5">{{sendError}}</p></sc-if>
-<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0"></form>
-</sc-if>
-
-<sc-if value="{{showCharterForm}}" hint-placeholder-val="{{ false }}">
-<form style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">From<input name="from" type="text" placeholder="City or airport" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">To<input name="to" type="text" placeholder="City or airport" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Passengers<input name="pax" type="number" min="1" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Departure date<input name="date" type="date" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Return date <span style="font-weight: 400; color: #3E4C5C">If any</span><input name="returnDate" type="date" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Luggage or pets <span style="font-weight: 400; color: #3E4C5C">Optional</span><input name="extras" type="text" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Name<input name="name" type="text" autocomplete="name" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 400">Email or phone<input name="contact" type="text" style="height: 52px; border: 1px solid #AEB6BD; padding: 0 14px; background: #F7F8F9"></label>
-<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
-<button type="button" onClick="{{send}}" style="background: #021932; color: #F7F8F9; border: 1px solid #021932;  padding: 17px 30px; cursor: pointer; font-size: 15px; font-weight: 400">Request a charter quote</button>
-<p style="margin: 0; font-size: 14px; color: #3E4C5C">Flights are operated by licensed operators. Urgent? WhatsApp +356 7900 1629.</p>
-</div><sc-if value="{{sendError}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 14px 0 0; padding: 12px 14px; background: #FBE6E3; color: #6E1A12; font-size: 15px; line-height: 1.5">{{sendError}}</p></sc-if>
-<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0"></form>
 </sc-if>
 </div>
-
-<!-- NEXT STEPS COLUMN -->
-<aside aria-label="What happens next" style="flex: 2 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<img src="/_blob/e3f50890cd2ed59dcbfe387c0581e65c" alt="Private jet cabin with a work table" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 45%; display: block">
-<div style="background: #021932; color: #FFFFFF; padding: 36px">
-<h2 style="margin: 0; font-size: 24px; font-weight: 400">{{nextTitle}}</h2>
-<ol style="margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
-<sc-for list="{{steps}}" as="step" hint-placeholder-count="3">
-<li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px">
-<span style="font-size: 14px; color: rgba(255,255,255,0.72); font-weight: 400; padding-top: 2px">{{step.n}}</span>
-<div><h3 style="margin: 0; font-size: 17px; font-weight: 400">{{step.title}}</h3><p style="margin: 6px 0 0; font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.84)">{{step.body}}</p></div>
-</li>
-</sc-for>
-</ol>
+<aside class="ct-side" aria-label="What happens next and other ways to reach us">
+<div class="ct-next grain">
+<h2>{{nextTitle}}</h2>
+<ol><sc-for list="{{steps}}" as="step" hint-placeholder-count="3"><li><span class="n">{{step.n}}</span><div><h3>{{step.title}}</h3><p>{{step.body}}</p></div></li></sc-for></ol>
 </div>
-<div style="background: #F7F8F9; border: 1px solid #D9DDE0; padding: 32px; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 20px; align-items: start">
-<img src="/_blob/33f50133f7100d5d6e4c5ba13385f9a7" alt="Andrea Cini" style="width: 88px; height: 110px; object-fit: cover; display: block">
-<div>
-<h2 style="margin: 0; font-size: 18px; font-weight: 400">Prefer to write directly?</h2>
-<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.7; color: #2F3D4D">Write to the advisory team, led by founder Andrea Cini.</p>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.9"><a href="mailto:advisory@pickajet.com" style="font-weight: 400">advisory@pickajet.com</a><br>Charter: <a href="mailto:sales@pickajet.com">sales@pickajet.com</a><br>WhatsApp: <a href="tel:+35679001629">+356 7900 1629</a></p>
+<div class="ct-direct">
+<a href="https://wa.me/35679001629"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.4a8.4 8.4 0 1 1 15.4-4.5z"></path><path d="M9 9.2c.2 2.6 2.9 5.2 5.6 5.6l1.2-1.3-1.8-.9-.8.8c-.9-.4-2-1.5-2.4-2.4l.8-.8-.9-1.8z"></path></svg><span><span class="k">WhatsApp</span><span class="v">+356 7900 1629</span></span></a>
+<a href="tel:+35679001629"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 5.2 5.2l1.4-2.1 4.2 1.6V17a2.5 2.5 0 0 1-2.7 2.5C9.8 19 5 14.2 4.5 6.2A2.5 2.5 0 0 1 5 3.5z"></path></svg><span><span class="k">Call</span><span class="v">+356 7900 1629</span></span></a>
+<a href="mailto:advisory@pickajet.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg><span><span class="k">Advisory</span><span class="v">advisory@pickajet.com</span></span></a>
+<a href="mailto:sales@pickajet.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg><span><span class="k">Charter</span><span class="v">sales@pickajet.com</span></span></a>
 </div>
-</div>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4C5C">Accredited member, The Air Charter Association · Birkirkara, Malta</p>
+<div class="ct-office"><p>Legacy Business Centre, Birkirkara CBD, Malta</p><img src="/_blob/8ac002adc5d203a8252c113f7b4e5a80" alt="The Air Charter Association, Accredited Member" width="152" height="56"></div>
 </aside>
+</div>
 </main>
 
 <footer style="background: #F7F8F9; color: #021932; border-top: 1px solid #D9DDE0">
@@ -155,71 +215,77 @@ input,select,textarea,button{font:inherit;color:#021932}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
 class Component extends DCLogic {
 _utm() { try { const q = new URLSearchParams(window.location.search); const o = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'].forEach((k) => { if (q.get(k)) o[k] = q.get(k); }); return o; } catch (e) { return {}; } }
+_today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+_focus(id) { setTimeout(() => { try { const el = document.getElementById(id); if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } } catch (e) {} }, 30); }
 _submit(e) {
-  if (this.state.sending) return;
-  const form = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('form') : null;
-  if (!form) { this.setState({ sent: true }); return; }
-  const f = {}; form.querySelectorAll('[name]').forEach((el) => { f[el.name] = (el.value || '').trim(); });
-  const adv = this.state.mode === 'advisory';
-  let email = f.email || '', phone = f.phone || '';
-  if (!adv && f.contact) { if (/@/.test(f.contact)) email = f.contact; else phone = f.contact; }
-  if ((f.name || '').length < 2) { this.setState({ sendError: 'Please add your name.' }); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && (adv || phone.replace(/\D/g, '').length < 7)) { this.setState({ sendError: adv ? 'Please add a valid email address.' : 'Please add a valid email address or phone number.' }); return; }
+  e && e.preventDefault && e.preventDefault();
+  const st = this.state; if (st.sending) return;
+  const adv = st.mode === 'advisory';
+  const t = (v) => String(v || '').trim();
+  const name = t(st.name), email = t(st.email), phone = t(st.phone), msg = t(st.msg), from = t(st.from), to = t(st.to);
+  const err = {};
+  if (!adv) { if (from.length < 2) err.from = 1; if (to.length < 2) err.to = 1; if (!st.dep || st.dep < this._today()) err.dep = 1; if (st.ret && st.dep && st.ret < st.dep) err.ret = 1; }
+  if (name.length < 2) err.name = 1;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) err.email = 1;
+  if (phone && phone.replace(/\D/g, '').length < 7) err.phone = 1;
+  const order = adv ? ['name', 'email', 'phone'] : ['from', 'to', 'dep', 'ret', 'name', 'email', 'phone'];
+  const first = order.find((k) => err[k]);
+  if (first) { this.setState({ err, sendError: '' }); this._focus('ct-' + first); return; }
+  const TOPIC = this._topics().find((x) => x.id === st.topic) || this._topics()[0];
   const body = adv
-    ? { source: 'contact', name: f.name, email, phone, subject: this.state.decision, message: f.context || '', details: { clientType: f.clientType || '' } }
-    : { source: 'contact', name: f.name, email, phone, subject: 'Charter request', message: f.extras ? 'Luggage or pets: ' + f.extras : '', details: { route: [f.from, f.to].filter(Boolean).join(' → '), passengers: f.pax || '', date: f.date || '', returnDate: f.returnDate || '', pets: f.extras || '' } };
-  Object.assign(body, { website: f.website || '', startedAt: this._t0, page: window.location.pathname, utm: this._utm() });
-  this.setState({ sending: true, sendError: '' });
+    ? { source: 'contact', name, email, phone, subject: TOPIC.subject, message: msg, details: {} }
+    : { source: 'quote', subject: 'Flight request', name, email, phone, message: msg, details: { route: from + ' → ' + to, trip: st.ret ? 'Return' : 'One way', date: st.dep, returnDate: st.ret || '', passengers: String(st.pax) } };
+  Object.assign(body, { website: st.website || '', startedAt: this._t0, page: window.location.pathname, utm: this._utm() });
+  this.setState({ sending: true, sendError: '', err: {} });
   fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     .then((r) => r.json().then((j) => ({ ok: r.ok, j })))
-    .then(({ ok, j }) => { if (ok && j.ok) this.setState({ sent: true, sending: false }); else this.setState({ sending: false, sendError: (j && j.error) || 'Sorry, that did not send. Please email advisory@pickajet.com.' }); })
-    .catch(() => this.setState({ sending: false, sendError: 'Sorry, that did not send. Please email advisory@pickajet.com or WhatsApp +356 7900 1629.' }));
+    .then(({ ok, j }) => { if (ok && j.ok) { this.setState({ sent: true, sending: false, copySent: !!j.copySent, sentMode: st.mode }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {} } else this.setState({ sending: false, sendError: (j && j.error) || 'Sorry, that did not send. Please try again, or email ' + (adv ? 'advisory' : 'sales') + '@pickajet.com.' }); })
+    .catch(() => this.setState({ sending: false, sendError: 'Sorry, that did not send. Please try again, or message us on WhatsApp at +356 7900 1629.' }));
 }
+_topics() { return [
+  { id: 'own', label: 'Should we own an aircraft?', subject: 'Should we own an aircraft?' },
+  { id: 'buy', label: 'Buying an aircraft', subject: 'How to buy and own an aircraft' },
+  { id: 'oversight', label: 'An aircraft we already own', subject: 'Reviewing current arrangements' },
+  { id: 'aoc', label: 'AOC certification in Malta', subject: 'AOC certification in Malta' },
+  { id: 'unsure', label: 'Not sure yet', subject: 'Not sure yet' } ]; }
 
-constructor(props) { super(props); this.state = { mode: 'advisory', sent: false, decision: 'Should we own an aircraft?', quiz: 'closed', q: 0, a: [] }; }
+constructor(props) { super(props); this.state = { mode: 'advisory', topic: 'own', name: '', email: '', phone: '', msg: '', from: '', to: '', dep: '', ret: '', pax: 2, website: '', err: {}, sent: false, sending: false, sendError: '' }; }
+componentDidMount() {
+  try { const h = (window.location.hash || '').replace('#', '').toLowerCase(); const q = new URLSearchParams(window.location.search); const k = h || (q.get('type') || q.get('topic') || '').toLowerCase();
+    if (k === 'flight' || k === 'charter') this.setState({ mode: 'charter' });
+    else if (['own', 'buy', 'oversight', 'aoc', 'unsure'].includes(k)) this.setState({ mode: 'advisory', topic: k }); } catch (e) {}
+}
 renderVals() {
 if (!this._t0) this._t0 = Date.now();
-
-const st = this.state;
-const QS = [ { t: 'Do you own an aircraft today?', o: ['Yes', 'No'] }, { t: 'Are you considering buying an aircraft?', o: ['Yes', 'Possibly', 'No'] }, { t: 'Do you need a flight in the next few weeks?', o: ['Yes', 'No'] } ];
-const answer = (val) => { const a = st.a.concat([val]); if (a.length >= 3) this.setState({ a, quiz: 'done' }); else this.setState({ a, q: a.length }); };
-let res = { title: 'Advisory: ownership assessment', body: 'A short assessment of your flying against the cost and commitment of ownership.', mode: 'advisory', decision: 'Should we own an aircraft?', href: 'Advisory.dc.html', page: 'Advisory' };
-if (st.quiz === 'done') { const [own, buy, flight] = st.a;
-  if (own === 'Yes') res = { title: 'Owner Oversight', body: 'An independent review of costs, operator performance and aircraft care for the aircraft you already own.', mode: 'advisory', decision: 'Reviewing current arrangements', href: 'Oversight.dc.html', page: 'Owner Oversight' };
-  else if (buy === 'Yes') res = { title: 'Advisory: acquisition and ownership', body: 'An acquisition and ownership strategy, with independent buyer representation if you want it.', mode: 'advisory', decision: 'How to buy and own an aircraft', href: 'Advisory.dc.html', page: 'Advisory' };
-  else if (buy === 'Possibly') res = { title: 'Advisory: ownership assessment', body: 'We compare your expected flying with the full cost of ownership, so you know whether buying makes sense yet.', mode: 'advisory', decision: 'Should we own an aircraft?', href: 'Advisory.dc.html', page: 'Advisory' };
-  else if (flight === 'Yes') res = { title: 'Private charter', body: 'Tell us the route, dates and passengers and we will source suitable aircraft from licensed operators.', mode: 'charter', decision: 'Not sure yet', href: 'Charter.dc.html', page: 'Charter' };
-  else res = { title: 'A conversation with an adviser', body: 'Tell us a little about your situation and we will suggest where to start.', mode: 'advisory', decision: 'Not sure yet', href: 'Advisory.dc.html', page: 'Advisory' }; }
-const quizVals = { quizClosed: st.quiz === 'closed', quizAsking: st.quiz === 'asking', quizDone: st.quiz === 'done', qNum: st.q + 1, qText: QS[Math.min(st.q, 2)].t,
-  qOpts: QS[Math.min(st.q, 2)].o.map((label) => ({ label, pick: () => answer(label) })),
-  startQuiz: () => this.setState({ quiz: 'asking', q: 0, a: [] }), resTitle: res.title, resBody: res.body, resHref: res.href, resPage: res.page,
-  applyResult: () => this.setState({ mode: res.mode, decision: res.decision, sent: false, quiz: 'closed' }),
-  decision: st.decision, setDecision: (e) => this.setState({ decision: e.target.value }) };
-const adv = this.state.mode === 'advisory';
-const sent = !!this.state.sent;
-const advSteps = [
-{ n: '01', title: 'We reply', body: 'Andrea reads your note and replies within 24 hours.' },
-{ n: '02', title: 'A short call', body: 'We talk through the decision, what you have in place and who else is advising you.' },
-{ n: '03', title: 'Written scope and fee', body: 'You receive a proposal setting out the work, who we act for and the fee. Nothing starts until you agree it.' }
-];
-const chSteps = [
-{ n: '01', title: 'We check availability', body: 'We source suitable aircraft from licensed operators for your route and dates.' },
-{ n: '02', title: 'You receive options', body: 'Aircraft, timings and price for each option, so you can compare them.' },
-{ n: '03', title: 'We coordinate the trip', body: 'Once you confirm, we manage the details through to your journey.' }
-];
-return Object.assign(quizVals, {
-advTab: adv, chTab: !adv,
-sent: sent, showAdvisoryForm: adv && !sent, showCharterForm: !adv && !sent,
-nextTitle: adv ? 'What happens next' : 'What happens with a charter request',
-steps: adv ? advSteps : chSteps,
-showAdvisory: () => this.setState({ mode: 'advisory', sent: false, sendError: '' }),
-showCharter: () => this.setState({ mode: 'charter', sent: false, sendError: '' }),
-send: (e) => this._submit(e), sendError: this.state.sendError || '', sending: !!this.state.sending,
-reset: () => this.setState({ sent: false })
-});
+const st = this.state, adv = st.mode === 'advisory', E = st.err || {};
+const setv = (k) => (e) => { const v = e.target.value; const err = Object.assign({}, this.state.err); delete err[k]; this.setState({ [k]: v, err }); };
+const out = {
+  notSent: !st.sent, sent: !!st.sent, advOn: adv ? 'true' : 'false', chOn: adv ? 'false' : 'true', showAdv: adv, showCh: !adv,
+  showAdvisory: () => this.setState({ mode: 'advisory', sendError: '', err: {} }), showCharter: () => this.setState({ mode: 'charter', sendError: '', err: {} }),
+  topics: this._topics().map((x) => ({ label: x.label, on: st.topic === x.id ? 'true' : 'false', pick: () => this.setState({ topic: x.id }) })),
+  today: this._today(), retMin: st.dep || this._today(),
+  pax: st.pax, paxDown: () => this.setState({ pax: Math.max(1, this.state.pax - 1) }), paxUp: () => this.setState({ pax: Math.min(19, this.state.pax + 1) }),
+  submit: (e) => this._submit(e), sending: !!st.sending, sendError: st.sendError || '',
+  advBtn: st.sending ? 'Sending…' : 'Send enquiry', chBtn: st.sending ? 'Sending…' : 'Request flight options',
+  website: st.website, on_website: setv('website'),
+  nextTitle: adv ? 'What happens next' : 'What happens with a flight request',
+  steps: adv ? [
+    { n: '01', title: 'We reply', body: 'An adviser reads your note and replies within 24 hours.' },
+    { n: '02', title: 'A short call', body: 'We talk through the decision, what you have in place and who else is advising you.' },
+    { n: '03', title: 'Written scope and fee', body: 'You receive a proposal setting out the work, who we act for and the fee. Nothing starts until you agree it.' } ] : [
+    { n: '01', title: 'We check availability', body: 'We source suitable aircraft from licensed operators for your route and dates.' },
+    { n: '02', title: 'You receive options', body: 'Aircraft, timings and price for each option, so you can compare them.' },
+    { n: '03', title: 'We coordinate the trip', body: 'Once you confirm, we manage the details through to your journey.' } ],
+  doneEyebrow: st.sentMode === 'charter' ? 'Flight request sent' : 'Enquiry sent',
+  doneTitle: 'Thank you' + (String(st.name || '').trim() ? ', ' + String(st.name).trim().split(/\s+/)[0] : '') + '. ' + (st.sentMode === 'charter' ? 'Our charter team has your request.' : 'Your enquiry is with us.'),
+  doneBody: (st.sentMode === 'charter' ? 'We will come back to you with aircraft options within 24 hours.' : 'An adviser will reply within 24 hours to arrange a short call.') + (st.copySent ? ' A copy of your request is on its way to ' + st.email + '.' : ''),
+  reset: () => this.setState({ sent: false, msg: '', sendError: '' })
+};
+['name', 'email', 'phone', 'msg', 'from', 'to', 'dep', 'ret'].forEach((k) => { out[k] = st[k]; out['on_' + k] = setv(k); out['err_' + k] = !!E[k]; out['inv_' + k] = E[k] ? 'true' : 'false'; });
+return out;
 }
 }
 </script>
