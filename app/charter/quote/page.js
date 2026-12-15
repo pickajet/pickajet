@@ -5,7 +5,7 @@ import { validQuoteToken } from '../../../lib/admin/quoteLink.js';
 import Confirm from './Confirm';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: { absolute: 'Request an exact quote | Pickajet' }, robots: { index: false, follow: false } };
+export const metadata = { title: { absolute: 'Request an Exact Quote | Pickajet' }, robots: { index: false, follow: false } };
 
 const shortRoute = (r) => String(r || '').split(' → ').map((x) => x.replace(/\s*\([A-Z0-9]{3,4}\)$/, '').replace(/\s+International Airport$/i, '').replace(/\s+Airport$/i, '').replace(/\s+International$/i, '')).join(' → ');
 const day = (v) => { try { return /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? new Date(v + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : ''; } catch { return ''; } };

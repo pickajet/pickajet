@@ -1,5 +1,5 @@
 // The page shown for an address that doesn't exist.
-export const metadata = { title: { absolute: 'Page not found | Pickajet' }, robots: { index: false } };
+export const metadata = { title: { absolute: 'Page Not Found | Pickajet' }, robots: { index: false } };
 
 export default function NotFound() {
   return (
