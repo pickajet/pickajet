@@ -140,6 +140,14 @@ export function LeadDetail({ id }) {
             </div>
           </section>
           <section className="pa-card">
+            <div className="pa-card-h"><h2>folk CRM</h2></div>
+            <div className="pa-card-b" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <p className="pa-small" style={{ margin: 0 }}>{l.folk ? l.folk.message : 'Not sent to folk yet.'}</p>
+              {!l.folk || !['created', 'exists'].includes(l.folk.status) ? <button className="pa-btn ghost" type="button" disabled={busy} onClick={() => patch({ folk: 'send' }, 'Sent to folk.')} style={{ alignSelf: 'flex-start' }}>Send to folk</button> : null}
+              <p className="pa-small pa-muted" style={{ margin: 0 }}>A person already in folk is never changed.</p>
+            </div>
+          </section>
+          <section className="pa-card">
             <div className="pa-card-h"><h2>Notes &amp; history</h2></div>
             <div className="pa-card-b">
               <form onSubmit={(e) => { e.preventDefault(); if (note.trim()) { patch({ note }, 'Note added.'); setNote(''); } }} style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 18 }}>

@@ -1,5 +1,6 @@
 import { admin, json, fail } from '../../../../../lib/admin/api.js';
 import { getLead, saveLead, deleteLead, LEAD_STATUSES } from '../../../../../lib/admin/leads.js';
+import { sendToFolk } from '../../../../../lib/admin/folk.js';
 export const dynamic = 'force-dynamic';
 export const GET = admin(async (req, { params }) => {
   const l = await getLead(params.id);
@@ -20,6 +21,11 @@ export const PATCH = admin(async (req, { params, session }) => {
   if (typeof b.owner === 'string' && b.owner !== (l.owner || '')) {
     l.owner = b.owner.slice(0, 60);
     l.history.push({ at, by, text: l.owner ? `Assigned to ${l.owner}` : 'Unassigned' });
+  }
+  if (b.folk === 'send') {
+    const r = await sendToFolk(l);
+    l.folk = { status: r.status, personId: r.personId || '', message: r.message };
+    l.history.push({ at, by: 'folk', text: r.message });
   }
   if (b.note && String(b.note).trim()) l.notes.push({ at, by, text: String(b.note).trim().slice(0, 4000) });
   if (b.followUp !== undefined) { l.followUp = b.followUp || ''; l.history.push({ at, by, text: b.followUp ? `Follow-up set for ${b.followUp}` : 'Follow-up cleared' }); }
