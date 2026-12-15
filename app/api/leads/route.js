@@ -1,6 +1,6 @@
 // Receives enquiries from the contact form and the charter estimator, and files them in the dashboard's leads inbox.
 import { NextResponse, after } from 'next/server';
-import { saveLead, getLead, newId, rateLimit, leadsConfigured } from '../../../lib/admin/leads.js';
+import { saveLead, getLead, newId, rateLimit, allowCopy, leadsConfigured } from '../../../lib/admin/leads.js';
 import { notifyTeam, sendEstimateCopy, sendEnquiryCopy } from '../../../lib/admin/email.js';
 import { sendToFolk } from '../../../lib/admin/folk.js';
 export const dynamic = 'force-dynamic';
@@ -18,6 +18,8 @@ export async function POST(req) {
   if (!(await rateLimit(ip, 30))) return NextResponse.json({ ok: false, error: 'Too many requests. Please email advisory@pickajet.com.' }, { status: 429 });
 
   const source = ['contact', 'estimate', 'quote', 'whatsapp'].includes(b.source) ? b.source : 'contact';
+  // Every form has a box to accept the privacy policy and terms; nothing is filed without it.
+  if (b.consent !== true) return NextResponse.json({ ok: false, error: 'Please tick the box to accept the privacy policy and terms.' }, { status: 400 });
   const lead = {
     id: newId(),
     createdAt: new Date().toISOString(),
@@ -32,6 +34,7 @@ export async function POST(req) {
     page: s(b.page, 300),
     referrer: s(req.headers.get('referer'), 300),
     utm: Object.fromEntries(Object.entries(b.utm || {}).slice(0, 6).map(([k, v]) => [s(k, 20), s(v, 120)])),
+    consent: { at: new Date().toISOString(), to: 'Privacy Policy and Terms & Conditions' },
     notes: [],
     history: [{ at: new Date().toISOString(), by: 'Website', text: source === 'quote' ? 'Flight request from the charter estimator' : `Received from the ${source === 'estimate' ? 'charter estimator' : 'contact form'}` }],
   };
@@ -41,7 +44,10 @@ export async function POST(req) {
   if (leadsConfigured()) { try { await saveLead(lead); stored = true; } catch (e) { console.error('[leads] save failed', e); } }
   else console.warn('[leads] inbox not set up; lead not stored', lead.id);
   // Emails first: the visitor's answer waits only for these.
-  const results = await Promise.allSettled([notifyTeam(lead), (source === 'estimate' || source === 'quote') ? sendEstimateCopy(lead) : source === 'contact' ? sendEnquiryCopy(lead) : Promise.resolve({ sent: false })]);
+  // The confirmation goes to an address nobody has verified, so each address gets a few a day at most.
+  const copyOk = await allowCopy(lead.email).catch(() => true);
+  const copy = !copyOk ? Promise.resolve({ sent: false }) : (source === 'estimate' || source === 'quote') ? sendEstimateCopy(lead) : source === 'contact' ? sendEnquiryCopy(lead) : Promise.resolve({ sent: false });
+  const results = await Promise.allSettled([notifyTeam(lead), copy]);
   const copySent = results[1].status === 'fulfilled' && results[1].value.sent;
   // folk is updated after the reply has gone, so a slow CRM can never make a form fail. What happened is then
   // written to the lead, for the dashboard.

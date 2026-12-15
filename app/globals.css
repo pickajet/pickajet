@@ -191,7 +191,7 @@ html, body { overflow-x: clip; }
 .pj-legal { font-size: 17px; line-height: 1.75; }
 .pj-legal h2 { font-size: 24px; margin: 44px 0 14px; }
 .pj-legal h3 { font-size: 19px; margin: 28px 0 10px; }
-.pj-legal ul li::marker { color: #6B7684; }
+.pj-legal ul li::marker { color: #5E6A78; }
 
 /* Charter: the floating WhatsApp button appears once you scroll past the first screen */
 @keyframes pj-wa-in { from { opacity: 0; visibility: hidden; transform: translateY(12px); } to { opacity: 1; visibility: visible; transform: none; } }
@@ -270,16 +270,16 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   }
 
   /* ---- List titles ("What we look at", "Buying", "What we manage"…) read as titles ---- */
-  h3[style*="margin:0 0 14px"][style*="font-size:19px"]:has(+ ul) {
+  :is(h2, h3)[style*="margin:0 0 14px"][style*="font-size:19px"]:has(+ ul) {
     margin: 0 0 12px !important; font-size: 12px !important; line-height: 1.4; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.72;
   }
-  h3[style*="margin:0 0 14px"][style*="font-size:19px"] + ul { counter-reset: pjli; border-top: 1px solid currentColor; }
-  h3[style*="margin:0 0 14px"][style*="font-size:19px"] + ul > li {
+  :is(h2, h3)[style*="margin:0 0 14px"][style*="font-size:19px"] + ul { counter-reset: pjli; border-top: 1px solid currentColor; }
+  :is(h2, h3)[style*="margin:0 0 14px"][style*="font-size:19px"] + ul > li {
     counter-increment: pjli; display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline;
     padding: 14px 0 !important; font-size: 16px !important; line-height: 1.45 !important;
   }
-  h3[style*="margin:0 0 14px"][style*="font-size:19px"] + ul > li:first-child { border-top: 0 !important; }
-  h3[style*="margin:0 0 14px"][style*="font-size:19px"] + ul > li::before {
+  :is(h2, h3)[style*="margin:0 0 14px"][style*="font-size:19px"] + ul > li:first-child { border-top: 0 !important; }
+  :is(h2, h3)[style*="margin:0 0 14px"][style*="font-size:19px"] + ul > li::before {
     content: counter(pjli, decimal-leading-zero); font-size: 12px; letter-spacing: 0.06em; opacity: 0.55;
   }
   /* boxed list panels (What we do / What we don't do) lose their desktop padding */
@@ -349,7 +349,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   dl > div[style*="grid-template-columns:60px"]:not(#_) {
     grid-template-columns: 34px minmax(0, 1fr) !important; gap: 6px 0 !important; padding: 20px 0 22px !important;
   }
-  dl > div[style*="grid-template-columns:60px"] > :nth-child(n+2) { grid-column: 2 !important; }
+  dl > div[style*="grid-template-columns:60px"] > * { grid-column: 2 !important; }
   dl > div[style*="grid-template-columns:60px"] > dt { font-size: 20px !important; }
   dl > div[style*="grid-template-columns:60px"] > dd { margin: 0 !important; font-size: 16px !important; line-height: 1.55 !important; }
   dl[style*="margin:64px 0 0"] { margin-top: 32px !important; }
@@ -490,7 +490,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 @media (max-width: 900px) {
   /* list titles stay small labels under the type scale */
-  h3[style*="margin:0 0 14px"][style*="font-size:19px"]:has(+ ul):not(#_):not(#__):not(#___) { font-size: 12px !important; line-height: 1.4 !important; }
+  :is(h2, h3)[style*="margin:0 0 14px"][style*="font-size:19px"]:has(+ ul):not(#_):not(#__):not(#___) { font-size: 12px !important; line-height: 1.4 !important; }
 }
 @media (max-width: 900px) {
   /* display words and numbers: one size */
@@ -622,3 +622,39 @@ main:focus { outline: none; }
 
 /* Insights: posts beyond "Show more" are in the page but not shown */
 .pj-pc[hidden]:not(#_):not(#_) { display: none !important; }
+
+/* About: what a team member looks after (three short columns under the bio) */
+.pj-looks { list-style: none; margin: 16px 0 0; padding: 0; max-width: 760px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.pj-looks li { border-top: 2px solid #D4B668; padding-top: 14px; }
+.pj-looks strong { display: block; font-weight: 400; font-size: 18px; color: #021932; }
+.pj-looks span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.6; color: #3E4C5C; }
+@media (max-width: 760px) { .pj-looks:not(#_) { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+
+/* Forms: the box to accept the privacy policy and terms (contact page and estimator) */
+.pj-consent { display: flex; gap: 12px; align-items: flex-start; margin-top: 4px; }
+.pj-consent button { position: relative; flex: none; width: 22px; height: 22px; margin: 1px 0 0; padding: 0; border: 1px solid #5E6A78; border-radius: 0; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.pj-consent button::before { content: ''; position: absolute; inset: -11px; }
+.pj-consent button span { display: none; width: 6px; height: 11px; border: solid #FFFFFF; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+.pj-consent button[aria-checked="true"] { background: #021932; border-color: #021932; }
+.pj-consent button[aria-checked="true"] span { display: block; }
+.pj-consent button:focus-visible { outline: 2px solid #021932; outline-offset: 3px; }
+.pj-consent p { margin: 0; font-size: 14px; line-height: 1.6; color: #3E4C5C; }
+.pj-consent p span { cursor: pointer; }
+.pj-consent a { color: #021932; text-decoration: underline; text-underline-offset: 3px; }
+.pj-consent[data-invalid="true"] button { border-color: #A3412F; box-shadow: 0 0 0 1px #A3412F; }
+.pj-consent-dark { margin-top: 16px; }
+.pj-consent-dark button { background: transparent; border-color: rgba(255,255,255,0.75); }
+.pj-consent-dark button[aria-checked="true"] { background: #F7F8F9; border-color: #F7F8F9; }
+.pj-consent-dark button span { border-color: #021932; }
+.pj-consent-dark button:focus-visible { outline-color: #FFFFFF; }
+.pj-consent-dark p { font-size: 13px; color: rgba(255,255,255,0.86); }
+.pj-consent-dark a { color: #FFFFFF; }
+.pj-consent-dark[data-invalid="true"] button { border-color: #F3C9C0; box-shadow: 0 0 0 1px #F3C9C0; }
+
+/* Numbered definition rows: the 01, 02… is drawn by CSS, so the list holds only terms and their descriptions */
+.pj-numdl { counter-reset: pjnum; }
+.pj-numdl > div { counter-increment: pjnum; }
+.pj-numdl > div::before { content: counter(pjnum, decimal-leading-zero); font-size: 15px; color: #5E6A78; }
+
+/* The lighter half of two-tone headlines: dark enough to read at phone sizes, where the type is smaller */
+@media (max-width: 760px) { span[style*="color:rgba(2,25,50,0.5)"]:not(#_) { color: rgba(2,25,50,0.6) !important; } }

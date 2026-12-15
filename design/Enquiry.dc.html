@@ -31,7 +31,7 @@ input,select,textarea,button{font:inherit;color:#021932}
 .ct-grid{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
 .ct-card{background:#FFFFFF;border:1px solid #D9DDE0;padding:40px}
 .ct-label{display:block;margin:0 0 8px;font-size:14px;color:#3E4C5C}
-.ct-label small{font-size:14px;color:#6B7684}
+.ct-label small{font-size:14px;color:#5E6A78}
 .ct-intent{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ct-opt{display:flex;flex-direction:column;gap:4px;text-align:left;padding:20px 22px;background:#F7F8F9;border:1px solid #C9CFD4;cursor:pointer;color:#021932;font:inherit;min-height:84px}
 .ct-opt:hover{border-color:#021932}
@@ -169,6 +169,7 @@ input,select,textarea,button{font:inherit;color:#021932}
 <div class="ct-field ct-half"><label class="ct-label" for="ct-phone">Phone</label><input id="ct-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+356 7900 0000" value="{{phone}}" onInput="{{on_phone}}" aria-invalid="{{inv_phone}}"><sc-if value="{{err_phone}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add your phone number with the country code, for example +356 7900 0000.</p></sc-if></div>
 <div class="ct-field ct-full"><label class="ct-label" for="ct-msg">Tell us about the decision</label><textarea id="ct-msg" rows="4" placeholder="For example, the aircraft you are considering or have now, and how often you fly." value="{{msg}}" onInput="{{on_msg}}" aria-invalid="{{inv_msg}}"></textarea><sc-if value="{{err_msg}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add a few words about what you need.</p></sc-if></div>
 <div class="ct-hp" aria-hidden="true"><label for="ct-website">Website</label><input id="ct-website" type="text" tabindex="-1" autocomplete="off" value="{{website}}" onInput="{{on_website}}"></div>
+<div class="ct-full"><div class="pj-consent" data-invalid="{{inv_consent}}"><button type="button" role="checkbox" id="ct-consent" aria-required="true" aria-checked="{{consentOn}}" aria-labelledby="ct-consent-l" onClick="{{toggleConsent}}"><span aria-hidden="true"></span></button><p id="ct-consent-l"><span onClick="{{toggleConsent}}">I agree to the</span> <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</p></div><sc-if value="{{err_consent}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please tick the box to continue.</p></sc-if></div>
 <sc-if value="{{sendError}}" hint-placeholder-val="{{ false }}"><p class="ct-alert ct-full" role="alert">{{sendError}}</p></sc-if>
 <div class="ct-submit ct-full"><button type="submit" class="ct-btn" disabled="{{sending}}">{{advBtn}}</button><p class="ct-note">We reply within 24 hours. Nothing starts until you agree a written scope and fee.</p></div>
 </form>
@@ -186,7 +187,7 @@ input,select,textarea,button{font:inherit;color:#021932}
 <div aria-hidden="true" onClick="{{calClose}}" style="position: fixed; inset: 0; z-index: 25"></div>
 <div role="dialog" aria-label="Choose travel dates" style="position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: 640px; max-width: calc(100vw - 48px); background: #FFFFFF; border: 1px solid #C9CFD4; box-shadow: 0 32px 64px -28px rgba(2,25,50,0.5); padding: 22px 24px 18px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<p style="margin: 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6B7684">{{calHint}}</p>
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5E6A78">{{calHint}}</p>
 <div style="display: flex; gap: 6px">
 <button type="button" class="pj-nav-btn" aria-label="Previous month" onClick="{{calPrev}}" aria-disabled="{{prevDisabled}}" style="width: 34px; height: 34px; border: 1px solid #D9DDE0; background: #FFFFFF; color: {{prevColor}}; cursor: {{prevCursor}}; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
 <button type="button" class="pj-nav-btn" aria-label="Next month" onClick="{{calNext}}" style="width: 34px; height: 34px; border: 1px solid #D9DDE0; background: #FFFFFF; color: #021932; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
@@ -195,14 +196,14 @@ input,select,textarea,button{font:inherit;color:#021932}
 <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 28px">
 <div style="flex: 1 1 260px">
 <p style="margin: 0 0 12px; font-size: 16px; text-align: center">{{m0Title}}</p>
-<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 1fr); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7684; text-align: center; padding-bottom: 6px"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 1fr); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E6A78; text-align: center; padding-bottom: 6px"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
 <div style="display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px">
 <sc-for list="{{m0Days}}" as="d" hint-placeholder-count="35"><button type="button" class="pj-day" aria-label="{{d.aria}}" aria-pressed="{{d.pressed}}" aria-disabled="{{d.dis}}" tabindex="{{d.tab}}" onClick="{{d.pick}}" style="height: 40px; border: 0; padding: 0; font: inherit; font-size: 14px; background: {{d.bg}}; color: {{d.fg}}; cursor: {{d.cur}}; visibility: {{d.vis}}; box-shadow: {{d.ring}}; text-decoration: {{d.strike}}">{{d.label}}</button></sc-for>
 </div>
 </div>
 <div style="flex: 1 1 260px">
 <p style="margin: 0 0 12px; font-size: 16px; text-align: center">{{m1Title}}</p>
-<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 1fr); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7684; text-align: center; padding-bottom: 6px"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 1fr); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E6A78; text-align: center; padding-bottom: 6px"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
 <div style="display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px">
 <sc-for list="{{m1Days}}" as="d" hint-placeholder-count="35"><button type="button" class="pj-day" aria-label="{{d.aria}}" aria-pressed="{{d.pressed}}" aria-disabled="{{d.dis}}" tabindex="{{d.tab}}" onClick="{{d.pick}}" style="height: 40px; border: 0; padding: 0; font: inherit; font-size: 14px; background: {{d.bg}}; color: {{d.fg}}; cursor: {{d.cur}}; visibility: {{d.vis}}; box-shadow: {{d.ring}}; text-decoration: {{d.strike}}">{{d.label}}</button></sc-for>
 </div>
@@ -224,6 +225,7 @@ input,select,textarea,button{font:inherit;color:#021932}
 <div class="ct-field ct-full"><label class="ct-label" for="ct-phone">Phone</label><input id="ct-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+356 7900 0000" value="{{phone}}" onInput="{{on_phone}}" aria-invalid="{{inv_phone}}"><sc-if value="{{err_phone}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add your phone number with the country code, for example +356 7900 0000.</p></sc-if></div>
 <div class="ct-field ct-full"><label class="ct-label" for="ct-msg">Luggage, pets or anything else <small>(optional)</small></label><textarea id="ct-msg" rows="4" value="{{msg}}" onInput="{{on_msg}}"></textarea></div>
 <div class="ct-hp" aria-hidden="true"><label for="ct-website">Website</label><input id="ct-website" type="text" tabindex="-1" autocomplete="off" value="{{website}}" onInput="{{on_website}}"></div>
+<div class="ct-full"><div class="pj-consent" data-invalid="{{inv_consent}}"><button type="button" role="checkbox" id="ct-consent" aria-required="true" aria-checked="{{consentOn}}" aria-labelledby="ct-consent-l" onClick="{{toggleConsent}}"><span aria-hidden="true"></span></button><p id="ct-consent-l"><span onClick="{{toggleConsent}}">I agree to the</span> <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</p></div><sc-if value="{{err_consent}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please tick the box to continue.</p></sc-if></div>
 <sc-if value="{{sendError}}" hint-placeholder-val="{{ false }}"><p class="ct-alert ct-full" role="alert">{{sendError}}</p></sc-if>
 <div class="ct-submit ct-full"><button type="submit" class="ct-btn" disabled="{{sending}}">{{chBtn}}</button><p class="ct-note">Flying in the next 48 hours? <a href="https://wa.me/35679001629">Message us on WhatsApp</a>. Want a price first? <a href="Charter.dc.html#estimate">Get an instant estimate</a>.</p></div>
 </form>
@@ -288,14 +290,15 @@ _submit(e) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) err.email = 1;
   if (!/^\+\d[\d\s().-]{6,}$/.test(phone) || phone.replace(/\D/g, '').length < 8) err.phone = 1;
   if (adv && msg.length < 10) err.msg = 1;
-  const order = adv ? ['name', 'email', 'phone', 'msg'] : ['from', 'to', 'dep', 'ret', 'name', 'email', 'phone'];
+  if (!st.consent) err.consent = 1;
+  const order = adv ? ['name', 'email', 'phone', 'msg', 'consent'] : ['from', 'to', 'dep', 'ret', 'name', 'email', 'phone', 'consent'];
   const first = order.find((k) => err[k]);
   if (first) { this.setState({ err, sendError: '' }); this._focus('ct-' + first); return; }
   const TOPIC = this._topics().find((x) => x.id === st.topic) || this._topics()[0];
   const body = adv
     ? { source: 'contact', name, email, phone, subject: TOPIC.subject, message: msg, details: {} }
     : { source: 'quote', subject: 'Flight request', name, email, phone, message: msg, details: { route: from + ' → ' + to, trip: st.ret ? 'Return' : 'One way', date: st.dep, returnDate: st.ret || '', passengers: String(st.pax) } };
-  Object.assign(body, { website: st.website || '', startedAt: this._t0, page: window.location.pathname, utm: this._utm() });
+  Object.assign(body, { consent: true, website: st.website || '', startedAt: this._t0, page: window.location.pathname, utm: this._utm() });
   this.setState({ sending: true, sendError: '', err: {} });
   fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     .then((r) => r.json().then((j) => ({ ok: r.ok, j })))
@@ -376,7 +379,7 @@ _topics() { return [
   { id: 'aoc', label: 'AOC certification in Malta', subject: 'AOC certification in Malta' },
   { id: 'other', label: 'Other', subject: 'Other' } ]; }
 
-constructor(props) { super(props); this.state = { mode: 'advisory', topic: 'acquisition', name: '', email: '', phone: '', msg: '', from: '', to: '', dep: '', ret: '', pax: 2, website: '', err: {}, sent: false, sending: false, sendError: '' }; }
+constructor(props) { super(props); this.state = { mode: 'advisory', topic: 'acquisition', name: '', email: '', phone: '', msg: '', from: '', to: '', dep: '', ret: '', pax: 2, website: '', consent: false, err: {}, sent: false, sending: false, sendError: '' }; }
 componentDidMount() {
   try { const h = (window.location.hash || '').replace('#', '').toLowerCase(); const q = new URLSearchParams(window.location.search); const k = h || (q.get('type') || q.get('topic') || '').toLowerCase();
     if (k === 'flight' || k === 'charter') this.setState({ mode: 'charter' });
@@ -417,6 +420,8 @@ const short = (n) => String(n).replace(/\s+International Airport$/i, '').replace
   out['blur_' + k] = () => setTimeout(() => { if (this.state.open === k) this.setState({ open: '' }); }, 150);
 });
 Object.assign(out, this._cal());
+out.consentOn = st.consent ? 'true' : 'false'; out.err_consent = !!E.consent; out.inv_consent = E.consent ? 'true' : 'false';
+out.toggleConsent = () => { const err = Object.assign({}, this.state.err); delete err.consent; this.setState({ consent: !this.state.consent, err }); };
 ['name', 'email', 'phone', 'msg', 'from', 'to', 'dep', 'ret'].forEach((k) => { out[k] = st[k]; out['on_' + k] = setv(k); out['err_' + k] = !!E[k]; out['inv_' + k] = E[k] ? 'true' : 'false'; });
 return out;
 }

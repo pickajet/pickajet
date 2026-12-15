@@ -9,7 +9,7 @@ const METRICS = [['visitors', 'Visitors'], ['views', 'Page views'], ['leads', 'L
 const SOURCE_NAMES = { direct: 'Direct or typed in', 'google.com': 'Google search', 'google-ads': 'Google Ads', 'bing.com': 'Bing', 'duckduckgo.com': 'DuckDuckGo', 'linkedin.com': 'LinkedIn', 'lnkd.in': 'LinkedIn', 'instagram.com': 'Instagram', 'l.instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'm.facebook.com': 'Facebook', 'l.facebook.com': 'Facebook', 't.co': 'X (Twitter)', 'chatgpt.com': 'ChatGPT', 'claude.ai': 'Claude', 'perplexity.ai': 'Perplexity' };
 const DEVICE_NAMES = { mobile: 'Phone', desktop: 'Computer', tablet: 'Tablet' };
 const PAGE_NAMES = { '/': 'Homepage', '/advisory': 'Advisory', '/owner-oversight': 'Owner Oversight', '/charter': 'Charter', '/insights': 'Insights', '/about': 'About', '/contact': 'Contact' };
-const pageName = (p) => PAGE_NAMES[p] || p.replace(/^\/charter\/destinations\//, 'Charter to ').replace(/^\/insights\//, 'Article: ').replace(/-/g, ' ');
+const pageName = (p) => p === '(other)' ? 'Addresses that are not pages' : PAGE_NAMES[p] || p.replace(/^\/charter\/destinations\//, 'Charter to ').replace(/^\/insights\//, 'Article: ').replace(/-/g, ' ');
 let regions = null;
 const countryName = (c) => { try { regions = regions || new Intl.DisplayNames(['en-GB'], { type: 'region' }); return regions.of(c) || c; } catch { return c; } };
 

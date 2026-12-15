@@ -8,9 +8,29 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // the scheduled-publishing check reads the posts and the build time at run time
-  outputFileTracingIncludes: { '/api/cron/publish': ['./content/posts/**', './generated/build.json'], '/api/admin/overview': ['./content/posts/**', './generated/build.json'] },
+  outputFileTracingIncludes: { '/api/t': ['./content/posts/**', './content/legal/**'], '/api/cron/publish': ['./content/posts/**', './generated/build.json'], '/api/admin/overview': ['./content/posts/**', './generated/build.json'] },
   async headers() {
+    // Content-Security-Policy: the site loads scripts, styles, fonts and data only from itself, cannot be framed
+    // by another site, and its forms can only post back to itself. Inline scripts stay allowed because Next.js
+    // writes each page's data inline. If a third-party script or embed is ever added, its host must be listed here.
+    const dev = process.env.NODE_ENV !== 'production';
+    const csp = [
+      "default-src 'self'",
+      `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data:",
+      `connect-src 'self'${dev ? ' ws: wss:' : ''}`,
+      "media-src 'self'",
+      "frame-src 'self'",
+      "frame-ancestors 'self'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "object-src 'none'",
+      ...(dev ? [] : ['upgrade-insecure-requests']),
+    ].join('; ');
     const security = [
+      { key: 'Content-Security-Policy', value: csp },
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },

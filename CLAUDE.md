@@ -110,3 +110,13 @@ The GitHub App's callback address stays `https://<site>/api/keystatic/github/oau
 ## Still to do
 
 - Connecting Linear is planned. Keys go in Vercel environment variables, never in the code.
+
+## Forms, consent and security (December 2026)
+- Every form has a box to accept the Privacy Policy and Terms (`.pj-consent`, a `role="checkbox"` button). `/api/leads` refuses anything without `consent: true` and stores `lead.consent.at`; the dashboard and the CSV export show it. A new form must send it.
+- Confirmation emails go to an unverified address, so they carry no free text and nothing link-like (`echo`, `safeTrip`, `firstName` in lib/admin/email.js), and each address gets at most three a day (`allowCopy`). The team's own notification still has everything.
+- The dashboard asks GitHub once an hour whether the signed-in person can still write to the repo (`RECHECK` in lib/admin/session.js); if not, they are signed out.
+- Content-Security-Policy is set in next.config.mjs: everything loads from the site itself. A third-party script, font, embed or API call from the browser needs its host added there.
+- The leads CSV puts an apostrophe before cells that would run as formulas (`csvSafe`).
+- Analytics counts only real pages by name (others as "(other)"), and a day's record is capped at 1,500 totals.
+- The estimator's airport list loads on first use of From or To (`_loadAirports`), not with the page. scripts for these edits: /home/claude/scripts/consent_lazy.py.
+- Long article titles use `seoTitle` for search; descriptions are cut to about 158 characters (`clip` in lib/posts.js).

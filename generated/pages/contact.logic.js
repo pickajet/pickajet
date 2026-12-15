@@ -15,14 +15,15 @@ _submit(e) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) err.email = 1;
   if (!/^\+\d[\d\s().-]{6,}$/.test(phone) || phone.replace(/\D/g, '').length < 8) err.phone = 1;
   if (adv && msg.length < 10) err.msg = 1;
-  const order = adv ? ['name', 'email', 'phone', 'msg'] : ['from', 'to', 'dep', 'ret', 'name', 'email', 'phone'];
+  if (!st.consent) err.consent = 1;
+  const order = adv ? ['name', 'email', 'phone', 'msg', 'consent'] : ['from', 'to', 'dep', 'ret', 'name', 'email', 'phone', 'consent'];
   const first = order.find((k) => err[k]);
   if (first) { this.setState({ err, sendError: '' }); this._focus('ct-' + first); return; }
   const TOPIC = this._topics().find((x) => x.id === st.topic) || this._topics()[0];
   const body = adv
     ? { source: 'contact', name, email, phone, subject: TOPIC.subject, message: msg, details: {} }
     : { source: 'quote', subject: 'Flight request', name, email, phone, message: msg, details: { route: from + ' → ' + to, trip: st.ret ? 'Return' : 'One way', date: st.dep, returnDate: st.ret || '', passengers: String(st.pax) } };
-  Object.assign(body, { website: st.website || '', startedAt: this._t0, page: window.location.pathname, utm: this._utm() });
+  Object.assign(body, { consent: true, website: st.website || '', startedAt: this._t0, page: window.location.pathname, utm: this._utm() });
   this.setState({ sending: true, sendError: '', err: {} });
   fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     .then((r) => r.json().then((j) => ({ ok: r.ok, j })))
@@ -103,7 +104,7 @@ _topics() { return [
   { id: 'aoc', label: 'AOC certification in Malta', subject: 'AOC certification in Malta' },
   { id: 'other', label: 'Other', subject: 'Other' } ]; }
 
-constructor(props) { super(props); this.state = { mode: 'advisory', topic: 'acquisition', name: '', email: '', phone: '', msg: '', from: '', to: '', dep: '', ret: '', pax: 2, website: '', err: {}, sent: false, sending: false, sendError: '' }; }
+constructor(props) { super(props); this.state = { mode: 'advisory', topic: 'acquisition', name: '', email: '', phone: '', msg: '', from: '', to: '', dep: '', ret: '', pax: 2, website: '', consent: false, err: {}, sent: false, sending: false, sendError: '' }; }
 componentDidMount() {
   try { const h = (window.location.hash || '').replace('#', '').toLowerCase(); const q = new URLSearchParams(window.location.search); const k = h || (q.get('type') || q.get('topic') || '').toLowerCase();
     if (k === 'flight' || k === 'charter') this.setState({ mode: 'charter' });
@@ -144,6 +145,8 @@ const short = (n) => String(n).replace(/\s+International Airport$/i, '').replace
   out['blur_' + k] = () => setTimeout(() => { if (this.state.open === k) this.setState({ open: '' }); }, 150);
 });
 Object.assign(out, this._cal());
+out.consentOn = st.consent ? 'true' : 'false'; out.err_consent = !!E.consent; out.inv_consent = E.consent ? 'true' : 'false';
+out.toggleConsent = () => { const err = Object.assign({}, this.state.err); delete err.consent; this.setState({ consent: !this.state.consent, err }); };
 ['name', 'email', 'phone', 'msg', 'from', 'to', 'dep', 'ret'].forEach((k) => { out[k] = st[k]; out['on_' + k] = setv(k); out['err_' + k] = !!E[k]; out['inv_' + k] = E[k] ? 'true' : 'false'; });
 return out;
 }

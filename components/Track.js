@@ -17,8 +17,24 @@ function send(data) {
   } catch (e) {}
 }
 
+// A row of cards that scrolls sideways on phones has to be reachable from a keyboard too.
+function swipeRows() {
+  try {
+    document.querySelectorAll('div[style*="border-top:2px solid #D4B668"][style*="grid-template-columns:repeat(2, minmax(0, 1fr))"], .pj-pgrid, table').forEach((el) => {
+      const scrolls = el.scrollWidth > el.clientWidth + 4;
+      if (scrolls && !el.hasAttribute('tabindex') && !el.querySelector('a[href], button, input')) { el.setAttribute('tabindex', '0'); el.setAttribute('data-pj-swipe', '1'); if (!el.getAttribute('role')) { el.setAttribute('role', 'group'); if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', 'Scrollable row'); } }
+      else if (!scrolls && el.getAttribute('data-pj-swipe')) { el.removeAttribute('tabindex'); el.removeAttribute('data-pj-swipe'); }
+    });
+  } catch (e) {}
+}
+
 export default function Track() {
   const path = usePathname();
+  useEffect(() => {
+    const t = setTimeout(swipeRows, 400);
+    window.addEventListener('resize', swipeRows);
+    return () => { clearTimeout(t); window.removeEventListener('resize', swipeRows); };
+  }, [path]);
   useEffect(() => {
     if (!path || path.startsWith('/admin')) return;
     const d = { p: path };

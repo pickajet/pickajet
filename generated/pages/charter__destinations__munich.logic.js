@@ -4,20 +4,21 @@ _utm() { try { const q = new URLSearchParams(window.location.search); const o = 
 _q(a) { return a ? a.code + ' · ' + String(a.name).replace(/\s+International Airport$/i, '').replace(/\s+Airport$/i, '') : ''; }
 _unlock(asQuote) { const st = this.state; if (st.unlocked) { if (asQuote) this._sendLead(st.gateName, st.gateEmail, st.gatePhone, "quote"); return; } const n = (st.gateName || '').trim(), m = (st.gateEmail || '').trim(), p = (st.gatePhone || '').trim();
   const errDep = !st.depDate || st.depDate < (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })(); const errRet = st.trip === 'return' && (!st.retDate || st.retDate < st.depDate); const errBudget = false; const errPet = !!st.pets && (st.petDesc || '').trim().length < 3; const errName = n.length < 2 || !/\s/.test(n), errEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m), errPhone = !!p && (!/^\+?[\d\s().-]{7,20}$/.test(p) || p.replace(/\D/g, '').length < 7);
-  const errAir = !st.from || !st.to; if (errAir || errDep || errRet || errPet || errName || errEmail || errPhone || errBudget) { this.setState({ errDep, errRet, errPet, errName, errEmail, errPhone, errBudget, quoteErr: !!asQuote }); if (asQuote) { try { const t = errDep || errRet || errPet ? document.querySelector("section button.pj-field[aria-haspopup]") : (document.getElementById("pj-gate-name") || {}).form; t && t.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} } } else { this.setState({ unlocked: true, gateName: n, gateEmail: m, gatePhone: p, errName: false, errEmail: false, errPhone: false }); this._sendLead(n, m, p, asQuote ? "quote" : "estimate"); } }
+  const errAir = !st.from || !st.to; const errConsent = !st.consent; if (errAir || errDep || errRet || errPet || errName || errEmail || errPhone || errBudget || errConsent) { this.setState({ errDep, errRet, errPet, errName, errEmail, errPhone, errBudget, errConsent, quoteErr: !!asQuote }); if (asQuote) { try { const t = errDep || errRet || errPet ? document.querySelector("section button.pj-field[aria-haspopup]") : (document.getElementById("pj-gate-name") || {}).form; t && t.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} } } else { this.setState({ unlocked: true, gateName: n, gateEmail: m, gatePhone: p, errName: false, errEmail: false, errPhone: false }); this._sendLead(n, m, p, asQuote ? "quote" : "estimate"); } }
 _sendLead(n, m, p, kind) { kind = kind || "estimate"; const isQ = kind === "quote"; if (isQ) this.setState({ quoteBusy: true, quoteErr: false, quoteFail: false, quoteMsg: '' }); try { const st = this.state; const L = this._lead || {}; const bl = { 'u10': 'Under €10,000', '10-25': '€10,000–25,000', '25-50': '€25,000–50,000', '50+': 'Over €50,000', 'unsure': 'Not sure yet' }[st.budget] || st.budget || '';
-  fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: kind, subject: isQ ? 'Flight request' : '', name: n, email: m, phone: p, website: st.gateHp || '', startedAt: this._t0, page: window.location.pathname, utm: this._utm(), details: Object.assign({}, L, { budget: bl }) }) })
+  fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: kind, consent: true, subject: isQ ? 'Flight request' : '', name: n, email: m, phone: p, website: st.gateHp || '', startedAt: this._t0, page: window.location.pathname, utm: this._utm(), details: Object.assign({}, L, { budget: bl }) }) })
    .then((r) => r.json()).then((j) => { if (isQ) { this.setState(j && j.ok ? { quoteBusy: false, quoteSent: true, unlocked: true } : { quoteBusy: false, quoteFail: true, quoteMsg: (j && j.error) || '' }); } else if (j && j.copySent) this.setState({ copySent: true }); }).catch(() => { if (isQ) this.setState({ quoteBusy: false, quoteFail: true }); }); } catch (e) { if (isQ) this.setState({ quoteBusy: false, quoteFail: true }); } }
 
-constructor(props) { super(props); this.state = Object.assign({ active: "estimate" }, { sent: false, unlocked: false, gateName: '', gateEmail: '', gatePhone: '', errName: false, errEmail: false, errPhone: false, budget: '', errBudget: false, pets: false, petDesc: '', errPet: false, depDate: '', retDate: '', calOpen: false, calPick: 'dep', calMonth: '', errDep: false, errRet: false, gateHp: '', isReturn: false, pax: 2, cat: 'light', trip: 'oneway', rangeCat: 'light', data: null, loadErr: false, from: null, to: { code: 'MUC', name: "Munich Airport", place: 'Munich, Germany', lat: 48.354, lon: 11.786 }, fromQuery: '', toQuery: "MUC · Munich", fromOpen: false, toOpen: false }); }
+constructor(props) { super(props); this.state = Object.assign({ active: "estimate" }, { sent: false, unlocked: false, gateName: '', gateEmail: '', gatePhone: '', errName: false, errEmail: false, errPhone: false, budget: '', errBudget: false, pets: false, petDesc: '', errPet: false, depDate: '', retDate: '', calOpen: false, calPick: 'dep', calMonth: '', errDep: false, errRet: false, gateHp: '', consent: false, errConsent: false, isReturn: false, pax: 2, cat: 'light', trip: 'oneway', rangeCat: 'light', data: null, loadErr: false, from: null, to: { code: 'MUC', name: "Munich Airport", place: 'Munich, Germany', lat: 48.354, lon: 11.786 }, fromQuery: '', toQuery: "MUC · Munich", fromOpen: false, toOpen: false }); }
 componentDidMount() {
 const ids = ["estimate", "range", "process", "pets", "ownership", "destinations"];
 try {
 this._io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) this.setState({ active: e.target.id }); }); }, { rootMargin: '-35% 0px -60% 0px' });
 ids.forEach((id) => { const el = document.getElementById(id); if (el) this._io.observe(el); });
 } catch (err) {}
-fetch('/assets/86ded3cc83007894a088b945724ae7fd.json').then((r) => r.json()).then((rows) => this.setState({ data: rows })).catch(() => this.setState({ loadErr: true }));
 }
+// The airport list is large, so it is fetched the first time someone uses From or To, not with the page.
+_loadAirports() { if (this._ap) return; this._ap = true; fetch('/assets/86ded3cc83007894a088b945724ae7fd.json').then((r) => r.json()).then((rows) => this.setState({ data: rows, loadErr: false })).catch(() => { this._ap = false; this.setState({ loadErr: true }); }); }
 componentWillUnmount() { if (this._io) this._io.disconnect(); }
 
 renderVals() {
@@ -110,8 +111,8 @@ return {
  sent: !!s.sent, notSent: !s.sent, isReturn: !!s.isReturn,
  toggleReturn: () => this.setState({ isReturn: !s.isReturn }), send: () => this.setState({ sent: true }), reset: () => this.setState({ sent: false }),
  fromQuery: s.fromQuery, toQuery: s.toQuery, fromLabel: A.place ? A.name + ' — ' + A.place : A.name, toLabel: B.place ? B.name + ' — ' + B.place : B.name,
- onFromInput: (e) => this.setState({ fromQuery: e.target.value, fromOpen: true }), onToInput: (e) => this.setState({ toQuery: e.target.value, toOpen: true }),
- onFromFocus: (e) => { e.target.select && e.target.select(); this.setState({ fromOpen: true }); }, onToFocus: (e) => { e.target.select && e.target.select(); this.setState({ toOpen: true }); },
+ onFromInput: (e) => { this._loadAirports(); this.setState({ fromQuery: e.target.value, fromOpen: true }); }, onToInput: (e) => { this._loadAirports(); this.setState({ toQuery: e.target.value, toOpen: true }); },
+ onFromFocus: (e) => { this._loadAirports(); e.target.select && e.target.select(); this.setState({ fromOpen: true }); }, onToFocus: (e) => { this._loadAirports(); e.target.select && e.target.select(); this.setState({ toOpen: true }); },
  onFromBlur: () => setTimeout(() => this.setState({ fromOpen: false, fromQuery: this._q(this.state.from) }), 150),
  onToBlur: () => setTimeout(() => this.setState({ toOpen: false, toQuery: this._q(this.state.to) }), 150),
  fromOpen: s.fromOpen && (s.fromQuery || '').trim().length >= 2, toOpen: s.toOpen && (s.toQuery || '').trim().length >= 2,
@@ -127,6 +128,7 @@ return {
  hasDates: !!s.depDate, dateLabel: (() => { const f = (v, y) => new Date(v + 'T00:00:00').toLocaleDateString('en-GB', y ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }); if (!s.depDate) return ''; if (s.trip !== 'return' || !s.retDate) return f(s.depDate, true); return (s.depDate.slice(0, 4) === s.retDate.slice(0, 4) ? f(s.depDate, false) : f(s.depDate, true)) + ' – ' + f(s.retDate, true); })(),
  gateThanks: s.copySent ? 'Thank you. A copy is on its way to ' + s.gateEmail + '.' : 'Thank you. We have your details and will be in touch shortly.', gateHp: s.gateHp, onGateHp: (e) => this.setState({ gateHp: e.target.value }),
  errName: !!s.errName, errEmail: !!s.errEmail, errPhone: !!s.errPhone,
+ errConsent: !!s.errConsent, invConsent: s.errConsent ? 'true' : 'false', consentOn: s.consent ? 'true' : 'false', toggleConsent: () => this.setState({ consent: !this.state.consent, errConsent: false }),
  invName: s.errName ? 'true' : 'false', invEmail: s.errEmail ? 'true' : 'false', invPhone: s.errPhone ? 'true' : 'false',
  bdName: s.errName ? '#F3C9C0' : '#D9DDE0', bdEmail: s.errEmail ? '#F3C9C0' : '#D9DDE0', bdPhone: s.errPhone ? '#F3C9C0' : '#D9DDE0',
  onGateName: (e) => this.setState({ gateName: e.target.value, errName: false }),
@@ -173,11 +175,11 @@ return {
   const errF = !!s.errDep || (isRet && !!s.errRet);
   return {
    owPressed: isRet ? 'false' : 'true', rtPressed: isRet ? 'true' : 'false',
-   owLine: isRet ? 'transparent' : '#021932', rtLine: isRet ? '#021932' : 'transparent', owColor: isRet ? '#6B7684' : '#021932', rtColor: isRet ? '#021932' : '#6B7684',
+   owLine: isRet ? 'transparent' : '#021932', rtLine: isRet ? '#021932' : 'transparent', owColor: isRet ? '#5E6A78' : '#021932', rtColor: isRet ? '#021932' : '#5E6A78',
    fromPlace: noFrom ? 'Choose a departure airport' : (A.place || A.name), toPlace: noTo ? 'Choose a destination' : (B.place || B.name),
    swap: () => { const st = this.state; this.setState({ from: st.to, to: st.from, fromQuery: this._q(st.to), toQuery: this._q(st.from) }); },
    paxSub: s.pax === 1 ? 'Passenger' : 'Adults and children',
-   datesTitle: isRet ? 'Departure and return' : 'Departure date', datesValue: value, datesColor: s.depDate ? '#021932' : '#6B7684',
+   datesTitle: isRet ? 'Departure and return' : 'Departure date', datesValue: value, datesColor: s.depDate ? '#021932' : '#5E6A78',
    datesSub: isRet ? (nights ? nights + (nights === 1 ? ' night' : ' nights') + ' away' : s.depDate ? 'Now choose your return date' : 'Choose both dates') : (s.depDate ? 'One way' : 'Choose a date'),
    datesBorder: errF ? '#A3412F' : s.calOpen ? '#021932' : '#C9CFD4', datesInvalid: errF ? 'true' : 'false', errDatesField: errF,
    datesErrMsg: !s.depDate ? (isRet ? 'Please choose your departure and return dates.' : 'Please choose a departure date.') : 'Please choose a return date.',

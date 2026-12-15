@@ -38,8 +38,8 @@ function Latest({ posts = [] }) {
     <section className="reveal" style={{ ...W, padding: '136px 40px 128px' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24 }}>
         <div>
-          <p style={{ margin: '0 0 22px', display: 'flex', alignItems: 'center', gap: 12, fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#6B7684' }}><span aria-hidden="true" style={{ width: 7, height: 7, background: '#D4B668', display: 'inline-block' }} />Insights</p>
-          <h2 style={{ margin: 0, fontSize: 50, lineHeight: 1.06, fontWeight: 400, letterSpacing: '-0.02em' }}>Resources<br /><span style={{ fontWeight: 300, color: 'rgba(2,25,50,0.42)' }}>from operational experience.</span></h2>
+          <p style={{ margin: '0 0 22px', display: 'flex', alignItems: 'center', gap: 12, fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#5E6A78' }}><span aria-hidden="true" style={{ width: 7, height: 7, background: '#D4B668', display: 'inline-block' }} />Insights</p>
+          <h2 style={{ margin: 0, fontSize: 50, lineHeight: 1.06, fontWeight: 400, letterSpacing: '-0.02em' }}>Resources<br /><span style={{ fontWeight: 300, color: 'rgba(2,25,50,0.5)' }}>from operational experience.</span></h2>
         </div>
         <a href="/insights" className="pj-allink">All insights<span aria-hidden="true" className="pj-circ" style={{ flex: 'none', width: 44, height: 44, borderRadius: '50%', border: `1px solid ${NAVY}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Arrow /></span></a>
       </div>
@@ -53,8 +53,9 @@ function Latest({ posts = [] }) {
 // Insights page: featured post, then every post with topic filters.
 function Insights({ posts = [], categories = [] }) {
   const [filter, setFilter] = useState('all');
-  const [limit, setLimit] = useState(10);
-  const pick = (id) => { setFilter(id); setLimit(10); };
+  const STEP = 9; // three full rows of three
+  const [limit, setLimit] = useState(STEP);
+  const pick = (id) => { setFilter(id); setLimit(STEP); };
   const featured = posts.find((p) => p.featured) || posts[0];
   const filters = useMemo(() => {
     const has = (fn) => posts.some(fn);
@@ -104,7 +105,7 @@ function Insights({ posts = [], categories = [] }) {
         {shown.length > limit ? (
           <div className="pj-more">
             <p>Showing {limit} of {shown.length}</p>
-            <button type="button" className="pj-more-btn" onClick={() => setLimit(limit + 10)}>Show {Math.min(10, shown.length - limit)} more</button>
+            <button type="button" className="pj-more-btn" onClick={() => setLimit(limit + STEP)}>Show {Math.min(STEP, shown.length - limit)} more</button>
           </div>
         ) : null}
       </section>
@@ -124,7 +125,7 @@ function ctaFor(post) {
 }
 function Cta({ c, end }) {
   return (
-    <aside className={'pj-cta' + (end ? ' pj-cta-end' : '')} aria-label={c.title}>
+    <aside className={'pj-cta' + (end ? ' pj-cta-end' : '')} aria-label={end ? c.endTitle : c.title}>
       <p className="pj-cta-eb">{c.eyebrow}</p>
       <p className="pj-cta-t">{end ? c.endTitle : c.title}</p>
       <p className="pj-cta-x">{end ? c.endText : c.text}</p>
