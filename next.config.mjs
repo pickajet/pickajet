@@ -13,14 +13,16 @@ const nextConfig = {
     // Content-Security-Policy: the site loads scripts, styles, fonts and data only from itself, cannot be framed
     // by another site, and its forms can only post back to itself. Inline scripts stay allowed because Next.js
     // writes each page's data inline. If a third-party script or embed is ever added, its host must be listed here.
+    // The one third party is Google Analytics, which components/Consent.js loads only after a visitor accepts cookies.
+    const ga = 'https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com';
     const dev = process.env.NODE_ENV !== 'production';
     const csp = [
       "default-src 'self'",
-      `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
+      `script-src 'self' 'unsafe-inline' https://*.googletagmanager.com${dev ? " 'unsafe-eval'" : ''}`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      `connect-src 'self'${dev ? ' ws: wss:' : ''}`,
+      `connect-src 'self' ${ga}${dev ? ' ws: wss:' : ''}`,
       "media-src 'self'",
       "frame-src 'self'",
       "frame-ancestors 'self'",
