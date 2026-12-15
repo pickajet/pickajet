@@ -9,7 +9,7 @@ html, body { overflow-x: clip; }
 }
 @media (max-width: 900px) {
   /* stack multi-column grids; keep calendars, numbered rows and label/value lists */
-  [style*="grid-template-columns"]:not([style*="grid-template-columns:repeat(7"]):not([style*="grid-template-columns:44px"]):not([style*="grid-template-columns:48px"]):not([style*="grid-template-columns:52px"]):not([style*="grid-template-columns:56px"]):not([style*="grid-template-columns:64px"]):not([style*="grid-template-columns:72px"]):not([style*="grid-template-columns:auto 1fr"]):not([style*="grid-template-columns:minmax(0, 1fr) auto"]):not([style*="grid-template-columns:92px"]):not([style*="grid-template-columns:22px"]) {
+  [style*="grid-template-columns"]:not([style*="repeat(7"]):not([style*="grid-template-columns:44px"]):not([style*="grid-template-columns:48px"]):not([style*="grid-template-columns:52px"]):not([style*="grid-template-columns:56px"]):not([style*="grid-template-columns:64px"]):not([style*="grid-template-columns:72px"]):not([style*="grid-template-columns:auto 1fr"]):not([style*="grid-template-columns:minmax(0, 1fr) auto"]):not([style*="grid-template-columns:92px"]):not([style*="grid-template-columns:22px"]) {
     grid-template-columns: minmax(0, 1fr) !important;
   }
   [style*="grid-column"] { grid-column: auto !important; }
@@ -524,4 +524,50 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (max-width: 900px) {
   .pj-scard .pj-tint:not(#_) { background: rgba(2,25,50,0.88) !important; }
   .pj-scard span[style*="border:1px solid rgba(255,255,255,0.35)"] { border-color: rgba(255,255,255,0.55) !important; }
+}
+/* Scroll-in fade: on phones a section is fully shown as soon as it enters, not a fifth of the way in */
+@media (max-width: 900px) { .reveal { animation-range: entry 0% entry 35% !important; } }
+
+@media (max-width: 900px) {
+  /* date picker: one month at a time on phones (the arrows step through months) */
+  [role="dialog"] div[style*="260px"] + div[style*="260px"] { display: none !important; }
+  [role="dialog"][style*="width"] { padding: 18px 16px 14px !important; }
+
+  /* estimator: the dark estimate panel runs straight into the next dark section */
+  section#estimate:not(#_) { padding-bottom: 0 !important; }
+
+  /* Owner Oversight: hangar photo sits close to "Preserving the asset" */
+  div[style*="padding:110px 40px 0"]:has(> img), div[style*="padding:110px 40px 0"]:has(img) { padding: 40px 20px 0 !important; }
+  section[style*="padding:72px 40px 110px"] { padding-top: 32px !important; }
+
+  /* "Every charter begins with a conversation": the same thin grey dividers as the rest of the site */
+  ol[style*="minmax(260px"] > li[style*="border-top:2px solid #021932"] { border-top: 1px solid #C9CFD4 !important; padding-top: 18px !important; }
+  ol[style*="minmax(260px"]:has(> li[style*="border-top:2px solid #021932"]) { gap: 24px !important; margin-top: 32px !important; }
+
+  /* pets: the caption sits above the photo instead of covering the dog */
+  div[style*="position:relative"]:has(> div[style*="position:absolute"][style*="left:24px;bottom:24px;right:24px"]) { display: flex; flex-direction: column; }
+  div[style*="position:absolute"][style*="left:24px;bottom:24px;right:24px"] { position: static !important; order: -1; padding: 14px 16px !important; }
+
+  /* homepage service cards: label, title, one paragraph and the arrow; tagline and tags stay on desktop */
+  .pj-scard span[style*="margin-top:14px;font-size:15px"], .pj-scard span[style*="margin-top:22px;display:flex;flex-wrap:wrap"] { display: none !important; }
+  .pj-scard span[style*="padding-top:40px"] { padding-top: 18px !important; }
+  .pj-scard > span[style*="min-height:340px"] { min-height: 0 !important; padding: 24px 20px !important; gap: 12px !important; }
+  .pj-scard .pj-circ:not(#_) { width: 40px !important; height: 40px !important; }
+  a.pj-scard { min-height: 0 !important; }
+
+  /* team: no big gap after the last person */
+  section[style*="padding:0 40px 128px"]:not(#_) { padding-bottom: 24px !important; }
+  section[style*="padding:0 40px 128px"] + section:not(#_) { padding-top: 48px !important; }
+  article:has(> img[style*="aspect-ratio:3 / 4"]) > a { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 900px) {
+  /* date picker: same width as the date field it opens from */
+  [role="dialog"][style*="width:640px"]:not(#_) { width: 100% !important; max-width: none !important; left: 0 !important; right: auto !important; box-sizing: border-box; }
+}
+@media (max-width: 900px) {
+  /* Owner Oversight: the hangar photo's own section */
+  section[style*="padding:110px 40px 0"]:has(> img):not(#_):not(#__) { padding: 32px 20px 0 !important; }
+  section[style*="padding:110px 40px 0"]:has(> img) + section[style*="padding:72px 40px 110px"]:not(#_):not(#__) { padding-top: 28px !important; }
+  /* date picker: same width as the date field it opens from */
+  [role="dialog"][aria-label="Choose travel dates"]:not(#_):not(#__) { width: 100% !important; max-width: none !important; left: 0 !important; box-sizing: border-box; }
 }
