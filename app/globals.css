@@ -427,3 +427,95 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     display: flex !important; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 52px; padding: 14px 20px !important; font-size: 16px !important;
   }
 }
+
+/* =====================================================================================
+   Phone type scale and second-pass fixes. One set of sizes for the whole site on phones:
+   headline 36 · section title 28 · item title 20 · lead 17 · body 16 · labels 11–12.
+   ===================================================================================== */
+@media (max-width: 900px) {
+  h1:not(#_):not(#__) { font-size: 36px !important; line-height: 1.12 !important; }
+  h2:not(#_):not(#__) { font-size: 28px !important; line-height: 1.2 !important; letter-spacing: -0.01em !important; }
+  h3:not(#_):not(#__), dl > div[style*="grid-template-columns:60px"] > dt:not(#_):not(#__) { font-size: 20px !important; line-height: 1.3 !important; }
+  /* title-like text that isn't a heading tag (card titles, step titles, numbered items) */
+  :is(p, span, a, div)[style*="font-size:2"]:not([style*="font-size:2px"]):not(#_) { font-size: 20px !important; line-height: 1.35 !important; }
+  /* body text */
+  p:is([style*="font-size:17px"], [style*="font-size:18px"], [style*="font-size:19px"], [style*="font-size:16px"]):not(#_) { font-size: 16px !important; line-height: 1.6 !important; }
+  section.pj-hero p:not([style*="text-transform:uppercase"]):not(#_):not(#__), section.pj-hero-s p:not([style*="text-transform:uppercase"]):not(#_):not(#__) { font-size: 17px !important; }
+  dl > div[style*="grid-template-columns:60px"] > dd:not(#_) { font-size: 16px !important; line-height: 1.6 !important; }
+  /* readability: regular weight for paragraphs, brighter text on dark backgrounds */
+  p[style*="font-weight:300"]:not([style*="font-size:4"]):not([style*="font-size:5"]):not([style*="font-size:6"]):not([style*="font-size:7"]):not([style*="font-size:9"]) { font-weight: 400 !important; }
+  :is(p, span)[style*="color:rgba(255,255,255,0.6"]:not([style*="text-transform:uppercase"]),
+  :is(p, span)[style*="color:rgba(255,255,255,0.7"]:not([style*="text-transform:uppercase"]),
+  :is(p, span)[style*="color:rgba(255,255,255,0.8"]:not([style*="text-transform:uppercase"]) { color: rgba(255,255,255,0.88) !important; }
+
+  /* swipe rows keep the page's 20px side margin when they snap */
+  section:has(.pj-allink) .pj-pgrid, .pj-prose ~ * .pj-pgrid, .pj-prose .pj-pgrid,
+  ul[style*="grid-template-columns"]:has(> li > a.pj-dest),
+  div[style*="border-top:2px solid #D4B668"][style*="grid-template-columns:repeat(2, minmax(0, 1fr))"] { scroll-padding-inline: 20px; }
+  div[style*="border-top:2px solid #D4B668"][style*="grid-template-columns:repeat(2, minmax(0, 1fr))"]:not(#_) { margin-left: -20px; padding-left: 20px; }
+
+  /* homepage hero: "Not sure where to start?" is its own row, no long side bar */
+  section a[href="/contact"][style*="border-left:1px solid rgba(255,255,255,0.22)"],
+  section a[href*="Enquiry"][style*="border-left:1px solid rgba(255,255,255,0.22)"] {
+    border-left: 0 !important; border-top: 1px solid rgba(255,255,255,0.22); margin-top: 22px; padding: 18px 0 0 !important;
+  }
+  div[style*="margin-top:96px"][style*="border-top:1px solid rgba(255,255,255,0.22)"] { margin-top: 36px !important; }
+  div[style*="margin-top:96px"][style*="border-top:1px solid rgba(255,255,255,0.22)"] > a { padding-top: 16px !important; }
+
+  /* "Our process": step titles straight under the controls, example photo after */
+  div[style*="grid-template-columns:minmax(0, 1.25"]:has(> ol) > ol { order: -1; }
+  div[style*="grid-template-columns:minmax(0, 1.25"]:has(> ol) { margin-top: 8px !important; gap: 24px !important; }
+  div[style*="grid-template-columns:minmax(0, 1.25"]:has(> ol) > ol button { padding: 16px 0 !important; }
+
+  /* adviser tags fill each row */
+  div[style*="flex-wrap:wrap"][style*="gap:8px"] > span[style*="padding:8px 14px"] { flex: 1 1 auto; text-align: center; }
+
+  /* team: small portrait, name and role beside it, the bio full width below */
+  article:has(> img[style*="aspect-ratio:3 / 4"]):not(#_):not(#__),
+  article[style*="grid-template-columns:minmax(0, 300px)"]:not(#_):not(#__) {
+    display: grid !important; grid-template-columns: 72px minmax(0, 1fr) !important; column-gap: 16px !important; row-gap: 0 !important; align-items: center !important;
+  }
+  article:has(> img[style*="aspect-ratio:3 / 4"]) > img:not(#_), article[style*="grid-template-columns:minmax(0, 300px)"] > img:not(#_) {
+    float: none !important; width: 72px !important; height: 72px; aspect-ratio: 1 / 1 !important; margin: 0 !important; grid-row: 1 / span 2; grid-column: 1;
+  }
+  article[style*="grid-template-columns:minmax(0, 300px)"] > div { display: contents; }
+  article:is(:has(> img[style*="aspect-ratio:3 / 4"]), [style*="grid-template-columns:minmax(0, 300px)"]) :is(h3):not(#_):not(#__) { grid-column: 2; grid-row: 1; align-self: end; margin: 0 !important; font-size: 20px !important; }
+  article:is(:has(> img[style*="aspect-ratio:3 / 4"]), [style*="grid-template-columns:minmax(0, 300px)"]) h3 + p:not(#_):not(#__) { grid-column: 2; grid-row: 2; align-self: start; margin: 4px 0 0 !important; font-size: 11px !important; line-height: 1.45 !important; letter-spacing: 0.14em; text-transform: uppercase; }
+  article:is(:has(> img[style*="aspect-ratio:3 / 4"]), [style*="grid-template-columns:minmax(0, 300px)"]) h3 + p ~ *:not(#_):not(#__) { grid-column: 1 / -1; clear: none; padding-top: 0; margin-top: 14px !important; }
+  section[style*="padding:0 40px 128px"] { padding-bottom: 56px !important; }
+}
+@media (max-width: 900px) {
+  /* quotes and statement paragraphs: one size */
+  :is(p, blockquote)[style*="font-size:3"]:not([style*="font-size:3px"]):not(#_):not(#__) { font-size: 22px !important; line-height: 1.4 !important; }
+}
+@media (max-width: 900px) {
+  /* list titles stay small labels under the type scale */
+  h3[style*="margin:0 0 14px"][style*="font-size:19px"]:has(+ ul):not(#_):not(#__):not(#___) { font-size: 12px !important; line-height: 1.4 !important; }
+}
+@media (max-width: 900px) {
+  /* display words and numbers: one size */
+  p[style*="font-size:128px"]:not([style*="-webkit-text-stroke"]):not(#_), p[style*="font-size:92px"]:not(#_) { font-size: 52px !important; }
+  /* big statements and card headlines that aren't heading tags: section-title size */
+  :is(p, span):is([style*="font-size:4"], [style*="font-size:5"], [style*="font-size:6"]):not([style*="font-size:4px"]):not([style*="font-size:5px"]):not([style*="font-size:6px"]):not(#_):not(#__) {
+    font-size: 28px !important; line-height: 1.2 !important; letter-spacing: -0.01em !important;
+  }
+  .pj-pc-title:not(#_) { font-size: 20px !important; line-height: 1.3 !important; }
+  /* small text: 14 and 12 only */
+  :is(p, span, a, li, div)[style*="font-size:15px"]:not([style*="border:1px solid"]):not(#_) { font-size: 14px !important; }
+  :is(p, span, a, li, div)[style*="font-size:13px"]:not(#_) { font-size: 12px !important; }
+  .pj-pc-label:not(#_):not(#__) { font-size: 11px !important; }
+  :is(span, input, button)[style*="font-size:18px"]:not(#_) { font-size: 17px !important; }
+}
+@media (max-width: 900px) {
+  .pj-allink:not(#_) { font-size: 14px !important; }
+  footer div[style*="flex-direction:column"][style*="gap:10px"] > a:not(#_) { font-size: 14px !important; }
+  footer div[style*="gap:28px"][style*="font-size:14px"]:not(#_) { font-size: 12px !important; }
+  .pj-pc-sum:not(#_) { font-size: 16px !important; line-height: 1.6 !important; }
+  .pj-prose :is(p, li):not(#_) { font-size: 17px !important; line-height: 1.7 !important; }
+}
+@media (max-width: 900px) {
+  /* last stragglers onto the scale: 14 for controls and figures, 12 for form labels and captions */
+  .pj-pc-more:not(#_), .pj-chip:not(#_), section#estimate aside dl :is(dt, dd):not(#_), button[style*="padding:0 0 14px"]:not(#_), button[style*="font-size:15px"]:not(#_) { font-size: 14px !important; }
+  button[style*="background:#021932"][style*="padding:17px 30px"]:not(#_), form button[type="submit"]:not(#_) { font-size: 16px !important; }
+  label[style*="font-size:13px"]:not(#_), legend[style*="font-size:13px"]:not(#_), figcaption:not(#_), .pj-eyebrow:not(#_):not(#__) { font-size: 12px !important; }
+}
