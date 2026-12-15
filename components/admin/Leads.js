@@ -143,8 +143,8 @@ export function LeadDetail({ id }) {
             <div className="pa-card-h"><h2>folk CRM</h2></div>
             <div className="pa-card-b" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <p className="pa-small" style={{ margin: 0 }}>{l.folk ? l.folk.message : 'Not sent to folk yet.'}</p>
-              {!l.folk || !['created', 'exists'].includes(l.folk.status) || (l.source === 'quote' && !l.folk.dealId) ? <button className="pa-btn ghost" type="button" disabled={busy} onClick={() => patch({ folk: 'send' }, 'Sent to folk.')} style={{ alignSelf: 'flex-start' }}>{l.folk && ['created', 'exists'].includes(l.folk.status) ? 'Create the deal in folk' : 'Send to folk'}</button> : null}
-              <p className="pa-small pa-muted" style={{ margin: 0 }}>A person already in folk is never changed.</p>
+              {!l.folk || !['created', 'exists'].includes(l.folk.status) || ((l.source === 'quote' || l.source === 'contact') && !l.folk.dealId) ? <button className="pa-btn ghost" type="button" disabled={busy} onClick={() => patch({ folk: 'send' }, 'Sent to folk.')} style={{ alignSelf: 'flex-start' }}>{l.folk && ['created', 'exists'].includes(l.folk.status) ? 'Create the deal in folk' : 'Send to folk'}</button> : null}
+              <p className="pa-small pa-muted" style={{ margin: 0 }}>A contact is created once; later requests are added to the same record.</p>
             </div>
           </section>
           <section className="pa-card">
