@@ -13,8 +13,9 @@ _submit(e) {
   if (!adv) { if (from.length < 2) err.from = 1; if (to.length < 2) err.to = 1; if (!st.dep || st.dep < this._today()) err.dep = 1; if (st.ret && st.dep && st.ret < st.dep) err.ret = 1; }
   if (name.length < 2) err.name = 1;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) err.email = 1;
-  if (phone && phone.replace(/\D/g, '').length < 7) err.phone = 1;
-  const order = adv ? ['name', 'email', 'phone'] : ['from', 'to', 'dep', 'ret', 'name', 'email', 'phone'];
+  if (!/^\+\d[\d\s().-]{6,}$/.test(phone) || phone.replace(/\D/g, '').length < 8) err.phone = 1;
+  if (adv && msg.length < 10) err.msg = 1;
+  const order = adv ? ['name', 'email', 'phone', 'msg'] : ['from', 'to', 'dep', 'ret', 'name', 'email', 'phone'];
   const first = order.find((k) => err[k]);
   if (first) { this.setState({ err, sendError: '' }); this._focus('ct-' + first); return; }
   const TOPIC = this._topics().find((x) => x.id === st.topic) || this._topics()[0];
@@ -29,17 +30,16 @@ _submit(e) {
     .catch(() => this.setState({ sending: false, sendError: 'Sorry, that did not send. Please try again, or message us on WhatsApp at +356 7900 1629.' }));
 }
 _topics() { return [
-  { id: 'own', label: 'Should we own an aircraft?', subject: 'Should we own an aircraft?' },
-  { id: 'buy', label: 'Buying an aircraft', subject: 'How to buy and own an aircraft' },
-  { id: 'oversight', label: 'An aircraft we already own', subject: 'Reviewing current arrangements' },
+  { id: 'acquisition', label: 'Acquisition', subject: 'Acquisition' },
+  { id: 'oversight', label: 'Owner oversight', subject: 'Owner oversight' },
   { id: 'aoc', label: 'AOC certification in Malta', subject: 'AOC certification in Malta' },
-  { id: 'unsure', label: 'Not sure yet', subject: 'Not sure yet' } ]; }
+  { id: 'other', label: 'Other', subject: 'Other' } ]; }
 
-constructor(props) { super(props); this.state = { mode: 'advisory', topic: 'own', name: '', email: '', phone: '', msg: '', from: '', to: '', dep: '', ret: '', pax: 2, website: '', err: {}, sent: false, sending: false, sendError: '' }; }
+constructor(props) { super(props); this.state = { mode: 'advisory', topic: 'acquisition', name: '', email: '', phone: '', msg: '', from: '', to: '', dep: '', ret: '', pax: 2, website: '', err: {}, sent: false, sending: false, sendError: '' }; }
 componentDidMount() {
   try { const h = (window.location.hash || '').replace('#', '').toLowerCase(); const q = new URLSearchParams(window.location.search); const k = h || (q.get('type') || q.get('topic') || '').toLowerCase();
     if (k === 'flight' || k === 'charter') this.setState({ mode: 'charter' });
-    else if (['own', 'buy', 'oversight', 'aoc', 'unsure'].includes(k)) this.setState({ mode: 'advisory', topic: k }); } catch (e) {}
+    else { const map = { own: 'acquisition', buy: 'acquisition', acquisition: 'acquisition', oversight: 'oversight', aoc: 'aoc', other: 'other', unsure: 'other' }; if (map[k]) this.setState({ mode: 'advisory', topic: map[k] }); } } catch (e) {}
 }
 renderVals() {
 if (!this._t0) this._t0 = Date.now();

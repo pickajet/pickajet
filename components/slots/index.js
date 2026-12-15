@@ -53,6 +53,8 @@ function Latest({ posts = [] }) {
 // Insights page: featured post, then every post with topic filters.
 function Insights({ posts = [], categories = [] }) {
   const [filter, setFilter] = useState('all');
+  const [limit, setLimit] = useState(10);
+  const pick = (id) => { setFilter(id); setLimit(10); };
   const featured = posts.find((p) => p.featured) || posts[0];
   const filters = useMemo(() => {
     const has = (fn) => posts.some(fn);
@@ -70,7 +72,7 @@ function Insights({ posts = [], categories = [] }) {
   useEffect(() => {
     const go = () => {
       if (window.location.hash !== '#case-studies') return;
-      setFilter('case');
+      pick('case');
       requestAnimationFrame(() => document.getElementById('all')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     };
     go();
@@ -92,20 +94,64 @@ function Insights({ posts = [], categories = [] }) {
         </div>
         <div role="tablist" aria-label="Filter by topic" className="pj-filters">
           {filters.map((f) => (
-            <button key={f.id} type="button" role="tab" aria-selected={f.id === active.id} onClick={() => setFilter(f.id)} className={'pj-chip' + (f.id === active.id ? ' on' : '')}>{f.label}</button>
+            <button key={f.id} type="button" role="tab" aria-selected={f.id === active.id} onClick={() => pick(f.id)} className={'pj-chip' + (f.id === active.id ? ' on' : '')}>{f.label}</button>
           ))}
         </div>
         <div className="pj-pgrid" style={{ marginTop: 40 }}>
-          {shown.map((p) => <Card key={p.slug} p={p} />)}
+          {shown.slice(0, limit).map((p) => <Card key={p.slug} p={p} />)}
         </div>
+        {shown.length > limit ? (
+          <div className="pj-more">
+            <p>Showing {limit} of {shown.length}</p>
+            <button type="button" className="pj-more-btn" onClick={() => setLimit(limit + 10)}>Show {Math.min(10, shown.length - limit)} more</button>
+          </div>
+        ) : null}
       </section>
     </>
   );
 }
 
+// What an article should lead the reader to, from its subject.
+const DESTS = [['St Moritz', 'st-moritz'], ['Courchevel', 'courchevel'], ['Gstaad', 'gstaad'], ['Innsbruck', 'innsbruck'], ['Chambéry', 'chambery'], ['Geneva', 'geneva'], ['Zurich', 'zurich'], ['Milan', 'milan'], ['Paris', 'paris'], ['London', 'london'], ['Prague', 'prague'], ['Amsterdam', 'amsterdam'], ['Brussels', 'brussels'], ['Cannes', 'cannes'], ['Dubai', 'dubai'], ['Frankfurt', 'frankfurt'], ['Ibiza', 'ibiza'], ['Luxembourg', 'luxembourg'], ['Malta', 'malta'], ['Munich', 'munich'], ['Nice', 'nice'], ['Mallorca', 'palma-de-mallorca'], ['Palma', 'palma-de-mallorca'], ['Riyadh', 'riyadh']];
+function ctaFor(post) {
+  const t = post.title || '';
+  if (post.service === 'oversight') return { kind: 'oversight', eyebrow: 'Owner Oversight', title: 'Already own an aircraft?', endTitle: 'Get an independent view of your aircraft.', endText: 'Costs, operator performance and aircraft care, reviewed for the owner. We reply within 24 hours.', text: 'Get an independent view of what it costs, how the operator is performing and how it is looked after.', primary: ['Review my aircraft', '/contact#oversight'], secondary: ['How oversight works', '/owner-oversight'] };
+  if (post.service === 'advisory' || post.category === 'ownership-advisory') return { kind: 'advisory', eyebrow: 'Advisory', title: 'Weighing an aircraft decision?', endTitle: 'Talk your decision through with an adviser.', endText: 'Tell us what you are considering. We reply within 24 hours, with a written scope and fee before any work begins.', text: 'Talk it through with an adviser. We reply within 24 hours, and nothing starts until you agree a written scope and fee.', primary: ['Speak to an adviser', '/contact#acquisition'], secondary: ['How advisory works', '/advisory'] };
+  const d = DESTS.find(([n]) => t.includes(n));
+  if (d) return { kind: 'charter', eyebrow: 'Private charter', title: `Flying to ${d[0] === 'Palma' ? 'Mallorca' : d[0]}?`, endTitle: `Ready to plan your flight to ${d[0] === 'Palma' ? 'Mallorca' : d[0]}?`, endText: 'Get an indicative price now, or send us your dates and we will come back with aircraft options within 24 hours.', text: 'See an indicative price for your route in under a minute, then let us find the right aircraft.', primary: ['Estimate your flight', `/charter/destinations/${d[1]}#estimate`], secondary: ['Request a flight', '/contact#flight'] };
+  return { kind: 'charter', eyebrow: 'Private charter', title: 'Planning a flight?', endTitle: 'Ready to plan your trip?', endText: 'Get an indicative price now, or send us your dates and we will come back with aircraft options within 24 hours.', text: 'See an indicative price for your route in under a minute, then let us find the right aircraft.', primary: ['Estimate your flight', '/charter#estimate'], secondary: ['Request a flight', '/contact#flight'] };
+}
+function Cta({ c, end }) {
+  return (
+    <aside className={'pj-cta' + (end ? ' pj-cta-end' : '')} aria-label={c.title}>
+      <p className="pj-cta-eb">{c.eyebrow}</p>
+      <p className="pj-cta-t">{end ? c.endTitle : c.title}</p>
+      <p className="pj-cta-x">{end ? c.endText : c.text}</p>
+      <div className="pj-cta-b">
+        <a href={c.primary[1]} className="pj-cta-p">{c.primary[0]} <Arrow /></a>
+        <a href={c.secondary[1]} className="pj-cta-s">{c.secondary[0]}</a>
+        {end && c.kind === 'charter' ? <a href="https://wa.me/35679001629" className="pj-cta-s">WhatsApp +356 7900 1629</a> : null}
+      </div>
+    </aside>
+  );
+}
+// Splits the article so a short call to action sits about a third of the way in, before a section heading.
+function splitBody(content) {
+  const kids = content && Array.isArray(content.children) ? content.children : null;
+  if (!kids || kids.length < 8) return null;
+  const isH = (n) => n && (n.name === 'h2' || n.name === 'h3');
+  const target = Math.round(kids.length * 0.35);
+  let at = -1;
+  for (let i = Math.max(3, target - 3); i < kids.length - 3; i++) { if (isH(kids[i])) { at = i; break; } }
+  if (at < 0) at = target;
+  return [kids.slice(0, at), kids.slice(at)];
+}
+
 // Article / case study page.
 function Article({ post, content, related = [] }) {
   if (!post) return null;
+  const c = ctaFor(post);
+  const parts = splitBody(content);
   return (
     <>
       <section className="grain" style={{ backgroundColor: NAVY, color: '#FFFFFF' }}>
@@ -121,7 +167,8 @@ function Article({ post, content, related = [] }) {
         <div className="pj-art-cover"><img src={post.cover} srcSet={post.coverSet || undefined} sizes="(max-width: 1240px) 100vw, 1200px" alt={post.coverAlt} fetchPriority="high" /></div>
       </div>
       <article className="pj-prose">
-        {Markdoc.renderers.react(content, React)}
+        {parts ? <>{Markdoc.renderers.react(parts[0], React)}<Cta c={c} />{Markdoc.renderers.react(parts[1], React)}</> : Markdoc.renderers.react(content, React)}
+        <Cta c={c} end />
         <p className="pj-back"><a href="/insights">← Back to Insights</a></p>
       </article>
       {related.length ? (
@@ -135,10 +182,10 @@ function Article({ post, content, related = [] }) {
       <section className="grain" style={{ backgroundColor: NAVY, color: '#FFFFFF' }}>
         <div style={{ ...W, padding: '112px 40px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 40 }}>
           <div style={{ maxWidth: 720 }}>
-            <h2 style={{ margin: 0, fontSize: 48, lineHeight: 1.1, fontWeight: 400, letterSpacing: '-0.02em' }}>{post.caseStudy && post.label.includes('Charter') ? 'Planning a flight?' : 'Have a decision in front of you?'}</h2>
-            <p style={{ margin: '20px 0 0', fontSize: 19, lineHeight: 1.7, color: 'rgba(255,255,255,0.85)' }}>Tell us what you need. We reply within 24 hours.</p>
+            <h2 style={{ margin: 0, fontSize: 48, lineHeight: 1.1, fontWeight: 400, letterSpacing: '-0.02em' }}>{c.kind === 'charter' ? 'Ready when you are.' : 'Have a decision in front of you?'}</h2>
+            <p style={{ margin: '20px 0 0', fontSize: 19, lineHeight: 1.7, color: 'rgba(255,255,255,0.85)' }}>{c.kind === 'charter' ? 'Tell us the route, dates and passengers. We reply within 24 hours.' : 'Tell us what you need. We reply within 24 hours.'}</p>
           </div>
-          <a href={post.caseStudy && post.label.includes('Charter') ? '/charter' : '/contact'} className="pj-btn-light">{post.caseStudy && post.label.includes('Charter') ? 'Get a charter estimate' : 'Speak to an adviser'} <Arrow /></a>
+          <a href={c.kind === 'charter' ? '/contact#flight' : c.primary[1]} className="pj-btn-light">{c.kind === 'charter' ? 'Request a flight' : c.primary[0]} <Arrow /></a>
         </div>
       </section>
     </>

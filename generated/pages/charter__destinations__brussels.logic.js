@@ -1,14 +1,15 @@
 import DCLogic from '../../runtime/DCLogic';
 export default class Component extends DCLogic {
 _utm() { try { const q = new URLSearchParams(window.location.search); const o = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'].forEach((k) => { if (q.get(k)) o[k] = q.get(k); }); return o; } catch (e) { return {}; } }
+_q(a) { return a ? a.code + ' · ' + String(a.name).replace(/\s+International Airport$/i, '').replace(/\s+Airport$/i, '') : ''; }
 _unlock(asQuote) { const st = this.state; if (st.unlocked) { if (asQuote) this._sendLead(st.gateName, st.gateEmail, st.gatePhone, "quote"); return; } const n = (st.gateName || '').trim(), m = (st.gateEmail || '').trim(), p = (st.gatePhone || '').trim();
   const errDep = !st.depDate || st.depDate < (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })(); const errRet = st.trip === 'return' && (!st.retDate || st.retDate < st.depDate); const errBudget = false; const errPet = !!st.pets && (st.petDesc || '').trim().length < 3; const errName = n.length < 2 || !/\s/.test(n), errEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m), errPhone = !!p && (!/^\+?[\d\s().-]{7,20}$/.test(p) || p.replace(/\D/g, '').length < 7);
-  if (errDep || errRet || errPet || errName || errEmail || errPhone || errBudget) { this.setState({ errDep, errRet, errPet, errName, errEmail, errPhone, errBudget, quoteErr: !!asQuote }); if (asQuote) { try { const t = errDep || errRet || errPet ? document.querySelector("section button.pj-field[aria-haspopup]") : (document.getElementById("pj-gate-name") || {}).form; t && t.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} } } else { this.setState({ unlocked: true, gateName: n, gateEmail: m, gatePhone: p, errName: false, errEmail: false, errPhone: false }); this._sendLead(n, m, p, asQuote ? "quote" : "estimate"); } }
+  const errAir = !st.from || !st.to; if (errAir || errDep || errRet || errPet || errName || errEmail || errPhone || errBudget) { this.setState({ errDep, errRet, errPet, errName, errEmail, errPhone, errBudget, quoteErr: !!asQuote }); if (asQuote) { try { const t = errDep || errRet || errPet ? document.querySelector("section button.pj-field[aria-haspopup]") : (document.getElementById("pj-gate-name") || {}).form; t && t.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} } } else { this.setState({ unlocked: true, gateName: n, gateEmail: m, gatePhone: p, errName: false, errEmail: false, errPhone: false }); this._sendLead(n, m, p, asQuote ? "quote" : "estimate"); } }
 _sendLead(n, m, p, kind) { kind = kind || "estimate"; const isQ = kind === "quote"; if (isQ) this.setState({ quoteBusy: true, quoteErr: false, quoteFail: false }); try { const st = this.state; const L = this._lead || {}; const bl = { 'u10': 'Under €10,000', '10-25': '€10,000–25,000', '25-50': '€25,000–50,000', '50+': 'Over €50,000', 'unsure': 'Not sure yet' }[st.budget] || st.budget || '';
   fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: kind, subject: isQ ? 'Flight request' : '', name: n, email: m, phone: p, website: st.gateHp || '', startedAt: this._t0, page: window.location.pathname, utm: this._utm(), details: Object.assign({}, L, { budget: bl }) }) })
    .then((r) => r.json()).then((j) => { if (isQ) { this.setState(j && j.ok ? { quoteBusy: false, quoteSent: true, unlocked: true } : { quoteBusy: false, quoteFail: true }); } else if (j && j.copySent) this.setState({ copySent: true }); }).catch(() => { if (isQ) this.setState({ quoteBusy: false, quoteFail: true }); }); } catch (e) { if (isQ) this.setState({ quoteBusy: false, quoteFail: true }); } }
 
-constructor(props) { super(props); this.state = Object.assign({ active: "estimate" }, { sent: false, unlocked: false, gateName: '', gateEmail: '', gatePhone: '', errName: false, errEmail: false, errPhone: false, budget: '', errBudget: false, pets: false, petDesc: '', errPet: false, depDate: '', retDate: '', calOpen: false, calPick: 'dep', calMonth: '', errDep: false, errRet: false, gateHp: '', isReturn: false, pax: 2, cat: 'light', trip: 'oneway', rangeCat: 'light', data: null, loadErr: false, from: { code: 'MLA', name: 'Malta International Airport', place: 'Valletta, Malta', lat: 35.857, lon: 14.478 }, to: { code: 'BRU', name: "Brussels Airport", place: 'Brussels, Belgium', lat: 50.901, lon: 4.484 }, fromQuery: 'MLA · Malta', toQuery: "BRU · Brussels", fromOpen: false, toOpen: false }); }
+constructor(props) { super(props); this.state = Object.assign({ active: "estimate" }, { sent: false, unlocked: false, gateName: '', gateEmail: '', gatePhone: '', errName: false, errEmail: false, errPhone: false, budget: '', errBudget: false, pets: false, petDesc: '', errPet: false, depDate: '', retDate: '', calOpen: false, calPick: 'dep', calMonth: '', errDep: false, errRet: false, gateHp: '', isReturn: false, pax: 2, cat: 'light', trip: 'oneway', rangeCat: 'light', data: null, loadErr: false, from: null, to: { code: 'BRU', name: "Brussels Airport", place: 'Brussels, Belgium', lat: 50.901, lon: 4.484 }, fromQuery: '', toQuery: "BRU · Brussels", fromOpen: false, toOpen: false }); }
 componentDidMount() {
 const ids = ["estimate", "range", "process", "pets", "ownership", "destinations"];
 try {
@@ -31,7 +32,7 @@ const CATS = [
  { id:'heavy', name:'Heavy jet', seats:'Up to 13 seats', example:'Falcon 2000', max:13, range:6500, speed:820, hi:14000 },
  { id:'ulr', name:'Ultra-long-range', seats:'Up to 14 seats', example:'Global 6000', max:14, range:11000, speed:850, hi:18000 } ];
 const R = Math.PI / 180, ER = 6371;
-const A = s.from, B = s.to;
+const MLA0 = { code: 'MLA', name: 'Malta International Airport', place: 'Valletta, Malta', lat: 35.857, lon: 14.478 }; const noFrom = !s.from, noTo = !s.to, missing = noFrom || noTo; const A = s.from || s.to || MLA0, B = s.to || A;
 const ap = (row) => ({ code: row[1] || row[0], name: row[2], place: [row[3], row[4]].filter(Boolean).join(', '), lat: row[5], lon: row[6] });
 const search = (q) => {
   if (!s.data) return [];
@@ -54,7 +55,7 @@ const sugs = (side) => search(s[side + 'Query']).map((row) => { const a = ap(row
 const fromSugs = s.fromOpen ? sugs('from') : [], toSugs = s.toOpen ? sugs('to') : [];
 const loadingMsg = s.loadErr ? 'Airport list unavailable. Try again shortly.' : (s.data ? 'No airport found. Try a city or a three-letter code.' : 'Loading airports…');
 const dist = (p, q) => { const h = Math.sin((q.lat - p.lat) * R / 2) ** 2 + Math.cos(p.lat * R) * Math.cos(q.lat * R) * Math.sin((q.lon - p.lon) * R / 2) ** 2; return 2 * ER * Math.asin(Math.sqrt(h)); };
-const same = A.code === B.code && A.lat === B.lat;
+const same = missing || (A.code === B.code && A.lat === B.lat);
 const km = Math.round(dist(A, B) * 1.05);
 const fits = (c) => s.pax <= c.max && km <= c.range;
 let cat = CATS.find((c) => c.id === s.cat);
@@ -111,8 +112,8 @@ return {
  fromQuery: s.fromQuery, toQuery: s.toQuery, fromLabel: A.place ? A.name + ' — ' + A.place : A.name, toLabel: B.place ? B.name + ' — ' + B.place : B.name,
  onFromInput: (e) => this.setState({ fromQuery: e.target.value, fromOpen: true }), onToInput: (e) => this.setState({ toQuery: e.target.value, toOpen: true }),
  onFromFocus: (e) => { e.target.select && e.target.select(); this.setState({ fromOpen: true }); }, onToFocus: (e) => { e.target.select && e.target.select(); this.setState({ toOpen: true }); },
- onFromBlur: () => setTimeout(() => this.setState({ fromOpen: false, fromQuery: this.state.from.code + ' · ' + String(this.state.from.name).replace(/\s+International Airport$/i, '').replace(/\s+Airport$/i, '') }), 150),
- onToBlur: () => setTimeout(() => this.setState({ toOpen: false, toQuery: this.state.to.code + ' · ' + String(this.state.to.name).replace(/\s+International Airport$/i, '').replace(/\s+Airport$/i, '') }), 150),
+ onFromBlur: () => setTimeout(() => this.setState({ fromOpen: false, fromQuery: this._q(this.state.from) }), 150),
+ onToBlur: () => setTimeout(() => this.setState({ toOpen: false, toQuery: this._q(this.state.to) }), 150),
  fromOpen: s.fromOpen && (s.fromQuery || '').trim().length >= 2, toOpen: s.toOpen && (s.toQuery || '').trim().length >= 2,
  fromSugs, toSugs, fromNone: fromSugs.length === 0, toNone: toSugs.length === 0, loadingMsg,
  pax: s.pax, paxDown: () => this.setState({ pax: Math.max(1, s.pax - 1) }), paxUp: () => this.setState({ pax: Math.min(14, s.pax + 1) }),
@@ -173,8 +174,8 @@ return {
   return {
    owPressed: isRet ? 'false' : 'true', rtPressed: isRet ? 'true' : 'false',
    owLine: isRet ? 'transparent' : '#021932', rtLine: isRet ? '#021932' : 'transparent', owColor: isRet ? '#6B7684' : '#021932', rtColor: isRet ? '#021932' : '#6B7684',
-   fromPlace: A.place || A.name, toPlace: B.place || B.name,
-   swap: () => { const st = this.state; this.setState({ from: st.to, to: st.from, fromQuery: st.to.code + ' · ' + String(st.to.name).replace(/\s+International Airport$/i, '').replace(/\s+Airport$/i, ''), toQuery: st.from.code + ' · ' + String(st.from.name).replace(/\s+International Airport$/i, '').replace(/\s+Airport$/i, '') }); },
+   fromPlace: noFrom ? 'Choose a departure airport' : (A.place || A.name), toPlace: noTo ? 'Choose a destination' : (B.place || B.name),
+   swap: () => { const st = this.state; this.setState({ from: st.to, to: st.from, fromQuery: this._q(st.to), toQuery: this._q(st.from) }); },
    paxSub: s.pax === 1 ? 'Passenger' : 'Adults and children',
    datesTitle: isRet ? 'Departure and return' : 'Departure date', datesValue: value, datesColor: s.depDate ? '#021932' : '#6B7684',
    datesSub: isRet ? (nights ? nights + (nights === 1 ? ' night' : ' nights') + ' away' : s.depDate ? 'Now choose your return date' : 'Choose both dates') : (s.depDate ? 'One way' : 'Choose a date'),
@@ -196,7 +197,7 @@ return {
   const st = s, isR = st.trip === 'return'; const sh = (n) => String(n).replace(/\s+International Airport$/i, '').replace(/\s+Airport$/i, '');
   const f = (v) => new Date(v + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
   const lines = ['Hello Pickajet, I have an urgent charter request.', '',
-    'Route: ' + sh(A.name) + ' (' + A.code + ') → ' + sh(B.name) + ' (' + B.code + ')' + (isR ? ' (return)' : ' (one way)'),
+    (missing ? 'Route: ' + (noFrom ? 'to be confirmed' : sh(A.name) + ' (' + A.code + ')') + ' → ' + (noTo ? 'to be confirmed' : sh(B.name) + ' (' + B.code + ')') : 'Route: ' + sh(A.name) + ' (' + A.code + ') → ' + sh(B.name) + ' (' + B.code + ')') + (isR ? ' (return)' : ' (one way)'),
     'Date: ' + (st.depDate ? f(st.depDate) + (isR && st.retDate ? ', returning ' + f(st.retDate) : '') : 'as soon as possible'),
     'Passengers: ' + st.pax,
     'Aircraft: ' + cat.name]; if (st.pets) lines.push('Pets: ' + ((st.petDesc || '').trim() || 'yes, details to follow'));
@@ -215,10 +216,10 @@ return {
  petLabel: s.pets ? ((s.petDesc || '').trim() || 'Yes') : 'None',
  budgetOpts: [['u10', 'Under €10,000'], ['10-25', '€10,000–25,000'], ['25-50', '€25,000–50,000'], ['50+', 'Over €50,000'], ['unsure', 'Not sure yet']].map(([id, label]) => { const on = s.budget === id; return { label, checked: on ? 'true' : 'false', border: on ? '#D4B668' : 'rgba(255,255,255,0.3)', bg: on ? '#F7F8F9' : 'transparent', fg: on ? '#021932' : '#FFFFFF', pick: () => this.setState({ budget: id, errBudget: false }) }; }),
  errBudget: !!s.errBudget,
- same, hasEstimate: !same, km: km.toLocaleString('en-GB'), legTime: fmtT(legH), totalTime: fmtT(totH), high: eur(totH * cat.hi), catName: cat.name,
- aCode: A.code, bCode: B.code, mapLabel: 'Route map from ' + A.name + ' to ' + B.name,
+ same, sameMsg: missing ? (noFrom && noTo ? 'Choose where you are flying from and to, to see an estimate.' : (noFrom ? 'Choose where you are flying from to see an estimate.' : 'Choose your destination to see an estimate.')) : 'Choose two different airports to see an estimate.', hasEstimate: !same, km: km.toLocaleString('en-GB'), legTime: fmtT(legH), totalTime: fmtT(totH), high: eur(totH * cat.hi), catName: cat.name,
+ aCode: noFrom ? '' : A.code, bCode: noTo ? '' : B.code, mapLabel: 'Route map from ' + A.name + ' to ' + B.name,
  mapLeft: (-vx / vw * 100).toFixed(2), mapTop: (-vy / vh * 100).toFixed(2), mapW: (3000 / vw * 100).toFixed(2), mapH: (500 / vh * 100).toFixed(2),
- routePath, aX, aY, bX, bY, midX, midY,
+ routePath, aX: noFrom ? '-50' : aX, aY, bX: noTo ? '-50' : bX, bY, midX, midY,
  rangeFrom: A.code === 'MLA' ? 'Malta' : (A.place ? (A.place.split(',')[0] || A.code) : A.code),
  rangeCats: CATS.map((c) => ({ name: c.name, km: c.range.toLocaleString('en-GB'), pressed: c.id === rc.id ? 'true' : 'false', border: c.id === rc.id ? '#D4B668' : 'rgba(255,255,255,0.3)', bg: c.id === rc.id ? '#F7F8F9' : 'transparent', fg: c.id === rc.id ? '#021932' : '#FFFFFF', pick: () => this.setState({ rangeCat: c.id }) })),
  rings, rangeLabel: rc.name + ' nonstop range of about ' + rc.range.toLocaleString('en-GB') + ' km from ' + A.name,

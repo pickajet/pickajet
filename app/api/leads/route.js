@@ -1,7 +1,7 @@
 // Receives enquiries from the contact form and the charter estimator, and files them in the dashboard's leads inbox.
 import { NextResponse } from 'next/server';
 import { saveLead, newId, rateLimit, leadsConfigured } from '../../../lib/admin/leads.js';
-import { notifyTeam, sendEstimateCopy } from '../../../lib/admin/email.js';
+import { notifyTeam, sendEstimateCopy, sendEnquiryCopy } from '../../../lib/admin/email.js';
 export const dynamic = 'force-dynamic';
 
 const s = (v, n = 300) => (v == null ? '' : String(v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n));
@@ -38,7 +38,7 @@ export async function POST(req) {
   let stored = false;
   if (leadsConfigured()) { try { await saveLead(lead); stored = true; } catch (e) { console.error('[leads] save failed', e); } }
   else console.warn('[leads] inbox not set up; lead not stored', lead.id);
-  const results = await Promise.allSettled([notifyTeam(lead), (source === 'estimate' || source === 'quote') ? sendEstimateCopy(lead) : Promise.resolve({ sent: false })]);
+  const results = await Promise.allSettled([notifyTeam(lead), (source === 'estimate' || source === 'quote') ? sendEstimateCopy(lead) : source === 'contact' ? sendEnquiryCopy(lead) : Promise.resolve({ sent: false })]);
   const copySent = results[1].status === 'fulfilled' && results[1].value.sent;
   return NextResponse.json({ ok: true, stored, copySent });
 }

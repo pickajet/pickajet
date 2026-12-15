@@ -141,7 +141,7 @@ input,select,textarea,button{font:inherit;color:#021932}
 <div class="ct-card">
 <sc-if value="{{notSent}}" hint-placeholder-val="{ true }">
 <div class="ct-intent" role="radiogroup" aria-label="What do you need?">
-<button type="button" role="radio" class="ct-opt" aria-checked="{{advOn}}" onClick="{{showAdvisory}}"><span class="ct-opt-t">Advice</span><span class="ct-opt-s">Owning, buying, oversight or an AOC</span></button>
+<button type="button" role="radio" class="ct-opt" aria-checked="{{advOn}}" onClick="{{showAdvisory}}"><span class="ct-opt-t">Advice</span><span class="ct-opt-s">Advisory, acquisition, oversight</span></button>
 <button type="button" role="radio" class="ct-opt" aria-checked="{{chOn}}" onClick="{{showCharter}}"><span class="ct-opt-t">A private flight</span><span class="ct-opt-s">Charter with licensed operators</span></button>
 </div>
 <sc-if value="{{showAdv}}" hint-placeholder-val="{{ true }}">
@@ -149,8 +149,8 @@ input,select,textarea,button{font:inherit;color:#021932}
 <fieldset class="ct-fs ct-full"><legend class="ct-label">What would you like help with?</legend><div class="ct-chips" role="radiogroup" aria-label="What would you like help with?"><sc-for list="{{topics}}" as="t" hint-placeholder-count="5"><button type="button" role="radio" class="ct-chip" aria-checked="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></fieldset>
 <div class="ct-field ct-half"><label class="ct-label" for="ct-name">Full name</label><input id="ct-name" type="text" autocomplete="name" value="{{name}}" onInput="{{on_name}}" aria-invalid="{{inv_name}}"><sc-if value="{{err_name}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add your full name.</p></sc-if></div>
 <div class="ct-field ct-half"><label class="ct-label" for="ct-email">Email</label><input id="ct-email" type="email" autocomplete="email" inputmode="email" value="{{email}}" onInput="{{on_email}}" aria-invalid="{{inv_email}}"><sc-if value="{{err_email}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add a valid email address.</p></sc-if></div>
-<div class="ct-field ct-half"><label class="ct-label" for="ct-phone">Phone <small>(optional)</small></label><input id="ct-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="If you would rather we call" value="{{phone}}" onInput="{{on_phone}}" aria-invalid="{{inv_phone}}"><sc-if value="{{err_phone}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please check the phone number.</p></sc-if></div>
-<div class="ct-field ct-full"><label class="ct-label" for="ct-msg">A little context <small>(optional)</small></label><textarea id="ct-msg" rows="4" placeholder="For example, how often you fly, or the aircraft you have now." value="{{msg}}" onInput="{{on_msg}}"></textarea></div>
+<div class="ct-field ct-half"><label class="ct-label" for="ct-phone">Phone</label><input id="ct-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+356 7900 0000" value="{{phone}}" onInput="{{on_phone}}" aria-invalid="{{inv_phone}}"><sc-if value="{{err_phone}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add your phone number with the country code, for example +356 7900 0000.</p></sc-if></div>
+<div class="ct-field ct-full"><label class="ct-label" for="ct-msg">Tell us about the decision</label><textarea id="ct-msg" rows="4" placeholder="For example, the aircraft you are considering or have now, and how often you fly." value="{{msg}}" onInput="{{on_msg}}" aria-invalid="{{inv_msg}}"></textarea><sc-if value="{{err_msg}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add a few words about what you need.</p></sc-if></div>
 <div class="ct-hp" aria-hidden="true"><label for="ct-website">Website</label><input id="ct-website" type="text" tabindex="-1" autocomplete="off" value="{{website}}" onInput="{{on_website}}"></div>
 <sc-if value="{{sendError}}" hint-placeholder-val="{{ false }}"><p class="ct-alert ct-full" role="alert">{{sendError}}</p></sc-if>
 <div class="ct-submit ct-full"><button type="submit" class="ct-btn" disabled="{{sending}}">{{advBtn}}</button><p class="ct-note">We reply within 24 hours. Nothing starts until you agree a written scope and fee.</p></div>
@@ -165,7 +165,7 @@ input,select,textarea,button{font:inherit;color:#021932}
 <div class="ct-field ct-third ct-pax-f"><span class="ct-label" id="ct-pax-l">Passengers</span><div class="ct-pax" role="group" aria-labelledby="ct-pax-l"><button type="button" aria-label="Fewer passengers" onClick="{{paxDown}}">−</button><output aria-live="polite">{{pax}}</output><button type="button" aria-label="More passengers" onClick="{{paxUp}}">+</button></div></div>
 <div class="ct-field ct-half"><label class="ct-label" for="ct-name">Full name</label><input id="ct-name" type="text" autocomplete="name" value="{{name}}" onInput="{{on_name}}" aria-invalid="{{inv_name}}"><sc-if value="{{err_name}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add your full name.</p></sc-if></div>
 <div class="ct-field ct-half"><label class="ct-label" for="ct-email">Email</label><input id="ct-email" type="email" autocomplete="email" inputmode="email" value="{{email}}" onInput="{{on_email}}" aria-invalid="{{inv_email}}"><sc-if value="{{err_email}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add a valid email address.</p></sc-if></div>
-<div class="ct-field ct-full"><label class="ct-label" for="ct-phone">Phone <small>(optional)</small></label><input id="ct-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="For the quickest reply" value="{{phone}}" onInput="{{on_phone}}" aria-invalid="{{inv_phone}}"><sc-if value="{{err_phone}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please check the phone number.</p></sc-if></div>
+<div class="ct-field ct-full"><label class="ct-label" for="ct-phone">Phone</label><input id="ct-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+356 7900 0000" value="{{phone}}" onInput="{{on_phone}}" aria-invalid="{{inv_phone}}"><sc-if value="{{err_phone}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add your phone number with the country code, for example +356 7900 0000.</p></sc-if></div>
 <div class="ct-field ct-full"><label class="ct-label" for="ct-msg">Luggage, pets or anything else <small>(optional)</small></label><textarea id="ct-msg" rows="4" value="{{msg}}" onInput="{{on_msg}}"></textarea></div>
 <div class="ct-hp" aria-hidden="true"><label for="ct-website">Website</label><input id="ct-website" type="text" tabindex="-1" autocomplete="off" value="{{website}}" onInput="{{on_website}}"></div>
 <sc-if value="{{sendError}}" hint-placeholder-val="{{ false }}"><p class="ct-alert ct-full" role="alert">{{sendError}}</p></sc-if>
@@ -230,8 +230,9 @@ _submit(e) {
   if (!adv) { if (from.length < 2) err.from = 1; if (to.length < 2) err.to = 1; if (!st.dep || st.dep < this._today()) err.dep = 1; if (st.ret && st.dep && st.ret < st.dep) err.ret = 1; }
   if (name.length < 2) err.name = 1;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) err.email = 1;
-  if (phone && phone.replace(/\D/g, '').length < 7) err.phone = 1;
-  const order = adv ? ['name', 'email', 'phone'] : ['from', 'to', 'dep', 'ret', 'name', 'email', 'phone'];
+  if (!/^\+\d[\d\s().-]{6,}$/.test(phone) || phone.replace(/\D/g, '').length < 8) err.phone = 1;
+  if (adv && msg.length < 10) err.msg = 1;
+  const order = adv ? ['name', 'email', 'phone', 'msg'] : ['from', 'to', 'dep', 'ret', 'name', 'email', 'phone'];
   const first = order.find((k) => err[k]);
   if (first) { this.setState({ err, sendError: '' }); this._focus('ct-' + first); return; }
   const TOPIC = this._topics().find((x) => x.id === st.topic) || this._topics()[0];
@@ -246,17 +247,16 @@ _submit(e) {
     .catch(() => this.setState({ sending: false, sendError: 'Sorry, that did not send. Please try again, or message us on WhatsApp at +356 7900 1629.' }));
 }
 _topics() { return [
-  { id: 'own', label: 'Should we own an aircraft?', subject: 'Should we own an aircraft?' },
-  { id: 'buy', label: 'Buying an aircraft', subject: 'How to buy and own an aircraft' },
-  { id: 'oversight', label: 'An aircraft we already own', subject: 'Reviewing current arrangements' },
+  { id: 'acquisition', label: 'Acquisition', subject: 'Acquisition' },
+  { id: 'oversight', label: 'Owner oversight', subject: 'Owner oversight' },
   { id: 'aoc', label: 'AOC certification in Malta', subject: 'AOC certification in Malta' },
-  { id: 'unsure', label: 'Not sure yet', subject: 'Not sure yet' } ]; }
+  { id: 'other', label: 'Other', subject: 'Other' } ]; }
 
-constructor(props) { super(props); this.state = { mode: 'advisory', topic: 'own', name: '', email: '', phone: '', msg: '', from: '', to: '', dep: '', ret: '', pax: 2, website: '', err: {}, sent: false, sending: false, sendError: '' }; }
+constructor(props) { super(props); this.state = { mode: 'advisory', topic: 'acquisition', name: '', email: '', phone: '', msg: '', from: '', to: '', dep: '', ret: '', pax: 2, website: '', err: {}, sent: false, sending: false, sendError: '' }; }
 componentDidMount() {
   try { const h = (window.location.hash || '').replace('#', '').toLowerCase(); const q = new URLSearchParams(window.location.search); const k = h || (q.get('type') || q.get('topic') || '').toLowerCase();
     if (k === 'flight' || k === 'charter') this.setState({ mode: 'charter' });
-    else if (['own', 'buy', 'oversight', 'aoc', 'unsure'].includes(k)) this.setState({ mode: 'advisory', topic: k }); } catch (e) {}
+    else { const map = { own: 'acquisition', buy: 'acquisition', acquisition: 'acquisition', oversight: 'oversight', aoc: 'aoc', other: 'other', unsure: 'other' }; if (map[k]) this.setState({ mode: 'advisory', topic: map[k] }); } } catch (e) {}
 }
 renderVals() {
 if (!this._t0) this._t0 = Date.now();
