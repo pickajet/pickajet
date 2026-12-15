@@ -15,7 +15,7 @@ export async function POST(req) {
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim();
   if (!(await rateLimit(ip))) return NextResponse.json({ ok: false, error: 'Too many requests. Please email advisory@pickajet.com.' }, { status: 429 });
 
-  const source = ['contact', 'estimate', 'whatsapp'].includes(b.source) ? b.source : 'contact';
+  const source = ['contact', 'estimate', 'quote', 'whatsapp'].includes(b.source) ? b.source : 'contact';
   const lead = {
     id: newId(),
     createdAt: new Date().toISOString(),
@@ -31,14 +31,14 @@ export async function POST(req) {
     referrer: s(req.headers.get('referer'), 300),
     utm: Object.fromEntries(Object.entries(b.utm || {}).slice(0, 6).map(([k, v]) => [s(k, 20), s(v, 120)])),
     notes: [],
-    history: [{ at: new Date().toISOString(), by: 'Website', text: `Received from the ${source === 'estimate' ? 'charter estimator' : 'contact form'}` }],
+    history: [{ at: new Date().toISOString(), by: 'Website', text: source === 'quote' ? 'Flight request from the charter estimator' : `Received from the ${source === 'estimate' ? 'charter estimator' : 'contact form'}` }],
   };
   if (!lead.name || !EMAIL.test(lead.email)) return NextResponse.json({ ok: false, error: 'Please add your name and a valid email.' }, { status: 400 });
 
   let stored = false;
   if (leadsConfigured()) { try { await saveLead(lead); stored = true; } catch (e) { console.error('[leads] save failed', e); } }
   else console.warn('[leads] inbox not set up; lead not stored', lead.id);
-  const results = await Promise.allSettled([notifyTeam(lead), source === 'estimate' ? sendEstimateCopy(lead) : Promise.resolve({ sent: false })]);
+  const results = await Promise.allSettled([notifyTeam(lead), (source === 'estimate' || source === 'quote') ? sendEstimateCopy(lead) : Promise.resolve({ sent: false })]);
   const copySent = results[1].status === 'fulfilled' && results[1].value.sent;
   return NextResponse.json({ ok: true, stored, copySent });
 }

@@ -423,7 +423,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   div[style*="border-left:3px solid #021932"] > div[style*="flex:1 1 280px"] { flex: none !important; }
   section#estimate aside [style*="align-self:flex-start"] { align-self: stretch !important; }
   section#estimate aside a[style*="align-self:flex-start"] { text-decoration: none; }
-  section#estimate aside a[style*="align-self:flex-start"] > span[style*="border:1px solid #D4B668"] {
+  section#estimate aside :is(a, button)[style*="align-self:flex-start"] > span[style*="border:1px solid #D4B668"] {
     display: flex !important; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 52px; padding: 14px 20px !important; font-size: 16px !important;
   }
 }
@@ -571,3 +571,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   /* date picker: same width as the date field it opens from */
   [role="dialog"][aria-label="Choose travel dates"]:not(#_):not(#__) { width: 100% !important; max-width: none !important; left: 0 !important; box-sizing: border-box; }
 }
+
+/* "Get an exact quote" sends the flight request in place */
+section#estimate aside button.pj-quote:disabled { cursor: progress; opacity: 0.7; }
+section#estimate aside button.pj-quote:hover > span, section#estimate aside button.pj-quote:focus-visible > span { background: #FFFFFF !important; }

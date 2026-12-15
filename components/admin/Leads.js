@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Icon, api, useData, useUI, Loading, ErrorNote, ago, fmtDate } from './ui';
 
 export const LEAD_TONE = { new: 'info', contacted: 'plain', qualified: 'warn', proposal: 'warn', won: 'ok', lost: 'plain', spam: 'bad' };
-const SOURCE = { estimate: 'Charter estimate', contact: 'Enquiry', whatsapp: 'WhatsApp' };
+const SOURCE = { estimate: 'Charter estimate', quote: 'Flight request', contact: 'Enquiry', whatsapp: 'WhatsApp' };
 
 function NotSetUp() {
   return (
@@ -52,7 +52,7 @@ export function LeadsList() {
           </div>
           <div className="pa-toolbar">
             <label className="pa-search"><Icon name="search" /><input className="pa-input" type="search" placeholder="Search names, emails, routes, messages" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search leads" /></label>
-            <select className="pa-select" value={source} onChange={(e) => setSource(e.target.value)} aria-label="Source"><option value="all">All sources</option><option value="estimate">Charter estimates</option><option value="contact">Enquiries</option></select>
+            <select className="pa-select" value={source} onChange={(e) => setSource(e.target.value)} aria-label="Source"><option value="all">All sources</option><option value="quote">Flight requests</option><option value="estimate">Charter estimates</option><option value="contact">Enquiries</option></select>
           </div>
           <div className="pa-card" style={{ overflow: 'hidden' }}>
             {shown.length ? (
@@ -62,7 +62,7 @@ export function LeadsList() {
                   {shown.map((l) => (
                     <tr key={l.id} onClick={() => { window.location.href = `/admin/leads/${l.id}`; }}>
                       <td><a className="pa-t" href={`/admin/leads/${l.id}`} style={{ textDecoration: 'none', fontWeight: l.status === 'new' ? 800 : 400 }} onClick={(e) => e.stopPropagation()}>{l.name}</a><div className="pa-sub">{l.email}{l.phone ? ` · ${l.phone}` : ''}</div></td>
-                      <td><div style={{ fontSize: 14 }}>{l.source === 'estimate' ? (l.details?.route || 'Charter estimate') : (l.subject || 'Enquiry')}</div><div className="pa-sub">{SOURCE[l.source] || l.source}{l.details?.estimate ? ` · ${l.details.estimate}` : ''}{l.details?.date ? ` · ${l.details.date}` : ''}</div></td>
+                      <td><div style={{ fontSize: 14 }}>{(l.source === 'estimate' || l.source === 'quote') ? (l.details?.route || 'Charter estimate') : (l.subject || 'Enquiry')}</div><div className="pa-sub">{SOURCE[l.source] || l.source}{l.details?.estimate ? ` · ${l.details.estimate}` : ''}{l.details?.date ? ` · ${l.details.date}` : ''}</div></td>
                       <td><span className={'pa-badge ' + (LEAD_TONE[l.status] || 'plain')}>{(data.statuses.find((s) => s.value === l.status) || {}).label || l.status}</span>{l.followUp ? <div className="pa-sub" style={{ marginTop: 4 }}>Follow up {fmtDate(l.followUp)}</div> : null}</td>
                       <td className="pa-hide-m pa-muted pa-nowrap">{ago(l.createdAt)}</td>
                     </tr>
@@ -91,8 +91,8 @@ export function LeadDetail({ id }) {
   if (error) return <div className="pa-page"><ErrorNote error={error} /></div>;
   const l = data.lead; const d = l.details || {};
   const first = (l.name || '').split(' ')[0];
-  const about = l.source === 'estimate' ? `your charter estimate${d.route ? ` for ${d.route}` : ''}` : (l.subject ? `your enquiry about ${l.subject.toLowerCase()}` : 'your enquiry');
-  const mail = `mailto:${l.email}?subject=${encodeURIComponent(`Pickajet: ${l.source === 'estimate' ? `your flight ${d.route || ''}` : (l.subject || 'your enquiry')}`.trim())}&body=${encodeURIComponent(`Dear ${first},\n\nThank you for ${about}.\n\n\n\nKind regards,\n\nPickajet\n${l.source === 'estimate' || l.subject === 'Charter request' ? 'sales' : 'advisory'}@pickajet.com · +356 7900 1629`)}`;
+  const about = (l.source === 'estimate' || l.source === 'quote') ? `your ${l.source === 'quote' ? 'flight request' : 'charter estimate'}${d.route ? ` for ${d.route}` : ''}` : (l.subject ? `your enquiry about ${l.subject.toLowerCase()}` : 'your enquiry');
+  const mail = `mailto:${l.email}?subject=${encodeURIComponent(`Pickajet: ${(l.source === 'estimate' || l.source === 'quote') ? `your flight ${d.route || ''}` : (l.subject || 'your enquiry')}`.trim())}&body=${encodeURIComponent(`Dear ${first},\n\nThank you for ${about}.\n\n\n\nKind regards,\n\nPickajet\n${l.source === 'estimate' || l.subject === 'Charter request' ? 'sales' : 'advisory'}@pickajet.com · +356 7900 1629`)}`;
   const digits = String(l.phone || '').replace(/[^\d+]/g, '').replace(/^00/, '+').replace(/^\+/, '');
   const wa = digits.length >= 8 ? `https://wa.me/${digits}?text=${encodeURIComponent(`Hello ${first}, this is Pickajet, following up on ${about}.`)}` : '';
   const rows = [
@@ -105,7 +105,7 @@ export function LeadDetail({ id }) {
     <div className="pa-page">
       <div className="pa-crumb"><a href="/admin/leads">Leads</a> / {l.name}</div>
       <div className="pa-head">
-        <div><h1>{l.name}</h1><p>{l.source === 'estimate' ? 'Charter estimate' : 'Enquiry'} · received {fmtDate(l.createdAt, true)}</p></div>
+        <div><h1>{l.name}</h1><p>{SOURCE[l.source] || 'Enquiry'} · received {fmtDate(l.createdAt, true)}</p></div>
         <div className="pa-actions">
           <select className="pa-select" value={l.status} disabled={busy} onChange={(e) => patch({ status: e.target.value }, 'Status updated.')} aria-label="Status" style={{ width: 'auto' }}>
             {data.statuses.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
