@@ -612,3 +612,10 @@ main:focus { outline: none; }
   .pj-prose .pj-cta-b { flex-direction: column; align-items: stretch; text-align: center; }
   .pj-more-btn { width: 100%; }
 }
+/* Footer on phones: a smaller Air Charter Association badge, sitting quietly beside the legal links */
+@media (max-width: 900px) {
+  footer img[alt*="Air Charter Association"]:not(#_) { width: 92px !important; height: auto !important; opacity: 0.9; }
+  footer div[style*="border-top:1px solid #D4B668"]:not(#_) { flex-wrap: nowrap !important; align-items: center !important; gap: 14px !important; margin-top: 20px !important; padding-top: 16px !important; }
+  footer div[style*="border-top:1px solid #D4B668"] > div[style*="gap:28px"]:not(#_) { flex: 1 1 auto; min-width: 0; gap: 2px 16px !important; }
+  footer div[style*="border-top:1px solid #D4B668"] > img { flex: none; }
+}
