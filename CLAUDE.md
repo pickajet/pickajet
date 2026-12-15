@@ -134,3 +134,8 @@ The GitHub App's callback address stays `https://<site>/api/keystatic/github/oau
 - Card properties now also include Date of Return Flight, Outbound Time, Inbound Time and Passengers. Context is written by the site from the form (route, trip, passengers, times, aircraft, pets, budget, note); no AI is used.
 - Each charter card gets a folk task "Reach out: <title>", due two hours after the request, in Malta time.
 - Contacts in Website: Charter carry Lead Stage (Interest for an estimate only, Request once they ask for a quote; never moved back) and Lead Quality (High, Medium, Low for estimate-only contacts; lib/admin/quality.js; the reasons are in the contact's note and on the lead in the dashboard).
+
+## "Get an exact quote" in the estimate email (15 December 2026)
+- The button opens `/charter/quote?l=<lead id>&t=<signature>` on the site (lib/admin/quoteLink.js). The page shows the trip and one button; pressing it posts to `/api/leads/quote`, which files a new `quote` lead copied from the estimate (`fromEstimate`), marks the estimate (`quoteLeadId`) so it cannot be done twice, and then runs the usual steps (emails, folk card, task). Opening the link sends nothing, because mail scanners open links.
+- Links in emails use the address the visitor was on (`lead.site`, from `siteFor`), so they work on the vercel.app address before the domain moves.
+- `fileLead` in lib/admin/intake.js is the shared "store, email, folk" step for every lead.
