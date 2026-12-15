@@ -23,8 +23,9 @@ export const PATCH = admin(async (req, { params, session }) => {
     l.history.push({ at, by, text: l.owner ? `Assigned to ${l.owner}` : 'Unassigned' });
   }
   if (b.folk === 'send') {
+    if (l.folk && l.folk.dealId) return fail('This lead already has a deal in folk.', 409);
     const r = await sendToFolk(l);
-    l.folk = { status: r.status, personId: r.personId || '', message: r.message };
+    l.folk = { status: r.status, personId: r.personId || '', deal: r.deal || '', dealId: r.dealId || (l.folk && l.folk.dealId) || '', message: r.message };
     l.history.push({ at, by: 'folk', text: r.message });
   }
   if (b.note && String(b.note).trim()) l.notes.push({ at, by, text: String(b.note).trim().slice(0, 4000) });

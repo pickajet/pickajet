@@ -44,7 +44,7 @@ export async function POST(req) {
   // Record what happened in folk on the lead, so the dashboard shows it.
   const fk = results[0].status === 'fulfilled' ? results[0].value : { status: 'error', message: String(results[0].reason || 'folk failed') };
   if (stored && fk.status !== 'off') {
-    lead.folk = { status: fk.status, personId: fk.personId || '', message: fk.message };
+    lead.folk = { status: fk.status, personId: fk.personId || '', deal: fk.deal || '', dealId: fk.dealId || '', message: fk.message };
     lead.history.push({ at: new Date().toISOString(), by: 'folk', text: fk.message });
     try { await saveLead(lead); } catch (e) { console.error('[leads] folk note save failed', e); }
   }
