@@ -48,6 +48,43 @@ const ATTR = {
 const BOOL = new Set(['required', 'disabled', 'checked', 'selected', 'noValidate', 'readOnly', 'multiple', 'autoFocus', 'hidden', 'allowFullScreen']);
 const camel = (s) => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 
+// ---- Destinations ------------------------------------------------------------------------------------------
+// content/destinations.json is edited in the dashboard (Destinations). For each destination it says whether it
+// shows on the charter page as a photo card, as a text link under "More destinations", or not at all, and it can
+// name a photo to use in place of the design's own. The pages themselves always exist.
+const DEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'destinations.json'), 'utf8'));
+const destHash = {}; // slug -> the picture the design uses for that destination
+for (const d of DEST) {
+  const f = path.join(DESIGN, `Dest-${d.slug}.dc.html`);
+  const m = fs.existsSync(f) && fs.readFileSync(f, 'utf8').match(/<figure class="pj-postcard"[\s\S]*?\/_blob\/([0-9a-f]{32})/);
+  if (m) destHash[d.slug] = m[1];
+}
+const escHtml = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const destCard = (d) => `<li><a href="Dest-${d.slug}.dc.html" class="pj-dest" style="display: flex; flex-direction: column; gap: 10px; color: #021932; text-decoration: none"><img src="/_blob/${destHash[d.slug]}" alt="Private jet to ${escHtml(d.name)}" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><span style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; font-size: 20px">${escHtml(d.name)}<span aria-hidden="true" style="font-size: 16px">→</span></span><p style="margin: 0; font-size: 17px; line-height: 1.7; color: #2F3D4D">${escHtml(d.blurb)}</p></a></li>`;
+const destLink = (d) => `<li><a href="Dest-${d.slug}.dc.html" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid #D9DDE0; color: #021932; text-decoration: none; font-size: 17px">${escHtml(d.name)}<span style="font-size: 14px; color: #5E6A78">${escHtml(d.country)}</span></a></li>`;
+function applyDestinations(html, file) {
+  const live = DEST.filter((d) => destHash[d.slug]);
+  if (file === 'Charter.dc.html') {
+    // the photo cards, keeping the design's last tile ("Anywhere else")
+    const more = html.indexOf('<div class="pj-moredest"');
+    const u0 = html.lastIndexOf('<ul', html.lastIndexOf('class="pj-dest"', more)); const u1 = html.indexOf('</ul>', u0);
+    if (more < 0 || u0 < 0 || u1 < 0 || u1 > more) throw new Error('Charter page: destination list not found');
+    const open = html.slice(u0, html.indexOf('>', u0) + 1); const inner = html.slice(u0 + open.length, u1);
+    const last = inner.slice(Math.max(inner.lastIndexOf('<li>'), inner.lastIndexOf('<li ')));
+    html = html.slice(0, u0) + open + live.filter((d) => d.show === 'card').map(destCard).join('') + (last.includes('class="pj-dest"') ? '' : last) + html.slice(u1);
+    // the text links under "More destinations" (the block goes if there are none)
+    const m0 = html.indexOf('<div class="pj-moredest"'); const l0 = html.indexOf('<ul', m0); const l1 = html.indexOf('</ul>', l0); const end = html.indexOf('</div>', l1) + 6;
+    const links = live.filter((d) => d.show === 'list').sort((a, b) => a.name.localeCompare(b.name));
+    html = links.length ? html.slice(0, l0) + html.slice(l0, html.indexOf('>', l0) + 1) + links.map(destLink).join('') + html.slice(l1) : html.slice(0, m0) + html.slice(end);
+  } else {
+    // a hidden destination also drops out of the "other airports" cards on destination pages
+    for (const d of live) if (d.show === 'hidden') html = html.replace(new RegExp(`<li><a href="Dest-${d.slug}\\.dc\\.html" class="pj-dest"[\\s\\S]*?</a></li>`, 'g'), '');
+  }
+  // a photo chosen in the dashboard replaces the design's own wherever that destination is pictured
+  for (const d of live) if (d.photo && /^\/images\/destinations\/[\w.~-]+\.(jpe?g|png|webp)$/i.test(d.photo)) html = html.split('/_blob/' + destHash[d.slug]).join(d.photo);
+  return html;
+}
+
 function rewriteRefs(s) {
   s = s.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => {
     if (!assets[id]) throw new Error('missing asset ' + id);
@@ -112,7 +149,7 @@ const PAGES = [
 
 for (const { file, route, slots, source } of PAGES) {
   imgCount = 0;
-  let html = rewriteRefs(fs.readFileSync(path.join(DESIGN, file), 'utf8'));
+  let html = rewriteRefs(applyDestinations(fs.readFileSync(path.join(DESIGN, file), 'utf8'), file));
   if (source === 'legal') {
     // legal pages sit outside the main sections, so no menu item is marked as current
     html = html.replace(/(<header[\s\S]*?<\/header>)/, (h) => h.replace(/ aria-current="page"/g, '').replace(/; border-bottom: 1px solid #D4B668; padding-bottom: 3px/g, ''));

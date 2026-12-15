@@ -8,6 +8,7 @@ const NAV = [
   { href: '/admin/posts', label: 'Articles & case studies', icon: 'posts' },
   { href: '/admin/leads', label: 'Leads', icon: 'leads', count: true },
   { href: '/admin/analytics', label: 'Analytics', icon: 'chart' },
+  { href: '/admin/destinations', label: 'Destinations', icon: 'image' },
   { href: '/admin/pages', label: 'Legal pages', icon: 'pages' },
   { href: '/admin/settings', label: 'Settings', icon: 'settings' },
 ];

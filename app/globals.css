@@ -696,3 +696,16 @@ main:focus { outline: none; }
 }
 /* the consent box keeps its square shape on phones, where buttons are otherwise given a taller touch height */
 .pj-consent button:not(#_):not(#__) { width: 22px !important; height: 22px !important; min-height: 22px !important; padding: 0 !important; flex: none; }
+
+/* Cookie and privacy notice: a small card in the bottom-left corner (a bar along the bottom on phones) */
+.pj-cookies { position: fixed; left: 24px; bottom: 24px; z-index: 70; width: 380px; max-width: calc(100vw - 48px); background: #021932; color: #FFFFFF; border-top: 2px solid #D4B668; padding: 20px 22px 22px; box-shadow: 0 24px 48px -20px rgba(2,25,50,0.55); font-family: 'Gilroy', 'Helvetica Neue', Arial, sans-serif; }
+.pj-cookies-t { margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.75); }
+.pj-cookies-x { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.9); }
+.pj-cookies-x a { color: #FFFFFF; text-underline-offset: 3px; white-space: nowrap; }
+.pj-cookies-b { margin-top: 16px; display: flex; gap: 10px; }
+.pj-cookies-b button { flex: 1; min-height: 44px; padding: 0 18px; font: inherit; font-size: 15px; cursor: pointer; border-radius: 0; }
+.pj-cookies-yes { background: #F7F8F9; color: #021932; border: 1px solid #D4B668; }
+.pj-cookies-no { background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.6); }
+.pj-cookies-yes:hover { background: #FFFFFF; } .pj-cookies-no:hover { border-color: #FFFFFF; }
+.pj-cookies button:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+@media (max-width: 760px) { .pj-cookies { left: 0; right: 0; bottom: 0; width: auto; max-width: none; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); } .pj-cookies-x:not(#_) { font-size: 14px !important; } }

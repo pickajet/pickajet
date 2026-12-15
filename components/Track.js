@@ -3,6 +3,7 @@
 // Nothing is sent from the dashboard, from a device marked "do not count" there, or from a browser asking not to be tracked.
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { countingAllowed } from './Consent';
 
 let first = true;
 function send(data) {
@@ -11,6 +12,7 @@ function send(data) {
   } catch (e) {}
   try {
     if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+    if (!countingAllowed()) return; // the visitor declined on the cookie notice
     if (navigator.webdriver && !window.__pjCount) return;
     const body = JSON.stringify(data);
     if (!(navigator.sendBeacon && navigator.sendBeacon('/api/t', new Blob([body], { type: 'application/json' })))) fetch('/api/t', { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(() => {});

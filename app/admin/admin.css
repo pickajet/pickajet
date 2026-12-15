@@ -346,3 +346,11 @@
 /* The public site's phone type sizes must not enlarge the dashboard's card titles */
 @media (max-width: 900px) { .pa .pa-card-h h2:not(#_):not(#__):not(#___) { font-size: 17px !important; line-height: 1.3 !important; } .pa .pa-int h3:not(#_):not(#__):not(#___) { font-size: 16px !important; } }
 @media (max-width: 760px) { .pa-card-h:has(.pa-seg) { flex-wrap: wrap; } .pa-seg { display: flex; width: 100%; } .pa-seg button { flex: 1; } }
+
+/* Destinations */
+.pa-dest { align-items: center; gap: 16px; }
+.pa-dest > img { width: 96px; height: 72px; object-fit: cover; border-radius: 6px; background: var(--line); flex: none; }
+.pa-dest .pa-input { margin-top: 6px; width: 100%; max-width: 560px; font-size: 14px; }
+.pa-dest-a { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; flex: none; }
+.pa-dest-a .pa-select { width: auto; }
+@media (max-width: 760px) { .pa-dest { flex-wrap: wrap; } .pa-dest-a { width: 100%; justify-content: flex-start; } }

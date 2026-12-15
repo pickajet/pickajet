@@ -36,10 +36,10 @@ const ids = ["estimate", "range", "process", "pets", "ownership", "destinations"
 const jumps = ids.map((id, i) => ({ label: labels[i], href: '#' + id, current: s.active === id ? 'location' : 'false', color: s.active === id ? '#FFFFFF' : 'rgba(255,255,255,0.68)', line: s.active === id ? '#D4B668' : 'transparent' }));
 return Object.assign({ jumps }, (() => { 
 const CATS = [
- { id:'light', name:'Light jet', seats:'Up to 7 seats', example:'Phenom 300', max:7, range:3000, speed:700, hi:5500 },
- { id:'mid', name:'Midsize jet', seats:'Up to 8 seats', example:'Citation XLS+', max:8, range:3800, speed:740, hi:7500 },
- { id:'super', name:'Super-midsize', seats:'Up to 9 seats', example:'Challenger 350', max:9, range:5600, speed:800, hi:9000 },
- { id:'heavy', name:'Heavy jet', seats:'Up to 13 seats', example:'Falcon 2000', max:13, range:6500, speed:820, hi:14000 },
+ { id:'light', name:'Light jet', seats:'Up to 7 seats', example:'Phenom 300', max:7, range:2600, speed:700, hi:5500 },
+ { id:'mid', name:'Midsize jet', seats:'Up to 8 seats', example:'Citation XLS', max:8, range:4000, speed:740, hi:7500 },
+ { id:'super', name:'Super-midsize', seats:'Up to 9 seats', example:'Challenger 350', max:9, range:5500, speed:800, hi:9000 },
+ { id:'heavy', name:'Heavy jet', seats:'Up to 13 seats', example:'Falcon 2000', max:13, range:7000, speed:820, hi:14000 },
  { id:'ulr', name:'Ultra-long-range', seats:'Up to 14 seats', example:'Global 6000', max:14, range:11000, speed:850, hi:18000 } ];
 const R = Math.PI / 180, ER = 6371;
 const MLA0 = { code: 'MLA', name: 'Malta International Airport', place: 'Valletta, Malta', lat: 35.857, lon: 14.478 }; const noFrom = !s.from, noTo = !s.to, missing = noFrom || noTo; const A = s.from || s.to || MLA0, B = s.to || A;
@@ -104,18 +104,20 @@ const [aX, aY] = pct(pts[0][0], pts[0][1]), [bX, bY] = pct(pts[pts.length - 1][0
 const mid = pts[Math.floor(pts.length / 2)]; const [midX, midY] = pct(mid[0], mid[1]);
 const routePath = 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
 // range rings around the departure airport
-const ring = (p, km) => { const d = km / ER, la1 = p.lat * R, lo1 = p.lon * R; const out = []; let prev = null;
+const ring = (p, km) => { const d = km / ER, la1 = p.lat * R, lo1 = p.lon * R; const out = [], lons = []; let prev = null;
   for (let i = 0; i <= 180; i++) { const brg = i * 2 * R;
     const la2 = Math.asin(Math.sin(la1) * Math.cos(d) + Math.cos(la1) * Math.sin(d) * Math.cos(brg));
     let lo2 = (lo1 + Math.atan2(Math.sin(brg) * Math.sin(d) * Math.cos(la1), Math.cos(d) - Math.sin(la1) * Math.sin(la2))) / R;
     if (prev !== null) { while (lo2 - prev > 180) lo2 -= 360; while (lo2 - prev < -180) lo2 += 360; } prev = lo2;
-    out.push(PX(lo2).toFixed(1) + ' ' + PY(la2 / R).toFixed(1)); }
-  return 'M' + out.join(' L') + 'Z'; };
+    lons.push(lo2); out.push(PX(lo2).toFixed(1) + ' ' + PY(la2 / R).toFixed(1)); }
+  if (Math.abs(lons[lons.length - 1] - lons[0]) < 300) return 'M' + out.join(' L') + 'Z';
+  const edge = la1 + d > Math.PI / 2 ? -40 : 540; // beyond the top (north pole) or bottom (south pole) of the map
+  return 'M' + out.join(' L') + ' L' + PX(lons[lons.length - 1]).toFixed(1) + ' ' + edge + ' L' + PX(lons[0]).toFixed(1) + ' ' + edge + 'Z'; };
 const rc = CATS.find((c) => c.id === s.rangeCat) || CATS[0];
 const rings = CATS.map((c) => ({ d: ring(A, c.range), fill: c.id === rc.id ? 'rgba(212,182,104,0.10)' : 'none', stroke: c.id === rc.id ? '#D4B668' : 'rgba(255,255,255,0.22)', w: c.id === rc.id ? '1.6' : '0.8' }));
 const rvw = Math.min(Math.max(rc.range / 111 * 1000 / 360 * 2.6, 140), 800), rvh = rvw / (16 / 9);
 const rcx = PX(A.lon), rcy = PY(A.lat);
-const rvx = rcx - rvw / 2, rvy = rcy - rvh / 2;
+const rvx = rcx - rvw / 2, rvy = Math.min(Math.max(rcy - rvh / 2, 0), 500 - rvh);
 return {
  sent: !!s.sent, notSent: !s.sent, isReturn: !!s.isReturn,
  toggleReturn: () => this.setState({ isReturn: !s.isReturn }), send: () => this.setState({ sent: true }), reset: () => this.setState({ sent: false }),
@@ -128,7 +130,7 @@ return {
  fromSugs, toSugs, fromNone: fromSugs.length === 0, toNone: toSugs.length === 0, loadingMsg,
  pax: s.pax, paxDown: () => this.setState({ pax: Math.max(1, s.pax - 1) }), paxUp: () => this.setState({ pax: Math.min(14, s.pax + 1) }),
  isOneWay: s.trip === 'oneway', isReturnTrip: s.trip === 'return', setReturn: () => this.setState({ trip: 'return' }), setOneWay: () => this.setState({ trip: 'oneway' }),
- catValue: cat.id, onCat: (e) => this.setState({ cat: e.target.value }), catSub: cat.seats + ' · ' + cat.range.toLocaleString('en-GB') + ' km nonstop', cats: CATS.map((c) => { const ok = same || fits(c); const sel = c.id === cat.id; return { id: c.id, optDisabled: !ok, optLabel: c.name + ' · ' + c.example + (ok ? '' : ' (' + (s.pax > c.max ? 'too few seats' : 'needs a fuel stop') + ')'), name: c.name, seats: c.seats, example: c.example, range: c.range.toLocaleString('en-GB'), selected: sel, available: ok && !sel, unavailable: !ok, reason: s.pax > c.max ? 'Too few seats' : 'Needs a fuel stop', pick: () => this.setState({ cat: c.id }) }; }),
+ catValue: cat.id, onCat: (e) => this.setState({ cat: e.target.value }), catSub: cat.seats + ' · ' + cat.range.toLocaleString('en-GB') + ' km nonstop', cats: CATS.map((c) => { const ok = same || fits(c); const sel = c.id === cat.id; return { id: c.id, optDisabled: !ok, optLabel: c.name + ' · e.g. ' + c.example + (ok ? '' : ' (' + (s.pax > c.max ? 'too few seats' : 'needs a fuel stop') + ')'), name: c.name, seats: c.seats, example: c.example, range: c.range.toLocaleString('en-GB'), selected: sel, available: ok && !sel, unavailable: !ok, reason: s.pax > c.max ? 'Too few seats' : 'Needs a fuel stop', pick: () => this.setState({ cat: c.id }) }; }),
  unlocked: !!s.unlocked, locked: !s.unlocked, gateName: s.gateName, gateEmail: s.gateEmail, gatePhone: s.gatePhone,
  todayIso: (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })(),
  depDate: s.depDate, retDate: s.retDate, retMin: s.depDate || '', errDep: !!s.errDep, errRet: !!s.errRet && s.trip === 'return', errDates: (!!s.errDep || (!!s.errRet && s.trip === 'return') || (!!s.errPet && !!s.pets)), formMissing: (!!s.errDep || (!!s.errRet && s.trip === 'return')) ? (s.errPet && s.pets ? 'Add your travel dates and describe your pet in the form first.' : 'Add your travel dates in the form first.') : 'Describe your pet in the form first.',
@@ -237,7 +239,7 @@ return {
  rangeFrom: A.code === 'MLA' ? 'Malta' : (A.place ? (A.place.split(',')[0] || A.code) : A.code),
  rangeCats: CATS.map((c) => ({ name: c.name, km: c.range.toLocaleString('en-GB'), pressed: c.id === rc.id ? 'true' : 'false', border: c.id === rc.id ? '#D4B668' : 'rgba(255,255,255,0.3)', bg: c.id === rc.id ? '#F7F8F9' : 'transparent', fg: c.id === rc.id ? '#021932' : '#FFFFFF', pick: () => this.setState({ rangeCat: c.id }) })),
  rings, rangeLabel: rc.name + ' nonstop range of about ' + rc.range.toLocaleString('en-GB') + ' km from ' + A.name,
- rLeft: (-rvx / rvw * 100).toFixed(2), rTop: (-rvy / rvh * 100).toFixed(2), rW: (3000 / rvw * 100).toFixed(2), rH: (500 / rvh * 100).toFixed(2)
+ rDotY: ((rcy - rvy) / rvh * 100).toFixed(2), rLeft: (-rvx / rvw * 100).toFixed(2), rTop: (-rvy / rvh * 100).toFixed(2), rW: (3000 / rvw * 100).toFixed(2), rH: (500 / rvh * 100).toFixed(2)
 }; })() || {});
 }
 }

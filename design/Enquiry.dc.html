@@ -69,6 +69,7 @@ input,select,textarea,button{font:inherit;color:#021932}
 .ct-date-x{position:absolute;right:42px;top:50%;transform:translateY(-50%);z-index:2;width:32px;height:32px;border:0;background:transparent;font:inherit;font-size:20px;line-height:1;color:#5E6A78;cursor:pointer}
 .ct-date-x:hover{color:#021932}
 .ct-err{margin:8px 0 0;font-size:14px;color:#A3412F}
+.ct-conf{margin:0;padding-top:16px;border-top:1px solid #D9DDE0;font-size:13px;line-height:1.6;color:#5E6A78}
 .ct-time-w{position:relative;margin-top:8px}.ct-time-w svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:#5E6A78}
 .ct-time{display:block;width:100%;height:46px;padding:0 42px 0 16px;font:inherit;font-size:15px;color:#021932;background:#F7F8F9;border:1px solid #AEB6BD;border-radius:0;-webkit-appearance:none;appearance:none;cursor:pointer}
 .ct-time[data-empty="true"]{color:#5E6A78}.ct-time:hover{border-color:#8A939C}.ct-time:focus{outline:none;border-color:#021932;box-shadow:0 0 0 1px #021932;background:#FFFFFF}
@@ -175,6 +176,7 @@ input,select,textarea,button{font:inherit;color:#021932}
 <div class="ct-full"><div class="pj-consent" data-invalid="{{inv_consent}}"><button type="button" role="checkbox" id="ct-consent" aria-required="true" aria-checked="{{consentOn}}" aria-labelledby="ct-consent-l" onClick="{{toggleConsent}}"><span aria-hidden="true"></span></button><p id="ct-consent-l"><span onClick="{{toggleConsent}}">I agree to the</span> <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</p></div><sc-if value="{{err_consent}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please tick the box to continue.</p></sc-if></div>
 <sc-if value="{{sendError}}" hint-placeholder-val="{{ false }}"><p class="ct-alert ct-full" role="alert">{{sendError}}</p></sc-if>
 <div class="ct-submit ct-full"><button type="submit" class="ct-btn" disabled="{{sending}}">{{advBtn}}</button><p class="ct-note">We reply within 24 hours. Nothing starts until you agree a written scope and fee.</p></div>
+<p class="ct-conf ct-full">Your details are kept confidential and are never sold to third parties.</p>
 </form>
 </sc-if>
 <sc-if value="{{showCh}}" hint-placeholder-val="{{ false }}">
@@ -231,6 +233,7 @@ input,select,textarea,button{font:inherit;color:#021932}
 <div class="ct-full"><div class="pj-consent" data-invalid="{{inv_consent}}"><button type="button" role="checkbox" id="ct-consent" aria-required="true" aria-checked="{{consentOn}}" aria-labelledby="ct-consent-l" onClick="{{toggleConsent}}"><span aria-hidden="true"></span></button><p id="ct-consent-l"><span onClick="{{toggleConsent}}">I agree to the</span> <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</p></div><sc-if value="{{err_consent}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please tick the box to continue.</p></sc-if></div>
 <sc-if value="{{sendError}}" hint-placeholder-val="{{ false }}"><p class="ct-alert ct-full" role="alert">{{sendError}}</p></sc-if>
 <div class="ct-submit ct-full"><button type="submit" class="ct-btn" disabled="{{sending}}">{{chBtn}}</button><p class="ct-note">Flying in the next 48 hours? <a href="https://wa.me/35679001629">Message us on WhatsApp</a>. Want a price first? <a href="Charter.dc.html#estimate">Get an instant estimate</a>.</p></div>
+<p class="ct-conf ct-full">Your details are kept confidential and are never sold to third parties.</p>
 </form>
 </sc-if>
 </sc-if>
@@ -269,7 +272,7 @@ input,select,textarea,button{font:inherit;color:#021932}
 </div>
 <p style="margin: 56px 0 0; font-size: 13px; line-height: 1.7; color: #4E5E70">© 2026 Pickajet Ltd. All rights reserved. Pickajet® is a registered trademark of Pickajet Ltd. Pickajet Ltd coordinates charter and advises on the acquisition and ownership of corporate aircraft. In respect of charter, Pickajet acts solely as an intermediary. Pickajet is not an air carrier, does not own or operate aircraft, and is not a bank, lender, investment manager, law firm or tax adviser. Pickajet Ltd is incorporated in Malta under company number C 111172.</p>
 <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid #D4B668; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
-<div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px"><a href="/terms-conditions" style="color: #021932; text-decoration: none">Terms &amp; Conditions</a><a href="/privacy-policy" style="color: #021932; text-decoration: none">Privacy Policy</a><a href="/regulatory-disclosures" style="color: #021932; text-decoration: none">Regulatory Disclosures</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px"><a href="/terms-conditions" style="color: #021932; text-decoration: none">Terms &amp; Conditions</a><a href="/privacy-policy" style="color: #021932; text-decoration: none">Privacy Policy</a><a href="/regulatory-disclosures" style="color: #021932; text-decoration: none">Regulatory Disclosures</a><a href="#cookies" style="color: #021932; text-decoration: none">Cookie settings</a></div>
 <img src="/_blob/8ac002adc5d203a8252c113f7b4e5a80" alt="The Air Charter Association, Accredited Member" style="width: 152px; height: 56px; display: block">
 </div>
 </div>
