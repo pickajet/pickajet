@@ -18,9 +18,9 @@ const fmtDate = (d) => {
   try { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return d; }
 };
 
-function Card({ p, large }) {
+function Card({ p, large, hidden }) {
   return (
-    <a href={p.href} className={'pj-pc' + (large ? ' pj-pc-lg' : '')}>
+    <a href={p.href} className={'pj-pc' + (large ? ' pj-pc-lg' : '')} hidden={hidden || undefined}>
       <span className="pj-pc-img"><img src={p.cover} srcSet={p.coverSet || undefined} sizes={large ? '(max-width: 900px) 100vw, 60vw' : '(max-width: 900px) 100vw, 400px'} alt={p.coverAlt} loading="lazy" decoding="async" /></span>
       <span className="pj-pc-txt">
         <span className="pj-pc-label">{p.label}{p.date && !p.caseStudy ? <> · {fmtDate(p.date)}</> : null}</span>
@@ -98,7 +98,8 @@ function Insights({ posts = [], categories = [] }) {
           ))}
         </div>
         <div className="pj-pgrid" style={{ marginTop: 40 }}>
-          {shown.slice(0, limit).map((p) => <Card key={p.slug} p={p} />)}
+          {/* Every post stays in the page as a link (so search engines can follow it); only the first few are shown. */}
+          {shown.map((p, i) => <Card key={p.slug} p={p} hidden={i >= limit} />)}
         </div>
         {shown.length > limit ? (
           <div className="pj-more">

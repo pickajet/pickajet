@@ -619,3 +619,6 @@ main:focus { outline: none; }
   footer div[style*="border-top:1px solid #D4B668"] > div[style*="gap:28px"]:not(#_) { flex: 1 1 auto; min-width: 0; gap: 2px 16px !important; }
   footer div[style*="border-top:1px solid #D4B668"] > img { flex: none; }
 }
+
+/* Insights: posts beyond "Show more" are in the page but not shown */
+.pj-pc[hidden] { display: none !important; }
