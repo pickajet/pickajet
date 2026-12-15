@@ -51,6 +51,22 @@ input,select,textarea,button{font:inherit;color:#021932}
 .ct-field input:focus,.ct-field textarea:focus{outline:none;border-color:#021932;box-shadow:0 0 0 1px #021932;background:#FFFFFF}
 .ct-field input[aria-invalid="true"],.ct-field textarea[aria-invalid="true"]{border-color:#A3412F;box-shadow:0 0 0 1px #A3412F}
 .ct-field input::placeholder,.ct-field textarea::placeholder{color:#8A94A0}
+.ct-field{position:relative}
+.ct-sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;margin:0;padding:6px 0;list-style:none;background:#FFFFFF;border:1px solid #C9CFD4;box-shadow:0 24px 48px -24px rgba(2,25,50,.45);max-height:300px;overflow:auto}
+.ct-sug button{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;width:100%;text-align:left;padding:10px 16px;border:0;background:transparent;font:inherit;color:#021932;cursor:pointer}
+.ct-sug button:hover{background:#EEF0F1}
+.ct-sug .c{font-size:14px;letter-spacing:.06em;color:#5E6A78;padding-top:2px}
+.ct-sug .n{display:block;font-size:16px;line-height:1.3}
+.ct-sug .p{display:block;font-size:13px;color:#5E6A78;margin-top:2px}
+.ct-date{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;height:54px;padding:0 14px 0 16px;background:#F7F8F9;border:1px solid #AEB6BD;font-size:16px;color:#021932}
+.ct-date svg{flex:none;color:#5E6A78}
+.ct-date-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-date[data-empty="true"] .ct-date-l{color:#8A94A0}
+.ct-date:focus-within{border-color:#021932;box-shadow:0 0 0 1px #021932;background:#FFFFFF}
+.ct-date[data-invalid="true"]{border-color:#A3412F;box-shadow:0 0 0 1px #A3412F}
+.ct-field .ct-date input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;box-shadow:none}
+.ct-date-x{position:absolute;right:42px;top:50%;transform:translateY(-50%);z-index:2;width:32px;height:32px;border:0;background:transparent;font:inherit;font-size:20px;line-height:1;color:#5E6A78;cursor:pointer}
+.ct-date-x:hover{color:#021932}
 .ct-err{margin:8px 0 0;font-size:14px;color:#A3412F}
 .ct-pax{display:flex;align-items:stretch;height:54px;border:1px solid #AEB6BD;background:#F7F8F9}
 .ct-pax button{width:54px;flex:none;font:inherit;font-size:22px;line-height:1;background:transparent;border:0;color:#021932;cursor:pointer}
@@ -158,10 +174,10 @@ input,select,textarea,button{font:inherit;color:#021932}
 </sc-if>
 <sc-if value="{{showCh}}" hint-placeholder-val="{{ false }}">
 <form class="ct-form" onSubmit="{{submit}}" novalidate>
-<div class="ct-field ct-half"><label class="ct-label" for="ct-from">From</label><input id="ct-from" type="text" autocomplete="off" placeholder="City or airport" value="{{from}}" onInput="{{on_from}}" aria-invalid="{{inv_from}}"><sc-if value="{{err_from}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Where are you flying from?</p></sc-if></div>
-<div class="ct-field ct-half"><label class="ct-label" for="ct-to">To</label><input id="ct-to" type="text" autocomplete="off" placeholder="City or airport" value="{{to}}" onInput="{{on_to}}" aria-invalid="{{inv_to}}"><sc-if value="{{err_to}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Where are you flying to?</p></sc-if></div>
-<div class="ct-field ct-third"><label class="ct-label" for="ct-dep">Departure date</label><input id="ct-dep" type="date" min="{{today}}" value="{{dep}}" onInput="{{on_dep}}" aria-invalid="{{inv_dep}}"><sc-if value="{{err_dep}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please choose a date from today.</p></sc-if></div>
-<div class="ct-field ct-third"><label class="ct-label" for="ct-ret">Return date <small>(optional)</small></label><input id="ct-ret" type="date" min="{{retMin}}" value="{{ret}}" onInput="{{on_ret}}" aria-invalid="{{inv_ret}}"><sc-if value="{{err_ret}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Return must be after departure.</p></sc-if></div>
+<div class="ct-field ct-half"><label class="ct-label" for="ct-from">From</label><input id="ct-from" type="text" autocomplete="off" role="combobox" aria-expanded="{{fromExp}}" aria-controls="ct-from-list" placeholder="City, airport or code" value="{{from}}" onInput="{{on_from}}" onFocus="{{focus_from}}" onBlur="{{blur_from}}" aria-invalid="{{inv_from}}"><sc-if value="{{fromOpen}}" hint-placeholder-val="{{ false }}"><ul id="ct-from-list" class="ct-sug" role="listbox" aria-label="Suggested departure airports"><sc-for list="{{fromSugs}}" as="o" hint-placeholder-count="4"><li><button type="button" role="option" onMouseDown="{{o.pick}}"><span class="c">{{o.code}}</span><span><span class="n">{{o.name}}</span><span class="p">{{o.place}}</span></span></button></li></sc-for></ul></sc-if><sc-if value="{{err_from}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Where are you flying from?</p></sc-if></div>
+<div class="ct-field ct-half"><label class="ct-label" for="ct-to">To</label><input id="ct-to" type="text" autocomplete="off" role="combobox" aria-expanded="{{toExp}}" aria-controls="ct-to-list" placeholder="City, airport or code" value="{{to}}" onInput="{{on_to}}" onFocus="{{focus_to}}" onBlur="{{blur_to}}" aria-invalid="{{inv_to}}"><sc-if value="{{toOpen}}" hint-placeholder-val="{{ false }}"><ul id="ct-to-list" class="ct-sug" role="listbox" aria-label="Suggested destination airports"><sc-for list="{{toSugs}}" as="o" hint-placeholder-count="4"><li><button type="button" role="option" onMouseDown="{{o.pick}}"><span class="c">{{o.code}}</span><span><span class="n">{{o.name}}</span><span class="p">{{o.place}}</span></span></button></li></sc-for></ul></sc-if><sc-if value="{{err_to}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Where are you flying to?</p></sc-if></div>
+<div class="ct-field ct-third"><label class="ct-label" for="ct-dep">Departure date</label><div class="ct-date" data-empty="{{depEmpty}}" data-invalid="{{inv_dep}}"><span class="ct-date-l">{{depLabel}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg><input id="ct-dep" type="date" min="{{today}}" value="{{dep}}" onInput="{{on_dep}}" onChange="{{on_dep}}" onClick="{{pickDate}}" aria-invalid="{{inv_dep}}"></div><sc-if value="{{err_dep}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please choose a date from today.</p></sc-if></div>
+<div class="ct-field ct-third"><label class="ct-label" for="ct-ret">Return date <small>(optional)</small></label><div class="ct-date" data-empty="{{retEmpty}}" data-invalid="{{inv_ret}}"><span class="ct-date-l">{{retLabel}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg><input id="ct-ret" type="date" min="{{retMin}}" value="{{ret}}" onInput="{{on_ret}}" onChange="{{on_ret}}" onClick="{{pickDate}}" aria-invalid="{{inv_ret}}"><sc-if value="{{hasRet}}" hint-placeholder-val="{{ false }}"><button type="button" class="ct-date-x" onClick="{{clearRet}}" aria-label="Clear return date">×</button></sc-if></div><sc-if value="{{err_ret}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Return must be after departure.</p></sc-if></div>
 <div class="ct-field ct-third ct-pax-f"><span class="ct-label" id="ct-pax-l">Passengers</span><div class="ct-pax" role="group" aria-labelledby="ct-pax-l"><button type="button" aria-label="Fewer passengers" onClick="{{paxDown}}">−</button><output aria-live="polite">{{pax}}</output><button type="button" aria-label="More passengers" onClick="{{paxUp}}">+</button></div></div>
 <div class="ct-field ct-half"><label class="ct-label" for="ct-name">Full name</label><input id="ct-name" type="text" autocomplete="name" value="{{name}}" onInput="{{on_name}}" aria-invalid="{{inv_name}}"><sc-if value="{{err_name}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add your full name.</p></sc-if></div>
 <div class="ct-field ct-half"><label class="ct-label" for="ct-email">Email</label><input id="ct-email" type="email" autocomplete="email" inputmode="email" value="{{email}}" onInput="{{on_email}}" aria-invalid="{{inv_email}}"><sc-if value="{{err_email}}" hint-placeholder-val="{{ false }}"><p class="ct-err" role="alert">Please add a valid email address.</p></sc-if></div>
@@ -246,6 +262,20 @@ _submit(e) {
     .then(({ ok, j }) => { if (ok && j.ok) { this.setState({ sent: true, sending: false, copySent: !!j.copySent, sentMode: st.mode }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {} } else this.setState({ sending: false, sendError: (j && j.error) || 'Sorry, that did not send. Please try again, or email ' + (adv ? 'advisory' : 'sales') + '@pickajet.com.' }); })
     .catch(() => this.setState({ sending: false, sendError: 'Sorry, that did not send. Please try again, or message us on WhatsApp at +356 7900 1629.' }));
 }
+_loadAirports() { if (this._ap) return; this._ap = true; fetch('/_blob/86ded3cc83007894a088b945724ae7fd').then((r) => r.json()).then((rows) => this.setState({ airports: rows })).catch(() => { this._ap = false; }); }
+_search(q) {
+  const rows = this.state.airports; if (!rows) return [];
+  const t = String(q || '').trim().toLowerCase(); if (t.length < 2) return [];
+  const scored = [];
+  for (const row of rows) {
+    const iata = (row[1] || '').toLowerCase(), icao = row[0].toLowerCase(), name = row[2].toLowerCase(), city = (row[3] || '').toLowerCase(), country = (row[4] || '').toLowerCase();
+    let sc = -1;
+    if (iata === t || icao === t) sc = 100; else if (city.startsWith(t)) sc = 60; else if (name.startsWith(t)) sc = 50; else if (city.includes(t) || name.includes(t)) sc = 30; else if (country.startsWith(t)) sc = 10;
+    if (sc >= 0) scored.push([sc + (row[7] ? 5 : 0), row]);
+  }
+  scored.sort((x, y) => y[0] - x[0]);
+  return scored.slice(0, 6).map((x) => x[1]);
+}
 _topics() { return [
   { id: 'acquisition', label: 'Acquisition', subject: 'Acquisition' },
   { id: 'oversight', label: 'Owner oversight', subject: 'Owner oversight' },
@@ -261,7 +291,7 @@ componentDidMount() {
 renderVals() {
 if (!this._t0) this._t0 = Date.now();
 const st = this.state, adv = st.mode === 'advisory', E = st.err || {};
-const setv = (k) => (e) => { const v = e.target.value; const err = Object.assign({}, this.state.err); delete err[k]; this.setState({ [k]: v, err }); };
+const setv = (k) => (e) => { const v = e.target.value; const err = Object.assign({}, this.state.err); delete err[k]; this.setState(k === 'from' || k === 'to' ? { [k]: v, err, open: k } : { [k]: v, err }); };
 const out = {
   notSent: !st.sent, sent: !!st.sent, advOn: adv ? 'true' : 'false', chOn: adv ? 'false' : 'true', showAdv: adv, showCh: !adv,
   showAdvisory: () => this.setState({ mode: 'advisory', sendError: '', err: {} }), showCharter: () => this.setState({ mode: 'charter', sendError: '', err: {} }),
@@ -284,6 +314,18 @@ const out = {
   doneBody: (st.sentMode === 'charter' ? 'We will come back to you with aircraft options within 24 hours.' : 'An adviser will reply within 24 hours to arrange a short call.') + (st.copySent ? ' A copy of your request is on its way to ' + st.email + '.' : ''),
   reset: () => this.setState({ sent: false, msg: '', sendError: '' })
 };
+const short = (n) => String(n).replace(/\s+International Airport$/i, '').replace(/\s+Airport$/i, '');
+['from', 'to'].forEach((k) => {
+  const open = st.open === k;
+  const sugs = open ? this._search(st[k]).map((row) => ({ code: row[1] || row[0], name: short(row[2]), place: [row[3], row[4]].filter(Boolean).join(', '), pick: (e) => { e && e.preventDefault && e.preventDefault(); const err = Object.assign({}, this.state.err); delete err[k]; this.setState({ [k]: short(row[2]) + ' (' + (row[1] || row[0]) + ')', open: '', err }); } })) : [];
+  out[k + 'Sugs'] = sugs; out[k + 'Open'] = open && sugs.length > 0; out[k + 'Exp'] = open && sugs.length > 0 ? 'true' : 'false';
+  out['focus_' + k] = () => { this._loadAirports(); this.setState({ open: k }); };
+  out['blur_' + k] = () => setTimeout(() => { if (this.state.open === k) this.setState({ open: '' }); }, 150);
+});
+const dl = (v) => { try { return v ? new Date(v + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; } catch (e) { return v; } };
+Object.assign(out, { depLabel: dl(st.dep) || 'Add date', retLabel: dl(st.ret) || 'Add date', depEmpty: st.dep ? 'false' : 'true', retEmpty: st.ret ? 'false' : 'true', hasRet: !!st.ret,
+  clearRet: () => { const err = Object.assign({}, this.state.err); delete err.ret; this.setState({ ret: '', err }); },
+  pickDate: (e) => { try { e.currentTarget.showPicker && e.currentTarget.showPicker(); } catch (x) {} } });
 ['name', 'email', 'phone', 'msg', 'from', 'to', 'dep', 'ret'].forEach((k) => { out[k] = st[k]; out['on_' + k] = setv(k); out['err_' + k] = !!E[k]; out['inv_' + k] = E[k] ? 'true' : 'false'; });
 return out;
 }
