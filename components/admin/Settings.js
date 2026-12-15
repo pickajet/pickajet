@@ -35,7 +35,7 @@ export default function Settings() {
             steps={[<>In folk, open <b>Settings</b> → <b>API</b> and create an API key.</>, <>In Vercel → Settings → Environment Variables, add it as <code>FOLK_API_KEY</code> for <b>Production</b>.</>, 'Redeploy, then reload this page.']} />
           <Item on={i.scheduling} title="Scheduled publishing" text="Publishes scheduled posts automatically. The site checks once a day, early in the morning Malta time, and again whenever someone opens this dashboard."
             steps={[<>In Vercel → Settings → <b>Git</b> → <b>Deploy Hooks</b>, create a hook named “Scheduled posts” for the <code>main</code> branch.</>, <>Copy its address and add it as <code>VERCEL_DEPLOY_HOOK_URL</code> in Environment Variables.</>, <>Also add <code>CRON_SECRET</code>: any long random password. Vercel uses it to protect the check.</>, 'Redeploy.']} />
-          <Item on optional title="Visitor analytics" text="Privacy-friendly page view counts, without cookies. Turn it on in Vercel → Analytics → Enable; the site is already set up for it." />
+          <Item on={i.leads} title="Visitor analytics" text="The site counts its own visits, without cookies, and shows them under Analytics. Visits from anyone signed in to this dashboard are left out." />
         </section>
         <div className="pa-grid" style={{ gap: 20 }}>
           <section className="pa-card">

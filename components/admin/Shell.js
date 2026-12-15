@@ -7,6 +7,7 @@ const NAV = [
   { href: '/admin', label: 'Overview', icon: 'home', exact: true },
   { href: '/admin/posts', label: 'Articles & case studies', icon: 'posts' },
   { href: '/admin/leads', label: 'Leads', icon: 'leads', count: true },
+  { href: '/admin/analytics', label: 'Analytics', icon: 'chart' },
   { href: '/admin/pages', label: 'Legal pages', icon: 'pages' },
   { href: '/admin/settings', label: 'Settings', icon: 'settings' },
 ];
@@ -16,6 +17,7 @@ export default function Shell({ user, children }) {
   const [open, setOpen] = useState(false);
   const [newLeads, setNewLeads] = useState(0);
   useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => { try { if (window.localStorage.getItem('pj-no-track') === null) window.localStorage.setItem('pj-no-track', '1'); } catch (e) {} }, []);
   useEffect(() => {
     let stop = false;
     const load = () => fetch('/api/admin/leads?summary=1', { cache: 'no-store' }).then((r) => r.json()).then((d) => { if (!stop) setNewLeads(d.newCount || 0); }).catch(() => {});
