@@ -1,5 +1,5 @@
 import './globals.css';
-import { SITE_URL, SITE_NAME, DEFAULT_IMAGE } from '../lib/pageMeta';
+import { SITE_URL, SITE_NAME, DEFAULT_IMAGE, SHARE_IMAGE } from '../lib/pageMeta';
 import MobileMenu from '../components/MobileMenu';
 import BarLogo from '../components/BarLogo';
 import Track from '../components/Track';
@@ -9,7 +9,7 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: 'Pickajet', template: '%s | Pickajet' },
   description: 'Independent, buy-side aviation advisory. Owner oversight and private charter. Based in Malta, advising clients internationally.',
-  openGraph: { siteName: SITE_NAME, locale: 'en_GB', type: 'website', images: [DEFAULT_IMAGE] },
+  openGraph: { siteName: SITE_NAME, locale: 'en_GB', type: 'website', images: [SHARE_IMAGE] },
   twitter: { card: 'summary_large_image' },
   formatDetection: { telephone: false },
 };
