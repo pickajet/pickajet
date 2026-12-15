@@ -47,7 +47,7 @@ Routes:
 
 Andrea and Jake manage the site at `pickajet.com/admin`. It is a custom dashboard (Keystatic was removed).
 
-- **Sign-in:** GitHub, through the "Pickajet Editor" GitHub App. Anyone with write access to the repo can sign in. Sessions are an encrypted cookie (`lib/admin/session.js`).
+- **Sign-in:** GitHub, through the "Pickajet Editor" GitHub App. Anyone with write access to the repo can sign in. Leads (pages, API, export, overview panels) are only for the repo owner and the usernames in `ADMIN_LEADS_USERS`; other editors get the content pages only (`canSeeLeads` in `lib/admin/session.js`, `leadsAdmin` in `lib/admin/api.js`). Sessions are an encrypted cookie (`lib/admin/session.js`).
 - **Saving:** every save is one commit to `main` through the GitHub API (`lib/admin/github.js`). Vercel then republishes the site, usually within a minute or two.
 - **Pages:** overview, articles and case studies (rich editor, photos, scheduling, search and brief checks in `lib/seo.js`), leads inbox, legal pages, settings.
 - **folk CRM** (`lib/admin/folk.js`; rules are in the comment at the top of that file):
@@ -68,6 +68,7 @@ Environment variables (set in Vercel, never in the code):
 |---|---|
 | `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET` | The GitHub App's sign-in keys (also accepted as `ADMIN_GITHUB_CLIENT_ID/SECRET`) |
 | `KEYSTATIC_SECRET` | Encrypts the sign-in cookie (also accepted as `ADMIN_SECRET`) |
+| `ADMIN_LEADS_USERS` | Optional. GitHub usernames, comma-separated, who may see leads besides the repo owner |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Leads storage, added automatically when Upstash Redis is connected |
 | `RESEND_API_KEY` | Sends lead notifications and estimate copies |
 | `SALES_NOTIFY_TO`, `LEAD_NOTIFY_TO` | Optional. Where lead alerts go. Charter requests and estimates: `sales@pickajet.com`; advisory enquiries: `advisory@pickajet.com`. Estimate copies to clients come from sales@ |

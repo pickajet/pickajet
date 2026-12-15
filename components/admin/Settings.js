@@ -42,11 +42,11 @@ export default function Settings() {
             <div className="pa-card-h"><h2>Who can sign in</h2></div>
             {data.editors && data.editors.length ? (
               <ul className="pa-list">
-                {data.editors.map((e) => <li key={e.login}>{e.avatar ? <img className="pa-avatar" src={e.avatar} alt="" style={{ width: 28, height: 28 }} /> : <span className="pa-avatar" style={{ width: 28, height: 28, background: '#E3E7EB' }}>{e.login[0]}</span>}<div className="pa-grow"><div className="pa-t">@{e.login}</div><div className="pa-small pa-muted">{e.role}</div></div></li>)}
+                {data.editors.map((e) => <li key={e.login}>{e.avatar ? <img className="pa-avatar" src={e.avatar} alt="" style={{ width: 28, height: 28 }} /> : <span className="pa-avatar" style={{ width: 28, height: 28, background: '#E3E7EB' }}>{e.login[0]}</span>}<div className="pa-grow"><div className="pa-t">@{e.login}</div><div className="pa-small pa-muted">{e.leads ? 'Full access, including leads' : 'Content only, no leads'}</div></div></li>)}
               </ul>
             ) : <div className="pa-card-b pa-small pa-muted">Anyone with write access to the GitHub repo {data.repo}.</div>}
             <div className="pa-card-b pa-small pa-muted" style={{ borderTop: '1px solid #EBEEF1' }}>
-              To add someone, the repo owner opens <a href={`https://github.com/${data.repo}/settings/access`} target="_blank" rel="noopener">GitHub → {data.repo} → Settings → Collaborators</a>, invites their GitHub account with <b>Write</b> access, and they sign in here once they’ve accepted.
+              To add someone, the repo owner opens <a href={`https://github.com/${data.repo}/settings/access`} target="_blank" rel="noopener">GitHub → {data.repo} → Settings → Collaborators</a>, invites their GitHub account with <b>Write</b> access, and they sign in here once they’ve accepted. New people get the content pages only. Leads are shown to the repo owner, and to anyone whose GitHub username is listed in <code>ADMIN_LEADS_USERS</code> in Vercel (comma-separated; redeploy after changing it).
             </div>
           </section>
           <section className="pa-card">

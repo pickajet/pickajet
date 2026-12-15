@@ -49,6 +49,11 @@ function Body({ d }) {
             <a className="pa-card pa-stat" href="/admin/leads?status=new"><small>New leads</small><b>{L.new}</b><span>{L.open} open in total</span></a>
             <a className="pa-card pa-stat" href="/admin/leads"><small>Leads this week</small><b>{L.thisWeek}</b><span>{L.estimates} from the estimator overall</span></a>
           </>
+        ) : d.leadsHidden ? (
+          <>
+            <a className="pa-card pa-stat" href="/admin/posts"><small>Scheduled</small><b>{s.scheduled}</b><span>waiting for their publish time</span></a>
+            <a className="pa-card pa-stat" href="/admin/posts"><small>Needs attention</small><b>{s.needsAttention}</b><span>posts with details missing</span></a>
+          </>
         ) : (
           <a className="pa-card pa-stat" href="/admin/settings" style={{ gridColumn: 'span 2' }}><small>Leads inbox</small><b style={{ fontSize: 20, fontWeight: 400, marginTop: 14 }}>Not set up yet</b><span>Connect the free database so every enquiry and estimate lands here. See Settings.</span></a>
         )}
@@ -128,7 +133,7 @@ function Body({ d }) {
             <div className="pa-card-h"><h2>Shortcuts</h2></div>
             <ul className="pa-list">
               <li><a className="pa-grow" href="/insights" target="_blank" rel="noopener"><div className="pa-t">Insights page on the website</div></a><Icon name="external" /></li>
-              <li><a className="pa-grow" href="/admin/leads/export.csv" onClick={(e) => { e.preventDefault(); window.location.href = '/api/admin/leads/export'; }}><div className="pa-t">Download all leads (CSV)</div></a><Icon name="download" /></li>
+              {d.leadsHidden ? null : <li><a className="pa-grow" href="/admin/leads/export.csv" onClick={(e) => { e.preventDefault(); window.location.href = '/api/admin/leads/export'; }}><div className="pa-t">Download all leads (CSV)</div></a><Icon name="download" /></li>}
               <li><a className="pa-grow" href="https://vercel.com/dashboard" target="_blank" rel="noopener"><div className="pa-t">Visitor analytics in Vercel</div></a><Icon name="external" /></li>
               <li><a className="pa-grow" href="/admin/settings"><div className="pa-t">Settings and connections</div></a></li>
             </ul>

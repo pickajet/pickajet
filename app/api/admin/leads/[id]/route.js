@@ -1,14 +1,14 @@
-import { admin, json, fail } from '../../../../../lib/admin/api.js';
+import { leadsAdmin, json, fail } from '../../../../../lib/admin/api.js';
 import { getLead, saveLead, deleteLead, LEAD_STATUSES } from '../../../../../lib/admin/leads.js';
 import { sendToFolk } from '../../../../../lib/admin/folk.js';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
-export const GET = admin(async (req, { params }) => {
+export const GET = leadsAdmin(async (req, { params }) => {
   const l = await getLead(params.id);
   return l ? json({ lead: l, statuses: LEAD_STATUSES }) : fail('Lead not found.', 404);
 });
 // Change the status, the person looking after it, or add a note.
-export const PATCH = admin(async (req, { params, session }) => {
+export const PATCH = leadsAdmin(async (req, { params, session }) => {
   const l = await getLead(params.id);
   if (!l) return fail('Lead not found.', 404);
   const b = await req.json();
@@ -35,4 +35,4 @@ export const PATCH = admin(async (req, { params, session }) => {
   await saveLead(l);
   return json({ lead: l });
 });
-export const DELETE = admin(async (req, { params }) => { await deleteLead(params.id); return json({ ok: true }); });
+export const DELETE = leadsAdmin(async (req, { params }) => { await deleteLead(params.id); return json({ ok: true }); });

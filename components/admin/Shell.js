@@ -20,11 +20,12 @@ export default function Shell({ user, children }) {
   useEffect(() => { setOpen(false); }, [path]);
   useEffect(() => { try { if (window.localStorage.getItem('pj-no-track') === null) window.localStorage.setItem('pj-no-track', '1'); } catch (e) {} }, []);
   useEffect(() => {
+    if (!user.leads) return undefined;
     let stop = false;
     const load = () => fetch('/api/admin/leads?summary=1', { cache: 'no-store' }).then((r) => r.json()).then((d) => { if (!stop) setNewLeads(d.newCount || 0); }).catch(() => {});
     load(); const t = setInterval(load, 60000);
     return () => { stop = true; clearInterval(t); };
-  }, [path]);
+  }, [path, user.leads]);
   const current = (n) => (n.exact ? path === n.href : path === n.href || path.startsWith(n.href + '/'));
   const initials = (user.name || user.login || '?').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
   return (
@@ -33,7 +34,7 @@ export default function Shell({ user, children }) {
         <aside className="pa-side" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
           <a className="pa-brand" href="/admin"><b>Pickajet</b><span>Dashboard</span></a>
           <nav className="pa-nav" aria-label="Dashboard">
-            {NAV.map((n) => (
+            {NAV.filter((n) => user.leads || n.href !== '/admin/leads').map((n) => (
               <a key={n.href} href={n.href} aria-current={current(n) ? 'page' : undefined}>
                 <Icon name={n.icon} />{n.label}
                 {n.count && newLeads > 0 ? <span className="pa-count" aria-label={`${newLeads} new`}>{newLeads}</span> : null}

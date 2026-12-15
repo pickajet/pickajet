@@ -1,11 +1,12 @@
 import { admin, json } from '../../../../lib/admin/api.js';
+import { canSeeLeads } from '../../../../lib/admin/session.js';
 import { listPosts } from '../../../../lib/admin/posts.js';
 import { listLeads, leadsConfigured } from '../../../../lib/admin/leads.js';
 import { integrations } from '../../../../lib/admin/config.js';
 import { publishDuePosts } from '../../../../lib/admin/publishDue.js';
 export const dynamic = 'force-dynamic';
 
-export const GET = admin(async (req, { store }) => {
+export const GET = admin(async (req, { store, session }) => {
   const publishing = await publishDuePosts().catch(() => ({ due: [] })); // scheduled posts that are due go live now
   const [posts, changes, deployment] = await Promise.all([
     listPosts(store),
@@ -29,7 +30,8 @@ export const GET = admin(async (req, { store }) => {
   const attention = posts.filter((p) => p.seo.errors > 0 || p.seo.warns > 1).slice(0, 6).map((p) => ({ slug: p.slug, title: p.data.title, issues: p.issues.slice(0, 3) }));
 
   let leads = null;
-  if (leadsConfigured()) {
+  const leadsHidden = !canSeeLeads(session);
+  if (!leadsHidden && leadsConfigured()) {
     try {
       const all = await listLeads();
       const now = Date.now(); const week = 7 * 864e5;
@@ -48,5 +50,5 @@ export const GET = admin(async (req, { store }) => {
       };
     } catch (e) { leads = { error: e.message }; }
   }
-  return json({ publishing, summary, upcoming, drafts, attention, changes, deployment, leads, integrations: integrations() });
+  return json({ publishing, summary, upcoming, drafts, attention, changes, deployment, leads, leadsHidden, integrations: integrations() });
 });
