@@ -233,3 +233,172 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .pj-barlogo, .pj-barrule, nav.pj-nav > div { transition: none !important; }
 }
+
+/* =====================================================================================
+   Phone layer (900px and below). Built for phones rather than a squeezed desktop.
+   ===================================================================================== */
+
+/* iPhone Safari enlarges text it thinks is small unless told not to; that bloated the
+   whole site and broke boxes sized for the real text. Applies at every width. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+@media (max-width: 900px) {
+  /* Nothing pins in place on phones except the menus: a pinned photo slid over the AOC text. */
+  [style*="position:sticky"]:not(nav):not(header) { position: static !important; top: auto !important; }
+
+  /* ---- Buttons: full width, one height, stacked ---- */
+  div[style*="display:flex"][style*="flex-wrap:wrap"][style*="gap:16px"]:has(> a[style*="padding:16px 28px"]) {
+    flex-direction: column !important; flex-wrap: nowrap !important; gap: 12px !important;
+  }
+  div[style*="display:flex"][style*="flex-wrap:wrap"][style*="gap:16px"] > a[style*="padding:16px 28px"],
+  section.pj-hero .pj-rise > div[style*="margin-top:32px"] a {
+    display: flex !important; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; flex: none !important; min-height: 52px; padding: 14px 20px !important;
+    font-size: 16px !important; line-height: 1.3; text-align: center;
+  }
+  section.pj-hero .pj-rise > div[style*="margin-top:32px"]:not(#_) { flex-direction: column !important; flex-wrap: nowrap !important; gap: 12px !important; }
+  /* every other button row on the site, and the few standalone buttons */
+  div[style*="display:flex"][style*="flex-wrap:wrap"]:has(> a[style*="border:1px solid"][style*="padding:1"]:not([style*="position:fixed"])) {
+    flex-direction: column !important; flex-wrap: nowrap !important; align-items: stretch !important; gap: 12px !important;
+  }
+  div[style*="display:flex"][style*="flex-wrap:wrap"] > a[style*="border:1px solid"][style*="padding:1"]:not([style*="position:fixed"]),
+  div[style*="display:flex"][style*="flex-wrap:wrap"] > a[style*="border:1px solid"][style*="padding:20px"],
+  a[style*="display:inline-block"][style*="border:1px solid #D4B668"],
+  a[style*="display:inline-flex"][style*="background:#021932"][style*="padding:15px 22px"] {
+    display: flex !important; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    min-height: 52px; padding: 14px 20px !important; font-size: 16px !important; line-height: 1.3; text-align: center; box-sizing: border-box;
+  }
+
+  /* ---- List titles ("What we look at", "Buying", "What we manage"…) read as titles ---- */
+  h3[style*="margin:0 0 14px"][style*="font-size:19px"]:has(+ ul) {
+    margin: 0 0 12px !important; font-size: 12px !important; line-height: 1.4; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.72;
+  }
+  h3[style*="margin:0 0 14px"][style*="font-size:19px"] + ul { counter-reset: pjli; border-top: 1px solid currentColor; }
+  h3[style*="margin:0 0 14px"][style*="font-size:19px"] + ul > li {
+    counter-increment: pjli; display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline;
+    padding: 14px 0 !important; font-size: 16px !important; line-height: 1.45 !important;
+  }
+  h3[style*="margin:0 0 14px"][style*="font-size:19px"] + ul > li:first-child { border-top: 0 !important; }
+  h3[style*="margin:0 0 14px"][style*="font-size:19px"] + ul > li::before {
+    content: counter(pjli, decimal-leading-zero); font-size: 12px; letter-spacing: 0.06em; opacity: 0.55;
+  }
+  /* boxed list panels (What we do / What we don't do) lose their desktop padding */
+  div[style*="padding:56px"]:has(> h3 + ul), div[style*="padding:48px"]:has(> h3 + ul) { padding: 24px 20px !important; }
+
+  /* ---- Big outlined section numbers ---- */
+  [style*="-webkit-text-stroke"][style*="font-size:128px"] { font-size: 52px !important; margin-bottom: 14px !important; }
+
+  /* ---- Case study card: tighter question / finding / advice ---- */
+  div[style*="grid-template-columns:repeat(3, minmax(0, 1fr))"] > div[style*="padding:32px 32px 40px"] {
+    padding: 20px 20px 22px !important; border-bottom: 1px solid #C9CFD4;
+  }
+  div[style*="padding:32px 32px 40px"] > p[style*="margin:32px 0 0"] { margin-top: 10px !important; font-size: 17px !important; line-height: 1.45 !important; }
+  a[style*="padding:22px 32px"][style*="border-top:1px solid"] { padding: 16px 20px !important; border-top: 0 !important; }
+
+  /* ---- Card rows become swipeable carousels: home insights, related posts, destinations ---- */
+  section:has(.pj-allink) .pj-pgrid, .pj-prose ~ * .pj-pgrid, .pj-prose .pj-pgrid,
+  ul[style*="grid-template-columns"]:has(> li > a.pj-dest) {
+    display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px !important;
+    margin-left: -20px !important; margin-right: -20px !important; padding: 0 20px 6px !important;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  section:has(.pj-allink) .pj-pgrid::-webkit-scrollbar, .pj-pgrid::-webkit-scrollbar,
+  ul:has(> li > a.pj-dest)::-webkit-scrollbar { display: none; }
+  section:has(.pj-allink) .pj-pgrid > *, .pj-prose ~ * .pj-pgrid > *, .pj-prose .pj-pgrid > *,
+  ul:has(> li > a.pj-dest) > li { flex: 0 0 80%; scroll-snap-align: start; min-width: 0; }
+  ul:has(> li > a.pj-dest) { margin-top: 28px !important; }
+  a.pj-dest img { aspect-ratio: 4 / 3 !important; }
+
+  /* ---- Insights page: a compact list instead of 42 full-screen cards ---- */
+  .pj-filters ~ .pj-pgrid { display: flex !important; flex-direction: column; gap: 0 !important; }
+  .pj-filters ~ .pj-pgrid > .pj-pc { display: grid !important; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 0; border: 0 !important; border-bottom: 1px solid #D9DDE0 !important; background: transparent !important; box-shadow: none !important; }
+  .pj-filters ~ .pj-pgrid > .pj-pc .pj-pc-img { aspect-ratio: 1 / 1; height: auto !important; }
+  .pj-filters ~ .pj-pgrid > .pj-pc .pj-pc-img img { width: 100%; height: 100%; object-fit: cover; }
+  .pj-filters ~ .pj-pgrid > .pj-pc .pj-pc-txt { padding: 0 !important; gap: 6px !important; }
+  .pj-filters ~ .pj-pgrid > .pj-pc .pj-pc-title { font-size: 17px !important; line-height: 1.3 !important; }
+  .pj-filters ~ .pj-pgrid > .pj-pc .pj-pc-label { font-size: 10px !important; }
+  .pj-filters ~ .pj-pgrid > .pj-pc .pj-pc-sum, .pj-filters ~ .pj-pgrid > .pj-pc .pj-pc-more { display: none !important; }
+
+  /* ---- Estimator: round +/- buttons ---- */
+  button[aria-label="Fewer passengers"], button[aria-label="More passengers"] {
+    width: 40px !important; height: 40px !important; min-height: 40px !important; flex: none !important; font-size: 20px !important;
+  }
+  div:has(> button[aria-label="Fewer passengers"]) { height: auto !important; }
+
+  /* ---- Footer: compact, two columns for links ---- */
+  footer > div { padding: 48px 20px 28px !important; }
+  footer > div > div[style*="grid-template-columns"]:not(#_) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 28px 20px !important; }
+  footer > div > div[style*="grid-template-columns"] > div:nth-child(-n+2) { grid-column: 1 / -1 !important; }
+  footer a[style*="font-size:34px"] { font-size: 26px !important; }
+  footer p[style*="max-width:260px"] { max-width: none !important; font-size: 15px !important; line-height: 1.55 !important; margin-top: 8px !important; }
+  footer p[style*="letter-spacing:0.18em"] { margin-bottom: 10px !important; }
+  footer a { min-height: 0 !important; }
+  footer div[style*="flex-direction:column"][style*="gap:10px"] { gap: 0 !important; }
+  footer div[style*="flex-direction:column"][style*="gap:10px"] > a { padding: 7px 0; font-size: 15px !important; }
+  footer p[style*="font-size:15px"] { font-size: 14px !important; line-height: 1.55 !important; }
+  footer p[style*="font-size:15px"] a { display: inline-block; padding: 3px 0; }
+  footer p[style*="font-size:13px"] { margin-top: 32px !important; font-size: 11.5px !important; line-height: 1.6 !important; }
+  footer div[style*="gap:28px"][style*="font-size:14px"] { gap: 6px 20px !important; font-size: 13px !important; }
+  footer div[style*="gap:28px"][style*="font-size:14px"] a { padding: 6px 0; }
+}
+@media (max-width: 900px) {
+  /* "What we do / What we don't do" panels: full-width text */
+  div[style*="padding:44px 48px 48px"] { padding: 24px 20px 26px !important; }
+  div[style*="padding:44px 48px 48px"] > div { padding: 0 !important; }
+  /* numbered definition rows (Who we act for, What the mandate covers…): number, title and text close together */
+  dl > div[style*="grid-template-columns:60px"]:not(#_) {
+    grid-template-columns: 34px minmax(0, 1fr) !important; gap: 6px 0 !important; padding: 20px 0 22px !important;
+  }
+  dl > div[style*="grid-template-columns:60px"] > :nth-child(n+2) { grid-column: 2 !important; }
+  dl > div[style*="grid-template-columns:60px"] > dt { font-size: 20px !important; }
+  dl > div[style*="grid-template-columns:60px"] > dd { margin: 0 !important; font-size: 16px !important; line-height: 1.55 !important; }
+  dl[style*="margin:64px 0 0"] { margin-top: 32px !important; }
+  /* budget chips in the estimator: two columns */
+  div:has(> button[role="radio"]):has(> button[role="radio"] + button[role="radio"] + button[role="radio"] + button[role="radio"]):not(#_):not(#__) {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important;
+  }
+  div:has(> button[role="radio"] + button[role="radio"] + button[role="radio"] + button[role="radio"]) > button[role="radio"]:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  /* ---- Team: small portrait beside the name instead of a full-screen photo ---- */
+  article:has(> img[style*="aspect-ratio:3 / 4"]), article[style*="grid-template-columns:minmax(0, 300px)"]:not(#_) { display: flow-root !important; }
+  article > img[style*="aspect-ratio:3 / 4"], article[style*="grid-template-columns:minmax(0, 300px)"] > img {
+    float: left; width: 96px !important; aspect-ratio: 1 / 1 !important; margin: 0 16px 10px 0;
+  }
+  article:has(> img[style*="aspect-ratio:3 / 4"]) > h3 { margin-top: 18px !important; font-size: 22px !important; }
+  article:has(> img[style*="aspect-ratio:3 / 4"]) > p:last-child { clear: both; padding-top: 6px; }
+  article[style*="grid-template-columns:minmax(0, 300px)"] { padding: 28px 0 !important; }
+  article[style*="grid-template-columns:minmax(0, 300px)"] > div > h3 { margin-top: 14px !important; font-size: 22px !important; }
+  div[style*="padding-top:96px"][style*="border-top:1px solid #D9DDE0"] { padding-top: 48px !important; gap: 32px !important; }
+
+  /* ---- Credentials cards: swipe through instead of a long stack ---- */
+  div[style*="border-top:2px solid #D4B668"][style*="grid-template-columns:repeat(2, minmax(0, 1fr))"]:not(#_) {
+    display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: transparent !important; border: 0 !important; gap: 12px; margin-top: 32px !important; margin-right: -20px; padding-right: 20px;
+  }
+  div[style*="border-top:2px solid #D4B668"][style*="grid-template-columns:repeat(2, minmax(0, 1fr))"]::-webkit-scrollbar { display: none; }
+  div[style*="border-top:2px solid #D4B668"][style*="grid-template-columns:repeat(2, minmax(0, 1fr))"] > div {
+    flex: 0 0 80%; scroll-snap-align: start; background: #FFFFFF; border: 1px solid #C9CFD4 !important; border-top: 2px solid #D4B668 !important; padding: 22px 20px 24px !important;
+  }
+}
+@media (max-width: 900px) {
+  /* every gold-edged main button is full width, wherever it sits */
+  a[style*="border:1px solid #D4B668"][style*="padding:"]:not([style*="position:fixed"]):not(.pj-q) {
+    display: flex !important; align-items: center; justify-content: center; gap: 10px; width: 100%; box-sizing: border-box;
+    min-height: 52px; padding: 14px 20px !important; font-size: 16px !important; text-align: center;
+  }
+}
+@media (max-width: 900px) {
+  div[style*="flex-direction:column"][style*="align-items:flex-start"] > a[style*="border:1px solid"][style*="padding:1"],
+  a[style*="display:inline-flex"][style*="background:#021932"][style*="border:1px solid #021932"] {
+    display: flex !important; align-self: stretch; align-items: center; justify-content: center; gap: 10px; width: 100%; box-sizing: border-box;
+    min-height: 52px; padding: 14px 20px !important; font-size: 16px !important; text-align: center;
+  }
+  /* destination heroes: no extra desktop inset */
+  div[style*="padding:56px 56px 72px 40px"] { padding: 40px 0 44px !important; }
+  /* "How oversight works" and similar numbered steps: narrower number column */
+  div[style*="grid-template-columns:72px"]:not(#_) { grid-template-columns: 34px minmax(0, 1fr) !important; gap: 0 !important; }
+}
+@media (max-width: 900px) {
+  /* closing call-to-action bands: text and button column take the full width */
+  div[style*="justify-content:space-between"][style*="flex-wrap:wrap"] > div[style*="flex-direction:column"][style*="align-items:flex-start"] { width: 100%; align-items: stretch !important; }
+}
