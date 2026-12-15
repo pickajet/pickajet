@@ -9,6 +9,7 @@
 <x-dc>
 <helmet>
 <style>
+.pj-map-m{display:none}@media (max-width:900px){.pj-map-m{display:block}.pj-map-d{display:none!important}}
 @font-face{font-family:'Gilroy';src:url(/_blob/5c9c03c7a9fcb0695e79e326607beeab) format('woff2');font-weight:300;font-display:swap}
 @font-face{font-family:'Gilroy';src:url(/_blob/bbb999b82841fa1006c1ab79ecfd9c44) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Gilroy';src:url(/_blob/53815ce25ecfa4edf124399e489f315d) format('woff2');font-weight:800;font-display:swap}
@@ -89,6 +90,21 @@ section[id]{scroll-margin-top:60px}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="max-width: 620px"><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #5E6A78; font-weight: 400">Cost estimator</p><h2 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 400">What would your flight to Gstaad cost?</h2></div>
 <p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.65; color: #3E4C5C">We have set Saanen (LSGK) as your destination. Choose where you are flying from, your date and passengers to see an indicative budget.</p>
+</div>
+<div class="pj-map-m grain" aria-hidden="true" style="margin-top: 28px; background-color: #021932">
+<div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #011326; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div style="position: absolute; left: {{mapLeft}}%; top: {{mapTop}}%; width: {{mapW}}%; height: {{mapH}}%; transition: all 0.6s ease">
+<img src="/_blob/968df25a05ab75c81f9536fe2f4a4ebf" alt="" style="position: absolute; left: 0; top: 0; width: 33.334%; height: 100%">
+<img src="/_blob/968df25a05ab75c81f9536fe2f4a4ebf" alt="" style="position: absolute; left: 33.333%; top: 0; width: 33.334%; height: 100%">
+<img src="/_blob/968df25a05ab75c81f9536fe2f4a4ebf" alt="" style="position: absolute; left: 66.666%; top: 0; width: 33.334%; height: 100%">
+<svg viewBox="0 0 3000 500" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="{{routePath}}" fill="none" stroke="#D4B668" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"></path></svg>
+</div>
+<span aria-hidden="true" style="position: absolute; left: {{aX}}%; top: {{aY}}%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(255,255,255,0.18)"></span>
+<span aria-hidden="true" style="position: absolute; left: {{bX}}%; top: {{bY}}%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #D4B668; box-shadow: 0 0 0 4px rgba(212,182,104,0.25)"></span>
+<span aria-hidden="true" style="position: absolute; left: {{aX}}%; top: {{aY}}%; transform: translate(-50%, 12px); font-size: 12px; letter-spacing: 0.08em; color: #FFFFFF; background: rgba(2,25,50,0.75); padding: 2px 6px">{{aCode}}</span>
+<span aria-hidden="true" style="position: absolute; left: {{bX}}%; top: {{bY}}%; transform: translate(-50%, 12px); font-size: 12px; letter-spacing: 0.08em; color: #FFFFFF; background: rgba(2,25,50,0.75); padding: 2px 6px">{{bCode}}</span>
+<sc-if value="{{hasEstimate}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: {{midX}}%; top: {{midY}}%; transform: translate(-50%, -150%); font-size: 13px; color: #021932; background: #F7F8F9; padding: 4px 10px; white-space: nowrap">{{legTime}}</span></sc-if>
+</div>
 </div>
 <div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch">
 <div style="flex: 3 1 600px; min-width: 0; background: #F7F8F9; border: 1px solid #D9DDE0; padding: 32px 36px 36px; display: flex; flex-direction: column">
@@ -193,16 +209,13 @@ section[id]{scroll-margin-top:60px}
 </sc-if>
 </div>
 
-<div style="margin-top: 32px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
-<p style="margin: 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6B7684">Aircraft category</p>
-<p style="margin: 0; font-size: 13px; color: #3E4C5C">Greyed out when it cannot carry your group nonstop</p>
-</div>
-<div style="margin: 12px 0 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px">
-<sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
-<sc-if value="{{c.selected}}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" style="text-align: left; padding: 16px 16px 15px; border: 1px solid #021932; background: #021932; font: inherit; color: #FFFFFF; cursor: default"><span style="display: block; font-size: 16px">{{c.name}}</span><span style="display: block; margin-top: 6px; font-size: 13px; color: rgba(255,255,255,0.75)">{{c.example}}</span><span style="display: block; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 13px; color: rgba(255,255,255,0.85)">{{c.seats}} · {{c.range}} km</span></button></sc-if>
-<sc-if value="{{c.available}}" hint-placeholder-val="{{ true }}"><button type="button" class="pj-cat" aria-pressed="false" onClick="{{c.pick}}" style="text-align: left; padding: 16px 16px 15px; border: 1px solid #C9CFD4; background: #FFFFFF; font: inherit; color: #021932; cursor: pointer"><span style="display: block; font-size: 16px">{{c.name}}</span><span style="display: block; margin-top: 6px; font-size: 13px; color: #3E4C5C">{{c.example}}</span><span style="display: block; margin-top: 12px; padding-top: 10px; border-top: 1px solid #E3E6E9; font-size: 13px; color: #3E4C5C">{{c.seats}} · {{c.range}} km</span></button></sc-if>
-<sc-if value="{{c.unavailable}}" hint-placeholder-val="{{ false }}"><div aria-disabled="true" style="padding: 16px 16px 15px; border: 1px dashed #C9CFD4; color: #8A939C"><span style="display: block; font-size: 16px">{{c.name}}</span><span style="display: block; margin-top: 6px; font-size: 13px">{{c.example}}</span><span style="display: block; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #D9DDE0; font-size: 13px">{{c.reason}}</span></div></sc-if>
-</sc-for>
+<div class="pj-catsel" style="margin: 12px 0 28px; position: relative; background: #FFFFFF; border: 1px solid #C9CFD4; padding: 14px 16px 12px">
+<label for="pj-cat" style="display: block; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6B7684">Aircraft category</label>
+<select id="pj-cat" value="{{catValue}}" onChange="{{onCat}}" style="display: block; margin-top: 6px; width: 100%; height: 30px; border: 0; padding: 0 28px 0 0; background: transparent; font: inherit; font-size: 18px; color: #021932; -webkit-appearance: none; appearance: none; cursor: pointer; outline: none">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5"><option value="{{c.id}}" disabled="{{c.optDisabled}}">{{c.optLabel}}</option></sc-for>
+</select>
+<span style="display: block; margin-top: 4px; font-size: 13px; color: #3E4C5C">{{catSub}}</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#021932" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 16px; top: 34px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
 </div>
 <div style="margin: 0 0 36px; background: #FFFFFF; border: 1px solid #C9CFD4; border-left: 3px solid #021932; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
 <div style="flex: 1 1 280px; min-width: 0">
@@ -219,7 +232,7 @@ section[id]{scroll-margin-top:60px}
 </div>
 </div>
 <aside aria-live="polite" class="grain" style="flex: 2 1 380px; background-color: #021932; color: #FFFFFF; display: flex; flex-direction: column">
-<div role="img" aria-label="{{mapLabel}}" style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #011326; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div class="pj-map-d" role="img" aria-label="{{mapLabel}}" style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #011326; border-bottom: 1px solid rgba(255,255,255,0.12)">
 <div style="position: absolute; left: {{mapLeft}}%; top: {{mapTop}}%; width: {{mapW}}%; height: {{mapH}}%; transition: all 0.6s ease">
 <img src="/_blob/968df25a05ab75c81f9536fe2f4a4ebf" alt="" style="position: absolute; left: 0; top: 0; width: 33.334%; height: 100%">
 <img src="/_blob/968df25a05ab75c81f9536fe2f4a4ebf" alt="" style="position: absolute; left: 33.333%; top: 0; width: 33.334%; height: 100%">
@@ -427,7 +440,7 @@ return {
  fromSugs, toSugs, fromNone: fromSugs.length === 0, toNone: toSugs.length === 0, loadingMsg,
  pax: s.pax, paxDown: () => this.setState({ pax: Math.max(1, s.pax - 1) }), paxUp: () => this.setState({ pax: Math.min(14, s.pax + 1) }),
  isOneWay: s.trip === 'oneway', isReturnTrip: s.trip === 'return', setReturn: () => this.setState({ trip: 'return' }), setOneWay: () => this.setState({ trip: 'oneway' }),
- cats: CATS.map((c) => { const ok = same || fits(c); const sel = c.id === cat.id; return { name: c.name, seats: c.seats, example: c.example, range: c.range.toLocaleString('en-GB'), selected: sel, available: ok && !sel, unavailable: !ok, reason: s.pax > c.max ? 'Too few seats' : 'Needs a fuel stop', pick: () => this.setState({ cat: c.id }) }; }),
+ catValue: cat.id, onCat: (e) => this.setState({ cat: e.target.value }), catSub: cat.seats + ' · ' + cat.range.toLocaleString('en-GB') + ' km nonstop', cats: CATS.map((c) => { const ok = same || fits(c); const sel = c.id === cat.id; return { id: c.id, optDisabled: !ok, optLabel: c.name + ' · ' + c.example + (ok ? '' : ' (' + (s.pax > c.max ? 'too few seats' : 'needs a fuel stop') + ')'), name: c.name, seats: c.seats, example: c.example, range: c.range.toLocaleString('en-GB'), selected: sel, available: ok && !sel, unavailable: !ok, reason: s.pax > c.max ? 'Too few seats' : 'Needs a fuel stop', pick: () => this.setState({ cat: c.id }) }; }),
  unlocked: !!s.unlocked, locked: !s.unlocked, gateName: s.gateName, gateEmail: s.gateEmail, gatePhone: s.gatePhone,
  todayIso: (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })(),
  depDate: s.depDate, retDate: s.retDate, retMin: s.depDate || '', errDep: !!s.errDep, errRet: !!s.errRet && s.trip === 'return', errDates: (!!s.errDep || (!!s.errRet && s.trip === 'return') || (!!s.errPet && !!s.pets)), formMissing: (!!s.errDep || (!!s.errRet && s.trip === 'return')) ? (s.errPet && s.pets ? 'Add your travel dates and describe your pet in the form first.' : 'Add your travel dates in the form first.') : 'Describe your pet in the form first.',

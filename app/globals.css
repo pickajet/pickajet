@@ -402,3 +402,28 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   /* closing call-to-action bands: text and button column take the full width */
   div[style*="justify-content:space-between"][style*="flex-wrap:wrap"] > div[style*="flex-direction:column"][style*="align-items:flex-start"] { width: 100%; align-items: stretch !important; }
 }
+@media (max-width: 900px) {
+  /* ---- Charter estimator, phone: map first, then a short form ---- */
+  section#estimate > div[style*="justify-content:space-between"] > p { display: none; }            /* long intro: the map says it */
+  .pj-map-m { margin-left: -20px; margin-right: -20px; margin-top: 20px !important; }
+  section#estimate > div[style*="margin-top:48px"] { margin-top: 0 !important; gap: 0 !important; }
+  section#estimate > div[style*="margin-top:48px"] > div:first-child { padding: 18px 16px 20px !important; border-top: 0 !important; }
+  /* urgent request: one line and the WhatsApp button */
+  div[style*="border-left:3px solid #021932"] { margin-bottom: 0 !important; padding: 16px !important; gap: 12px !important; }
+  div[style*="border-left:3px solid #021932"] p[style*="line-height:1.7"],
+  div[style*="border-left:3px solid #021932"] p[style*="letter-spacing:0.16em"] { display: none; }
+  div[style*="border-left:3px solid #021932"] p[style*="font-size:20px"] { margin-top: 0 !important; font-size: 17px !important; }
+  /* Distance / Rate / Your quote notes: the estimate carries its own "indicative only" note */
+  section#estimate div[style*="margin-top:auto"][style*="border-top:1px solid"] { display: none !important; }
+  /* the estimate panel follows the form directly */
+  section#estimate aside { margin: 0 -20px; }
+  section#estimate aside > div[style*="padding:32px 36px 36px"] { padding: 24px 20px 28px !important; }
+}
+@media (max-width: 900px) {
+  div[style*="border-left:3px solid #021932"] > div[style*="flex:1 1 280px"] { flex: none !important; }
+  section#estimate aside [style*="align-self:flex-start"] { align-self: stretch !important; }
+  section#estimate aside a[style*="align-self:flex-start"] { text-decoration: none; }
+  section#estimate aside a[style*="align-self:flex-start"] > span[style*="border:1px solid #D4B668"] {
+    display: flex !important; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 52px; padding: 14px 20px !important; font-size: 16px !important;
+  }
+}
