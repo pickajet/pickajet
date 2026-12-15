@@ -120,3 +120,10 @@ The GitHub App's callback address stays `https://<site>/api/keystatic/github/oau
 - Analytics counts only real pages by name (others as "(other)"), and a day's record is capped at 1,500 totals.
 - The estimator's airport list loads on first use of From or To (`_loadAirports`), not with the page. scripts for these edits: /home/claude/scripts/consent_lazy.py.
 - Long article titles use `seoTitle` for search; descriptions are cut to about 158 characters (`clip` in lib/posts.js).
+
+## folk properties (set by the team, 15 December 2026)
+- Contacts created in either Website group carry only: First Name, Last Name, Track, Companies, Phone, Email, the link to their flights or enquiries, Lead Source, Team Last Interaction, Prospect Owner. The site fills the name, phone, email, Track (Charter or Advisory) and Lead Source (the page the form was sent from, as `pickajet.com/charter/...`). Prospect Owner and Companies are left for the team; Team Last Interaction is folk's own.
+- A charter flight card carries only: People, Companies, Context, Status, Date of Flight, Deal Value, Number of Sectors, Contract Signing Date, Source. The site fills Context (route, trip, passengers, aircraft, pets, budget, note), Status (first stage), Date of Flight, Deal Value (the estimate shown, when there was one), Number of Sectors (1 one way, 2 return) and Source (the page).
+- These lists are `CONTACT_FIELDS` and `CHARTER_FLIGHT_FIELDS` in lib/admin/folk.js. A property already in folk is used as it is, whatever its spelling or type; a missing one is added; the site's older Route, Departure date and Estimate are renamed to Context, Date of Flight and Deal Value. Nothing is removed (the API cannot).
+- The charter list is the one called "Charter Flights" if there is one, else one with "flight" or "request" in its name.
+- The advisory list is unchanged (stages and Topic).
