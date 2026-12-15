@@ -1,9 +1,10 @@
 // Receives enquiries from the contact form and the charter estimator, and files them in the dashboard's leads inbox.
-import { NextResponse } from 'next/server';
-import { saveLead, newId, rateLimit, leadsConfigured } from '../../../lib/admin/leads.js';
+import { NextResponse, after } from 'next/server';
+import { saveLead, getLead, newId, rateLimit, leadsConfigured } from '../../../lib/admin/leads.js';
 import { notifyTeam, sendEstimateCopy, sendEnquiryCopy } from '../../../lib/admin/email.js';
 import { sendToFolk } from '../../../lib/admin/folk.js';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60; // room for folk, which is updated after the visitor has their answer
 
 const s = (v, n = 300) => (v == null ? '' : String(v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n));
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -14,7 +15,7 @@ export async function POST(req) {
   // Spam traps: a hidden field people never fill in, and forms sent within two seconds of the page loading.
   if (b.website || (b.startedAt && Date.now() - Number(b.startedAt) < 2000)) return NextResponse.json({ ok: true });
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim();
-  if (!(await rateLimit(ip))) return NextResponse.json({ ok: false, error: 'Too many requests. Please email advisory@pickajet.com.' }, { status: 429 });
+  if (!(await rateLimit(ip, 30))) return NextResponse.json({ ok: false, error: 'Too many requests. Please email advisory@pickajet.com.' }, { status: 429 });
 
   const source = ['contact', 'estimate', 'quote', 'whatsapp'].includes(b.source) ? b.source : 'contact';
   const lead = {
@@ -39,14 +40,21 @@ export async function POST(req) {
   let stored = false;
   if (leadsConfigured()) { try { await saveLead(lead); stored = true; } catch (e) { console.error('[leads] save failed', e); } }
   else console.warn('[leads] inbox not set up; lead not stored', lead.id);
-  const results = await Promise.allSettled([sendToFolk(lead), notifyTeam(lead), (source === 'estimate' || source === 'quote') ? sendEstimateCopy(lead) : source === 'contact' ? sendEnquiryCopy(lead) : Promise.resolve({ sent: false })]);
-  const copySent = results[2].status === 'fulfilled' && results[2].value.sent;
-  // Record what happened in folk on the lead, so the dashboard shows it.
-  const fk = results[0].status === 'fulfilled' ? results[0].value : { status: 'error', message: String(results[0].reason || 'folk failed') };
-  if (stored && fk.status !== 'off') {
-    lead.folk = { status: fk.status, personId: fk.personId || '', deal: fk.deal || '', dealId: fk.dealId || '', message: fk.message };
-    lead.history.push({ at: new Date().toISOString(), by: 'folk', text: fk.message });
-    try { await saveLead(lead); } catch (e) { console.error('[leads] folk note save failed', e); }
-  }
+  // Emails first: the visitor's answer waits only for these.
+  const results = await Promise.allSettled([notifyTeam(lead), (source === 'estimate' || source === 'quote') ? sendEstimateCopy(lead) : source === 'contact' ? sendEnquiryCopy(lead) : Promise.resolve({ sent: false })]);
+  const copySent = results[1].status === 'fulfilled' && results[1].value.sent;
+  // folk is updated after the reply has gone, so a slow CRM can never make a form fail. What happened is then
+  // written to the lead, for the dashboard.
+  after(async () => {
+    let fk;
+    try { fk = await sendToFolk(lead); } catch (e) { fk = { status: 'error', message: 'Not added to folk: ' + String(e.message || e) }; }
+    if (!stored || fk.status === 'off') return;
+    try {
+      const now = (await getLead(lead.id)) || lead; // the latest copy, in case it was edited meanwhile
+      now.folk = { status: fk.status, personId: fk.personId || '', deal: fk.deal || '', dealId: fk.dealId || '', message: fk.message };
+      now.history = now.history || []; now.history.push({ at: new Date().toISOString(), by: 'folk', text: fk.message });
+      await saveLead(now);
+    } catch (e) { console.error('[leads] folk note save failed', e); }
+  });
   return NextResponse.json({ ok: true, stored, copySent });
 }

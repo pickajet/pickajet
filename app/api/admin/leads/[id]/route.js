@@ -2,6 +2,7 @@ import { admin, json, fail } from '../../../../../lib/admin/api.js';
 import { getLead, saveLead, deleteLead, LEAD_STATUSES } from '../../../../../lib/admin/leads.js';
 import { sendToFolk } from '../../../../../lib/admin/folk.js';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
 export const GET = admin(async (req, { params }) => {
   const l = await getLead(params.id);
   return l ? json({ lead: l, statuses: LEAD_STATUSES }) : fail('Lead not found.', 404);
